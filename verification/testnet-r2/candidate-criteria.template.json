@@ -1,0 +1,14 @@
+{
+  "schema": "r2-latency-v1",
+  "devices": {
+    "V1": {"physical_id": "", "evidence": "", "fsync_target": {"host": "", "target": "", "device": {"major": null, "minor": null}}},
+    "V2": {"physical_id": "", "evidence": "", "fsync_target": {"host": "", "target": "", "device": {"major": null, "minor": null}}},
+    "V3": {"physical_id": "", "evidence": "", "fsync_target": {"host": "", "target": "", "device": {"major": null, "minor": null}}},
+    "V4": {"physical_id": "", "evidence": "", "fsync_target": {"host": "", "target": "", "device": {"major": null, "minor": null}}}
+  },
+  "required_checks": [
+    {"scope": "temporary_file_fsync_only", "syscall": "fsync"},
+    {"scope": "wal_file_fsync_or_fdatasync_syscall_only", "syscall": "fsync"},
+    {"scope": "wal_file_fsync_or_fdatasync_syscall_only", "syscall": "fdatasync"}
+  ]
+}
