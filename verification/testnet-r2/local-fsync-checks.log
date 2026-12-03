@@ -1,0 +1,3 @@
+COLLECTED
+PASS 16 real local fsync samples matched the declared host, path and device
+PASS real local evidence rejected against a different device declaration

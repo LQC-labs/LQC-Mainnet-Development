@@ -1,0 +1,18 @@
+01 PASS matched capture windows, collector hashes and block timeline
+10 PASS end-to-end run binding evaluates 24 independent undersampled groups
+02 PASS a replaced collector file is rejected even with unchanged sample values
+03 PASS a registered collector cannot be omitted
+04 PASS sample at the exclusive end of its window is rejected
+05 PASS overlapping windows are rejected
+06 PASS changed block log is rejected
+07 PASS rehashed but truncated block log is rejected
+08 PASS missing during-phase measurements require review
+09 PASS compatibility with prior coverage-only use
+11 PASS missing interior observations are rejected with matching hashes and endpoints
+12 PASS invalid sample-gap limits are rejected
+13 PASS observations exactly at the limit remain continuous even at unchanged height
+14 PASS observation gaps wholly outside the run do not affect continuity
+15 PASS twelve fsync collectors matched predeclared host, directory and device
+16 PASS wrong host, directory and device each stop candidate review
+17 PASS different directories cannot hide a shared host and device pair
+18 PASS boolean device identifiers are rejected
