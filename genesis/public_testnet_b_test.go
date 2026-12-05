@@ -221,15 +221,27 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		return runWithAllocation(label, string(network), configPath, path, digest, allocationPath, allocationDigest, code, message,
 			"--validator-slot", slot, "--validator-account", account, "--validator-consensus-public-key", key)
 	}
-	slotResult := checkSlot("validator-slot-match", 0, "", slot, account, key)
-	var identity genesis.PublicTestnetBValidatorPreflight
-	if err := json.Unmarshal(slotResult, &identity); err != nil || identity.Slot != slot || identity.AccountAddress != account ||
-		identity.ConsensusPublicKey != key || identity.GenesisSHA256 != digest || identity.AllocationSHA256 != allocationDigest {
-		t.Fatalf("invalid validator preflight report: %s", slotResult)
+	validators := records[1:5]
+	for _, row := range validators {
+		slot, address, publicKey := row[0], row[2], row[10]
+		result := checkSlot("validator-slot-match-"+slot, 0, "", slot, address, publicKey)
+		want := genesis.PublicTestnetBValidatorPreflight{
+			Slot: slot, AccountAddress: address, ConsensusPublicKey: publicKey,
+			GenesisSHA256: digest, AllocationSHA256: allocationDigest,
+		}
+		var identity genesis.PublicTestnetBValidatorPreflight
+		if err := json.Unmarshal(result, &identity); err != nil || identity != want {
+			t.Fatalf("invalid CLI preflight report for %s: %s", slot, result)
+		}
+		for _, other := range validators {
+			if other[0] == slot {
+				continue
+			}
+			checkSlot("validator-key-mismatch-"+slot+"-with-"+other[0], 1, "local consensus public key differs", slot, address, other[10])
+		}
 	}
 	checkSlot("validator-slot-mismatch", 1, "account address differs", v2[0], account, key)
 	checkSlot("validator-account-mismatch", 1, "account address differs", slot, v2[2], key)
-	checkSlot("validator-key-mismatch", 1, "local consensus public key differs", slot, account, v2[10])
 	checkSlot("validator-key-malformed", 1, "32 bytes encoded as lowercase hex", slot, account, "00")
 	runWithAllocation("validator-flags-incomplete", string(network), configPath, path, digest, allocationPath, allocationDigest,
 		1, "required together", "--validator-slot", slot)
