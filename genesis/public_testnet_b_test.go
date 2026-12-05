@@ -329,6 +329,17 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		raw, digest := mainnetBytes(t, modified)
 		run(label, string(network), configPath, write(label+".json", raw), digest, 1, wantMessage)
 	}
+	// A valid consensus key type is not sufficient if it excludes the
+	// Ed25519 keys in the signed registration transactions.
+	badKeyType := doc
+	consensus := *doc.Consensus
+	params := *consensus.Params
+	params.Validator.PubKeyTypes = []string{"secp256k1"}
+	consensus.Params = &params
+	badKeyType.Consensus = &consensus
+	runModified("consensus-key-type-excludes-ed25519", badKeyType, "consensus key type not allowed by parameters")
+	consensus.Validators = nil
+	runModified("gentx-only-key-type-excludes-ed25519", badKeyType, "consensus key type not allowed by parameters")
 	for _, tc := range []struct {
 		label string
 		fee   int64
