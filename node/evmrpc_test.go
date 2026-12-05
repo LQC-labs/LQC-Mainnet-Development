@@ -154,12 +154,8 @@ func TestEVMRPCRuntimeChild(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
 	var rpcAddress string
-	var rpcCancel context.CancelFunc
 	defer func() {
 		admissionClose(t, n)
-		if rpcCancel != nil {
-			rpcCancel()
-		}
 		if rpcAddress != "" {
 			listener, err := net.Listen("tcp4", rpcAddress)
 			if err != nil {
@@ -182,6 +178,7 @@ func TestEVMRPCRuntimeChild(t *testing.T) {
 		t.Fatal("occupied RPC port accepted")
 	}
 	rpcCtx, rpcCancel := context.WithCancel(ctx)
+	defer rpcCancel()
 	rpcAddress, err = n.StartEVMRPC(rpcCtx, "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)
