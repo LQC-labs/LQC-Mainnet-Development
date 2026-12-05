@@ -79,7 +79,7 @@ func newRootCommand() *cobra.Command {
 			})
 		},
 	})
-	genesisCmd.AddCommand(mainnetDraftCommand())
+	genesisCmd.AddCommand(mainnetDraftCommand(), mainnetSDKGenesisCommand())
 	root.AddCommand(initCmd, genesisCmd, singleValidatorCommand())
 	addDevnetCommands(root)
 	return root

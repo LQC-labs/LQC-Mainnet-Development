@@ -1,0 +1,547 @@
+//go:build linux
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+
+package genesis_test
+
+import (
+	"bytes"
+	"crypto/ecdsa"
+	"crypto/sha256"
+	"encoding/hex"
+	"maps"
+	"math/big"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"cosmossdk.io/log/v2"
+	"cosmossdk.io/math"
+	"github.com/LQC-labs/LQC-Mainnet-Development/app"
+	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
+	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
+	abci "github.com/cometbft/cometbft/abci/types"
+	cmttypes "github.com/cometbft/cometbft/types"
+	dbm "github.com/cosmos/cosmos-db"
+	"github.com/cosmos/cosmos-sdk/baseapp"
+	"github.com/cosmos/cosmos-sdk/client/flags"
+	sdkserver "github.com/cosmos/cosmos-sdk/server"
+	sdk "github.com/cosmos/cosmos-sdk/types"
+	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
+	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
+	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
+	"github.com/cosmos/evm/evmd"
+	evmflags "github.com/cosmos/evm/server/flags"
+	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
+	evmtypes "github.com/cosmos/evm/x/vm/types"
+	"github.com/ethereum/go-ethereum/common"
+	ethtypes "github.com/ethereum/go-ethereum/core/types"
+	ethcrypto "github.com/ethereum/go-ethereum/crypto"
+)
+
+type publicBInitChainOptions map[string]any
+
+func (o publicBInitChainOptions) Get(key string) any { return o[key] }
+
+func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
+	const child = "LQC_TEST_PUBLIC_GENESIS_B_INIT_CHAIN"
+	mode := os.Getenv(child)
+	if mode == "" {
+		for _, mode := range []string{"declared", "gentx-only"} {
+			t.Run(mode, func(t *testing.T) {
+				cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestPublicTestnetBInMemoryInitChain$", "-test.v")
+				cmd.Env = append(os.Environ(), child+"="+mode)
+				output, err := cmd.CombinedOutput()
+				if err != nil {
+					t.Fatalf("isolated InitChain subprocess: %v\n%s", err, output)
+				}
+				t.Log(string(output))
+			})
+		}
+		return
+	}
+	if mode != "declared" && mode != "gentx-only" {
+		t.Fatalf("unknown InitChain fixture mode %q", mode)
+	}
+
+	network := chainconfig.NetworkPublicTestnetB
+	profile := chainconfig.RuntimeConfig{Chain: chainconfig.PublicTestnetBChainConfig(), MinimumGasPrice: "1000000000alqctest"}
+	validation, err := app.NewSDKGenesisValidationContext(profile, network)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := sdkGenesisFixture(t, validation, 18, profile.Chain.CosmosChainID, 1000, publicBGentxFixtureFee)
+	fixtureValidators := doc.Consensus.Validators
+	if mode == "gentx-only" {
+		doc.Consensus.Validators = nil
+	}
+	raw, digest := mainnetBytes(t, doc)
+	path := filepath.Join(t.TempDir(), "synthetic-genesis.json")
+	if err := os.WriteFile(path, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	input, err := genesis.LoadSDKGenesisFile(path, profile, digest, network)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report, err := genesis.ValidateSDKGenesisWithContext(validation, input, network)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Match the production app constructor's inputs without adding a public
+	// runtime entry point, opening a persistent DB, or starting CometBFT.
+	options := publicBInitChainOptions{
+		flags.FlagHome:             t.TempDir(),
+		evmflags.EVMChainID:        profile.Chain.EVMChainID,
+		sdkserver.FlagMinGasPrices: profile.MinimumGasPrice,
+	}
+	application := evmd.NewExampleApp(log.NewNopLogger(), dbm.NewMemDB(), false, options,
+		baseapp.SetChainID(profile.Chain.CosmosChainID),
+		baseapp.SetMinGasPrices(profile.MinimumGasPrice),
+		func(b *baseapp.BaseApp) { b.SetName(app.Name) },
+	)
+	const blockGasLimit = 30_000_000
+	application.SetEndBlocker(func(ctx sdk.Context) (sdk.EndBlock, error) {
+		if ctx.BlockHeight() == 2 {
+			// Feed synthetic usage into the real FeeMarket EndBlock path.
+			ctx = ctx.WithBlockGasUsed(blockGasLimit)
+		}
+		return application.EndBlocker(ctx)
+	})
+	t.Cleanup(func() {
+		if err := application.Close(); err != nil {
+			t.Errorf("close in-memory app: %v", err)
+		}
+	})
+	application.SetVersion(app.Version)
+	if err := application.LoadLatestVersion(); err != nil {
+		t.Fatal(err)
+	}
+
+	validators := make([]*cmttypes.Validator, 0, len(fixtureValidators))
+	want := make(map[string]int64, len(fixtureValidators))
+	for _, validator := range fixtureValidators {
+		validators = append(validators, cmttypes.NewValidator(validator.PubKey, validator.Power))
+		want[hex.EncodeToString(validator.PubKey.Bytes())] = validator.Power
+	}
+	offlinePower := make(map[string]int64, len(report.Validators))
+	for _, validator := range report.Validators {
+		offlinePower[validator.ConsensusPublicKey] = validator.VotingPower
+	}
+	if len(report.Validators) != len(want) || !maps.Equal(offlinePower, want) {
+		t.Fatalf("unexpected offline validator set: %+v", report.Validators)
+	}
+	validatorSet := cmttypes.NewValidatorSet(validators)
+	var requestValidators []abci.ValidatorUpdate
+	if mode == "declared" {
+		requestValidators = cmttypes.TM2PB.ValidatorUpdates(validatorSet)
+	}
+	params := doc.Consensus.Params.ToProto()
+	response, err := application.InitChain(&abci.RequestInitChain{
+		ChainId: doc.ChainID, Time: doc.GenesisTime, InitialHeight: doc.InitialHeight,
+		ConsensusParams: &params, Validators: requestValidators, AppStateBytes: doc.AppState,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response == nil || len(response.Validators) != 4 {
+		t.Fatalf("expected four initialized validator updates: %+v", response)
+	}
+	for _, validator := range response.Validators {
+		key := hex.EncodeToString(validator.PubKey.GetEd25519())
+		if expected, exists := want[key]; !exists || expected != validator.Power || validator.Power != 1000 {
+			t.Fatalf("unexpected validator update: %+v", validator)
+		}
+		delete(want, key)
+	}
+	ctx := application.NewContext(false)
+	info := application.EVMKeeper.GetEvmCoinInfo(ctx)
+	unit := math.NewInt(1_000_000_000_000_000_000)
+	supply := checkPublicBNativeSupply(t, application, ctx, profile.Chain.NativeDenom)
+	bonded := application.BankKeeper.GetBalance(ctx, authtypes.NewModuleAddress(stakingtypes.BondedPoolName), "alqctest").Amount
+	if info.Denom != "alqctest" || info.Decimals != 18 || !supply.Equal(unit.MulRaw(10_000)) || !bonded.Equal(unit.MulRaw(4_000)) {
+		t.Fatalf("unexpected initialized coin or supply: %+v supply=%s bonded=%s", info, supply, bonded)
+	}
+	feePaid := math.NewInt(publicBGentxFixtureFee)
+	collected := application.BankKeeper.GetBalance(ctx, authtypes.NewModuleAddress(authtypes.FeeCollectorName), "alqctest").Amount
+	if !collected.Equal(feePaid.MulRaw(4)) {
+		t.Fatalf("unexpected collected gentx fees: %s", collected)
+	}
+	for _, validator := range report.Validators {
+		address, err := sdk.AccAddressFromBech32(validator.AccountAddress)
+		if err != nil {
+			t.Fatal(err)
+		}
+		balance := application.BankKeeper.GetBalance(ctx, address, "alqctest").Amount
+		if !balance.Equal(unit.Sub(feePaid)) {
+			t.Fatalf("unexpected validator balance after self-delegation and fees: %s", balance)
+		}
+	}
+	evmConfig := evmtypes.GetEthChainConfig()
+	fees := application.FeeMarketKeeper.GetParams(ctx)
+	const approvedBaseFee int64 = 1_000_000_000
+	fee := math.LegacyNewDec(approvedBaseFee)
+	if evmConfig == nil || evmConfig.ChainID.Uint64() != 917010 || !evmtypes.IsLondon(evmConfig, 1) ||
+		fees.NoBaseFee || fees.EnableHeight != 1 || !fees.BaseFee.Equal(fee) || !fees.MinGasPrice.Equal(fee) {
+		t.Fatalf("unexpected initialized EVM chain or fee settings: %+v %+v", evmConfig, fees)
+	}
+	t.Logf("InitChain fixture=%s initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", mode, supply, bonded, collected)
+	// Fix the synthetic gas target at 15M and fee change denominator at 8.
+	// A parent at 30M raises the fee by 1/8. The next parent uses only
+	// 21,000 gas, so the calculated reduction is bounded by the floor.
+	if params.Block.MaxGas != blockGasLimit || fees.ElasticityMultiplier != 2 || fees.BaseFeeChangeDenominator != 8 {
+		t.Fatalf("unexpected synthetic fee adjustment parameters: max_gas=%d fees=%+v", params.Block.MaxGas, fees)
+	}
+	// Use the first funded fixture account and the first TEST allocation.
+	testScalar := make([]byte, 32)
+	testScalar[31] = 1
+	key, err := ethcrypto.ToECDSA(testScalar)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
+	recipient := common.BytesToAddress(bytes.Repeat([]byte{90}, common.AddressLength))
+	denom := profile.Chain.NativeDenom
+	const raisedFeeHeight int64 = 3
+	const priorityFeeHeight int64 = 5
+	const cappedPriorityFeeHeight int64 = 6
+	const priorityFee int64 = 100_000_000
+	const feeCapHeadroom int64 = 500_000_000
+	const cappedFeeHeadroom int64 = 50_000_000
+	foreignChainIDs := []uint64{
+		chainconfig.MainnetChainConfig().EVMChainID,
+		chainconfig.TestOnlyDevnetConfig().Chain.EVMChainID,
+	}
+	var senderBefore, recipientBefore math.Int
+	var nonceBefore uint64
+	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
+		height := int64(index + 1)
+		expectedEventFee := math.LegacyNewDec(expectedFee).String()
+		hasTransfer := height == raisedFeeHeight || height == priorityFeeHeight || height == cappedPriorityFeeHeight
+		var tipCap, headroom int64
+		switch height {
+		case priorityFeeHeight:
+			tipCap, headroom = priorityFee, feeCapHeadroom
+		case cappedPriorityFeeHeight:
+			tipCap, headroom = priorityFee, cappedFeeHeadroom
+		}
+		hash := sha256.Sum256([]byte{byte(height)})
+		var txs [][]byte
+		if hasTransfer {
+			query, err := application.CreateQueryContext(height-1, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			senderBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
+			recipientBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
+			nonceBefore = application.EVMKeeper.GetNonce(query, sender)
+			publicChainID := profile.Chain.EVMChainID
+			type transfer struct {
+				chainID uint64
+				feeCap  int64
+			}
+			transfers := []transfer{{publicChainID, expectedFee + headroom}}
+			if height == raisedFeeHeight {
+				// Keep the first cap above the global floor so the current
+				// block's raised base fee is the constraint being tested.
+				transfers = []transfer{{publicChainID, expectedFee - 1}, {publicChainID, expectedFee}}
+			} else if height == priorityFeeHeight {
+				transfers = []transfer{
+					{foreignChainIDs[0], expectedFee + headroom},
+					{foreignChainIDs[1], expectedFee + headroom},
+					{publicChainID, expectedFee + headroom},
+				}
+			}
+			for _, transfer := range transfers {
+				data := &ethtypes.DynamicFeeTx{
+					ChainID: new(big.Int).SetUint64(transfer.chainID), Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
+					Gas: 21_000, GasFeeCap: big.NewInt(transfer.feeCap), GasTipCap: big.NewInt(tipCap),
+				}
+				_, rawTx := encodePublicBEVMTransaction(t, application, key, denom, data)
+				txs = append(txs, rawTx)
+			}
+		}
+		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
+			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:], Txs: txs,
+			NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
+		})
+		if err != nil {
+			t.Fatalf("finalize height %d: %v", height, err)
+		}
+		if block == nil || len(block.AppHash) == 0 || len(block.TxResults) != len(txs) {
+			t.Fatalf("unexpected finalize response at height %d: %+v", height, block)
+		}
+		foundBaseFee := false
+		for _, event := range block.Events {
+			if event.Type != feemarkettypes.EventTypeFeeMarket {
+				continue
+			}
+			for _, attr := range event.Attributes {
+				if attr.Key == feemarkettypes.AttributeKeyBaseFee && attr.Value == expectedEventFee {
+					foundBaseFee = true
+				}
+			}
+		}
+		if !foundBaseFee {
+			t.Fatalf("missing expected FeeMarket base fee at height %d: %v", height, block.Events)
+		}
+		blockCtx := application.GetContextForFinalizeBlock(nil)
+		actualFee := application.EVMKeeper.GetBaseFee(blockCtx)
+		if actualFee == nil || actualFee.Cmp(math.NewInt(expectedFee).BigInt()) != 0 {
+			t.Fatalf("unexpected EVM base fee at height %d: %v", height, actualFee)
+		}
+		var expectedGas uint64
+		if height == 2 {
+			expectedGas = blockGasLimit
+		}
+		if hasTransfer {
+			if height == raisedFeeHeight {
+				rejected := block.TxResults[0]
+				if rejected.Code == 0 || !strings.Contains(rejected.Log, "max fee per gas less than block base fee") {
+					t.Fatalf("expected below-base-fee rejection at height %d: code=%d log=%s", height, rejected.Code, rejected.Log)
+				}
+				t.Logf("Rejected EVM transfer at height=%d fee_cap=%d base_fee=%d code=%d", height, expectedFee-1, expectedFee, rejected.Code)
+			}
+			if height == priorityFeeHeight {
+				for i, chainID := range foreignChainIDs {
+					rejected := block.TxResults[i]
+					if rejected.Code == 0 || !strings.Contains(strings.ToLower(rejected.Log), "invalid chain id") {
+						t.Fatalf("expected transaction chain ID %d to be rejected: code=%d log=%s", chainID, rejected.Code, rejected.Log)
+					}
+					t.Logf("Rejected EVM transfer at height=%d signed_chain_id=%d code=%d", height, chainID, rejected.Code)
+				}
+			}
+			result := block.TxResults[len(txs)-1]
+			if result.Code != 0 || result.GasUsed != 21_000 {
+				t.Fatalf("signed EVM transfer failed or used unexpected gas: code=%d gas=%d log=%s", result.Code, result.GasUsed, result.Log)
+			}
+			evm, err := evmtypes.DecodeTxResponse(result.Data)
+			if err != nil || evm.VmError != "" || evm.GasUsed != 21_000 {
+				t.Fatalf("unexpected EVM transfer result: %+v, %v", evm, err)
+			}
+			expectedGas = 21_000
+		}
+		if wanted := application.FeeMarketKeeper.GetBlockGasWanted(blockCtx); wanted != expectedGas {
+			t.Fatalf("height %d recorded gas wanted %d, expected %d", height, wanted, expectedGas)
+		}
+		if _, err := application.Commit(); err != nil {
+			t.Fatalf("commit height %d: %v", height, err)
+		}
+		if application.LastBlockHeight() != height {
+			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
+		}
+		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
+		query, err := application.CreateQueryContext(height, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		minted, burned := publicBNativeSupplyEvents(t, block, denom)
+		nextSupply := checkPublicBNativeSupply(t, application, query, denom)
+		if expected := supply.Add(minted).Sub(burned); !nextSupply.Equal(expected) {
+			t.Fatalf("height %d supply delta mismatch: before=%s minted=%s burned=%s after=%s", height, supply, minted, burned, nextSupply)
+		}
+		t.Logf("supply-delta height=%d before=%s minted=%s burned=%s after=%s", height, supply, minted, burned, nextSupply)
+		supply = nextSupply
+		if hasTransfer {
+			senderAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
+			recipientAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
+			nonceAfter := application.EVMKeeper.GetNonce(query, sender)
+			effectiveGasPrice := expectedFee + tipCap
+			if height == cappedPriorityFeeHeight {
+				effectiveGasPrice = 1_050_000_000
+			}
+			wantFee := math.NewInt(effectiveGasPrice).MulRaw(21_000)
+			wantDebit := wantFee.AddRaw(1)
+			if debit := senderBefore.Sub(senderAfter); !debit.Equal(wantDebit) ||
+				!recipientAfter.Sub(recipientBefore).Equal(math.OneInt()) || nonceAfter != nonceBefore+1 {
+				t.Fatalf("unexpected EVM transfer state: sender debit=%s recipient credit=%s nonce=%d to %d",
+					debit, recipientAfter.Sub(recipientBefore), nonceBefore, nonceAfter)
+			}
+			t.Logf("EVM transfer committed at height=%d gas=21000 effective_gas_price=%d fee=%s nonce=%d to %d",
+				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
+		}
+	}
+	checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime)
+}
+
+func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, denom string, data *ethtypes.DynamicFeeTx) (common.Hash, []byte) {
+	t.Helper()
+	signer := ethtypes.LatestSignerForChainID(data.ChainID)
+	signed, err := ethtypes.SignNewTx(key, signer, data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var msg evmtypes.MsgEthereumTx
+	if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
+		t.Fatal(err)
+	}
+	txConfig := application.GetTxConfig()
+	tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := txConfig.TxEncoder()(tx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return signed.Hash(), raw
+}
+
+func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time) {
+	t.Helper()
+	// Store 42 plus calldata size, emit one log, then revert if calldata is
+	// nonempty. This exercises rollback after both a write and a log.
+	runtimeCode := common.FromHex("36602a01600055602a600052600160206000a13615601d5760006000fd5b00")
+	initCode := append(common.FromHex("601f600c600039601f6000f3"), runtimeCode...)
+	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
+	ctx, err := application.CreateQueryContext(application.LastBlockHeight(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nonce := application.EVMKeeper.GetNonce(ctx, sender)
+	contract := ethcrypto.CreateAddress(sender, nonce)
+	chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
+	run := func(to *common.Address, nonce uint64, code []byte, value int64) (*evmtypes.MsgEthereumTxResponse, []byte, common.Hash, common.Hash) {
+		t.Helper()
+		txHash, raw := encodePublicBEVMTransaction(t, application, key, profile.Chain.NativeDenom, &ethtypes.DynamicFeeTx{
+			ChainID: chainID, Nonce: nonce, To: to, Data: code, Gas: 100_000,
+			GasFeeCap: big.NewInt(1_000_000_000), GasTipCap: big.NewInt(0), Value: big.NewInt(value),
+		})
+		height := application.LastBlockHeight() + 1
+		blockHash := sha256.Sum256([]byte{byte(height)})
+		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
+			Height: height, Time: genesisTime.Add(time.Duration(height-1) * time.Second), Hash: blockHash[:],
+			Txs: [][]byte{raw}, NextValidatorsHash: validators.Hash(), ProposerAddress: validators.GetProposer().Address,
+		})
+		if err != nil || block == nil || len(block.TxResults) != 1 || block.TxResults[0].Code != 0 {
+			t.Fatalf("contract transaction failed at height %d: %+v, %v", height, block, err)
+		}
+		result, err := evmtypes.DecodeTxResponse(block.TxResults[0].Data)
+		if err != nil || result.Hash != txHash.Hex() || result.GasUsed == 0 {
+			t.Fatalf("invalid contract transaction response: %+v, %v", result, err)
+		}
+		if _, err := application.Commit(); err != nil {
+			t.Fatal(err)
+		}
+		return result, block.TxResults[0].Data, txHash, blockHash
+	}
+	created, _, _, _ := run(nil, nonce, initCode, 0)
+	ctx, err = application.CreateQueryContext(application.LastBlockHeight(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	codeHash := application.EVMKeeper.GetCodeHash(ctx, contract)
+	if code := application.EVMKeeper.GetCode(ctx, codeHash); !bytes.Equal(code, runtimeCode) || created.VmError != "" || len(created.Logs) != 0 {
+		t.Fatalf("unexpected deployed runtime or constructor logs: code=%x logs=%v", code, created.Logs)
+	}
+	t.Logf("EVM contract deployed at height=%d gas=%d runtime_bytes=%d", application.LastBlockHeight(), created.GasUsed, len(runtimeCode))
+	called, responseData, txHash, blockHash := run(&contract, nonce+1, nil, 0)
+	height := application.LastBlockHeight()
+	// Use the SDK decoder also used by its RPC backend. Raw message logs
+	// omit metadata that the decoder restores from the response and height.
+	logs, err := evmtypes.DecodeTxLogs(responseData, uint64(height))
+	if err != nil || called.VmError != "" || len(logs) != 1 {
+		t.Fatalf("expected one contract event log: got %d, err=%v", len(logs), err)
+	}
+	event := logs[0]
+	if event.Address != contract || len(event.Topics) != 1 || event.Topics[0] != common.BigToHash(big.NewInt(1)) ||
+		!bytes.Equal(event.Data, common.LeftPadBytes([]byte{42}, 32)) || event.TxHash != txHash || event.BlockHash != blockHash ||
+		event.BlockNumber != uint64(height) || event.TxIndex != 0 || event.Index != 0 || event.Removed {
+		t.Fatalf("unexpected contract event log: %+v", event)
+	}
+	t.Logf("EVM contract call committed at height=%d gas=%d logs=%d tx_index=%d log_index=%d", height, called.GasUsed, len(called.Logs), event.TxIndex, event.Index)
+	ctx, err = application.CreateQueryContext(height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	slot := common.Hash{}
+	wantSlot := common.BigToHash(big.NewInt(42))
+	if value := application.EVMKeeper.GetState(ctx, contract, slot); value != wantSlot {
+		t.Fatalf("unexpected committed contract state: %s", value)
+	}
+	denom := profile.Chain.NativeDenom
+	senderBefore := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(sender.Bytes()), denom).Amount
+	contractBefore := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(contract.Bytes()), denom).Amount
+	revertNonce := application.EVMKeeper.GetNonce(ctx, sender)
+	reverted, responseData, _, _ := run(&contract, revertNonce, []byte{1}, 1)
+	height = application.LastBlockHeight()
+	logs, err = evmtypes.DecodeTxLogs(responseData, uint64(height))
+	if err != nil || reverted.VmError != "execution reverted" || len(logs) != 0 {
+		t.Fatalf("unexpected reverted transaction: vm_error=%q logs=%d decode_err=%v", reverted.VmError, len(logs), err)
+	}
+	ctx, err = application.CreateQueryContext(height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if value := application.EVMKeeper.GetState(ctx, contract, slot); value != wantSlot {
+		t.Fatalf("reverted contract write persisted: %s", value)
+	}
+	senderAfter := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(sender.Bytes()), denom).Amount
+	contractAfter := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(contract.Bytes()), denom).Amount
+	nonceAfter := application.EVMKeeper.GetNonce(ctx, sender)
+	fee := math.NewIntFromUint64(reverted.GasUsed).MulRaw(1_000_000_000)
+	if !senderBefore.Sub(senderAfter).Equal(fee) || !contractAfter.Equal(contractBefore) || nonceAfter != revertNonce+1 {
+		t.Fatalf("unexpected revert accounting: sender debit=%s contract credit=%s nonce=%d to %d",
+			senderBefore.Sub(senderAfter), contractAfter.Sub(contractBefore), revertNonce, nonceAfter)
+	}
+	t.Logf("EVM contract reverted at height=%d gas=%d logs=%d storage=42 fee=%s nonce=%d to %d",
+		height, reverted.GasUsed, len(logs), fee, revertNonce, nonceAfter)
+
+}
+
+func checkPublicBNativeSupply(t *testing.T, application *evmd.EVMD, ctx sdk.Context, denom string) math.Int {
+	t.Helper()
+	ordinary, modules := math.ZeroInt(), math.ZeroInt()
+	application.BankKeeper.IterateAllBalances(ctx, func(address sdk.AccAddress, coin sdk.Coin) bool {
+		if coin.Denom == denom {
+			if _, isModule := application.AccountKeeper.GetAccount(ctx, address).(sdk.ModuleAccountI); isModule {
+				modules = modules.Add(coin.Amount)
+			} else {
+				ordinary = ordinary.Add(coin.Amount)
+			}
+		}
+		return false
+	})
+	supply := application.BankKeeper.GetSupply(ctx, denom).Amount
+	if summed := ordinary.Add(modules); !supply.Equal(summed) {
+		t.Fatalf("native supply %s differs from account sum %s", supply, summed)
+	}
+	t.Logf("supply-ledger height=%d ordinary=%s modules=%s supply=%s", ctx.BlockHeight(), ordinary, modules, supply)
+	return supply
+}
+
+func publicBNativeSupplyEvents(t *testing.T, block *abci.ResponseFinalizeBlock, denom string) (math.Int, math.Int) {
+	t.Helper()
+	minted, burned := math.ZeroInt(), math.ZeroInt()
+	accumulate := func(events []abci.Event) {
+		for _, event := range events {
+			if event.Type != banktypes.EventTypeCoinMint && event.Type != banktypes.EventTypeCoinBurn {
+				continue
+			}
+			for _, attr := range event.Attributes {
+				if attr.Key != sdk.AttributeKeyAmount {
+					continue
+				}
+				coins, err := sdk.ParseCoinsNormalized(attr.Value)
+				if err != nil {
+					t.Fatalf("invalid %s amount %q: %v", event.Type, attr.Value, err)
+				}
+				if event.Type == banktypes.EventTypeCoinMint {
+					minted = minted.Add(coins.AmountOf(denom))
+				} else {
+					burned = burned.Add(coins.AmountOf(denom))
+				}
+			}
+		}
+	}
+	accumulate(block.Events)
+	for _, result := range block.TxResults {
+		accumulate(result.Events)
+	}
+	return minted, burned
+}
