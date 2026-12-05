@@ -183,17 +183,22 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	denom := profile.Chain.NativeDenom
 	const raisedFeeHeight int64 = 3
 	const priorityFeeHeight int64 = 5
+	const cappedPriorityFeeHeight int64 = 6
 	const priorityFee int64 = 100_000_000
 	const feeCapHeadroom int64 = 500_000_000
+	const cappedFeeHeadroom int64 = 50_000_000
 	var senderBefore, recipientBefore math.Int
 	var nonceBefore uint64
 	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
 		height := int64(index + 1)
 		expectedEventFee := math.LegacyNewDec(expectedFee).String()
-		hasTransfer := height == raisedFeeHeight || height == priorityFeeHeight
-		var tipCap int64
-		if height == priorityFeeHeight {
-			tipCap = priorityFee
+		hasTransfer := height == raisedFeeHeight || height == priorityFeeHeight || height == cappedPriorityFeeHeight
+		var tipCap, headroom int64
+		switch height {
+		case priorityFeeHeight:
+			tipCap, headroom = priorityFee, feeCapHeadroom
+		case cappedPriorityFeeHeight:
+			tipCap, headroom = priorityFee, cappedFeeHeadroom
 		}
 		hash := sha256.Sum256([]byte{byte(height)})
 		var txs [][]byte
@@ -213,7 +218,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				// block's raised base fee is the constraint being tested.
 				feeCaps = []int64{expectedFee - 1, expectedFee}
 			} else {
-				feeCaps = []int64{expectedFee + feeCapHeadroom}
+				feeCaps = []int64{expectedFee + headroom}
 			}
 			txConfig := application.GetTxConfig()
 			for _, feeCap := range feeCaps {
@@ -309,6 +314,9 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			recipientAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
 			nonceAfter := application.EVMKeeper.GetNonce(query, sender)
 			effectiveGasPrice := expectedFee + tipCap
+			if height == cappedPriorityFeeHeight {
+				effectiveGasPrice = 1_050_000_000
+			}
 			wantFee := math.NewInt(effectiveGasPrice).MulRaw(21_000)
 			wantDebit := wantFee.AddRaw(1)
 			if debit := senderBefore.Sub(senderAfter); !debit.Equal(wantDebit) ||
