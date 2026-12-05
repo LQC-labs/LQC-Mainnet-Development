@@ -126,12 +126,13 @@ func validateMainnetState(a mainnetSDKView, doc *MainnetDocument, state map[stri
 			return nil, err
 		}
 	}
-	var allocationSHA256 string
+	report := &MainnetReport{GenesisSHA256: digest, ChainID: doc.ChainID, EVMChainID: doc.Profile.Chain.EVMChainID, NativeDenom: denom, DisplayDenom: meta.Display, Decimals: decimals, TotalSupply: bank.Supply.String(), Validators: validators, LaunchApproved: false}
 	if allocation != nil {
 		if err := allocation.compare(balances, validators); err != nil {
 			return nil, err
 		}
-		allocationSHA256 = allocation.digest
+		report.AllocationSHA256 = allocation.digest
+		report.publicTestnetBPreflight = &verifiedPublicTestnetBInputs{genesisSHA256: digest, allocation: allocation}
 	}
-	return &MainnetReport{GenesisSHA256: digest, AllocationSHA256: allocationSHA256, ChainID: doc.ChainID, EVMChainID: doc.Profile.Chain.EVMChainID, NativeDenom: denom, DisplayDenom: meta.Display, Decimals: decimals, TotalSupply: bank.Supply.String(), Validators: validators, LaunchApproved: false}, nil
+	return report, nil
 }

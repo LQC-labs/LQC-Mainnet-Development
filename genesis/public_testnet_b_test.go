@@ -22,6 +22,7 @@ import (
 	"github.com/LQC-labs/LQC-Mainnet-Development/app"
 	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
 	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
+	cmted25519 "github.com/cometbft/cometbft/crypto/ed25519"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 )
@@ -109,6 +110,8 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	if err != nil || bound.GenesisSHA256 != digest || bound.AllocationSHA256 != allocationDigest {
 		t.Fatalf("exact allocation match failed: report=%+v err=%v", bound, err)
 	}
+
+	checkPublicBValidatorSlots(t, bound, report, records[1:5], digest, allocationDigest)
 
 	binary := os.Getenv("LQC_STEP2_CLI_BINARY")
 	if binary == "" {
@@ -341,6 +344,69 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	runModified("wrong-display", mutateBank(func(bank *banktypes.GenesisState) {
 		bank.DenomMetadata[0].Symbol = "LQC"
 	}), "requires LQCTEST display and symbol")
+}
+
+func checkPublicBValidatorSlots(t *testing.T, validated, economicOnly *genesis.MainnetReport, validators [][]string, genesisHash, allocationHash string) {
+	t.Helper()
+	keys := make([]cmted25519.PubKey, len(validators))
+	for i, row := range validators {
+		rawKey, err := hex.DecodeString(row[10])
+		if err != nil {
+			t.Fatal(err)
+		}
+		keys[i] = cmted25519.PubKey(rawKey)
+		result, err := genesis.CheckPublicTestnetBValidatorSlot(validated, row[0], row[2], keys[i])
+		want := genesis.PublicTestnetBValidatorPreflight{
+			Slot: row[0], AccountAddress: row[2], ConsensusPublicKey: row[10],
+			GenesisSHA256: genesisHash, AllocationSHA256: allocationHash,
+		}
+		if err != nil || result == nil || *result != want {
+			t.Fatalf("preflight %s: report=%+v err=%v", row[0], result, err)
+		}
+		data, err := json.Marshal(result)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("validator-preflight case=match-%s result=%s", row[0], data)
+	}
+
+	reject := func(label string, report *genesis.MainnetReport, slot, address string, key cmted25519.PubKey, message string) {
+		t.Helper()
+		result, err := genesis.CheckPublicTestnetBValidatorSlot(report, slot, address, key)
+		if result != nil || err == nil || !strings.Contains(err.Error(), message) {
+			t.Fatalf("preflight %s: report=%+v err=%v", label, result, err)
+		}
+		t.Logf("validator-preflight case=%s rejected: %s", label, err)
+	}
+	v1, v2 := validators[0], validators[1]
+	reject("unknown-slot", validated, "V5", v1[2], keys[0], "invalid public Testnet B validator slot")
+	reject("non-validator-slot", validated, "T1", v1[2], keys[0], "invalid public Testnet B validator slot")
+	reject("different-validator-slot", validated, "V2", v1[2], keys[0], "account address differs")
+	reject("account-mismatch", validated, "V1", v2[2], keys[0], "account address differs")
+	reject("key-mismatch", validated, "V1", v1[2], keys[1], "local consensus public key differs")
+	reject("malformed-key", validated, "V1", v1[2], keys[0][:31], "local consensus public key differs")
+	reject("missing-report", nil, "V1", v1[2], keys[0], "validated public Testnet B Genesis and allocation required")
+	reject("economic-only-report", economicOnly, "V1", v1[2], keys[0], "validated public Testnet B Genesis and allocation required")
+
+	var decoded genesis.MainnetReport
+	raw, err := json.Marshal(validated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &decoded); err != nil {
+		t.Fatal(err)
+	}
+	reject("json-display-report", &decoded, "V1", v1[2], keys[0], "validated public Testnet B Genesis and allocation required")
+
+	displayCopy := *validated
+	displayCopy.GenesisSHA256 = strings.Repeat("0", 64)
+	displayCopy.AllocationSHA256 = strings.Repeat("0", 64)
+	displayCopy.Validators = nil
+	result, err := genesis.CheckPublicTestnetBValidatorSlot(&displayCopy, "V1", v1[2], keys[0])
+	if err != nil || result == nil || result.GenesisSHA256 != genesisHash || result.AllocationSHA256 != allocationHash {
+		t.Fatalf("preflight used untrusted display fields: report=%+v err=%v", result, err)
+	}
+	t.Log("validator-preflight case=verified-input-hashes retained")
 }
 
 func publicBAllocationRecords(t *testing.T, ctx *app.GenesisValidationContext, doc genesis.MainnetDocument, report *genesis.MainnetReport) [][]string {

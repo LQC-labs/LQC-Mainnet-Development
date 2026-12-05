@@ -63,6 +63,8 @@ type MainnetReport struct {
 	TotalSupply      string             `json:"total_supply"`
 	Validators       []MainnetValidator `json:"validators"`
 	LaunchApproved   bool               `json:"launch_approved"`
+
+	publicTestnetBPreflight *verifiedPublicTestnetBInputs
 }
 
 // DecodeMainnetConfig rejects incomplete profiles without filling defaults.
