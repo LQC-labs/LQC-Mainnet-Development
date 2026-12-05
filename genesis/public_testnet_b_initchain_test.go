@@ -7,6 +7,7 @@ package genesis_test
 
 import (
 	"bytes"
+	"crypto/ecdsa"
 	"crypto/sha256"
 	"encoding/hex"
 	"maps"
@@ -256,29 +257,12 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 					{publicChainID, expectedFee + headroom},
 				}
 			}
-			txConfig := application.GetTxConfig()
 			for _, transfer := range transfers {
-				chainID := new(big.Int).SetUint64(transfer.chainID)
-				signer := ethtypes.LatestSignerForChainID(chainID)
-				signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
-					ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
+				data := &ethtypes.DynamicFeeTx{
+					ChainID: new(big.Int).SetUint64(transfer.chainID), Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
 					Gas: 21_000, GasFeeCap: big.NewInt(transfer.feeCap), GasTipCap: big.NewInt(tipCap),
-				})
-				if err != nil {
-					t.Fatal(err)
 				}
-				var msg evmtypes.MsgEthereumTx
-				if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
-					t.Fatal(err)
-				}
-				tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
-				if err != nil {
-					t.Fatal(err)
-				}
-				rawTx, err := txConfig.TxEncoder()(tx)
-				if err != nil {
-					t.Fatal(err)
-				}
+				_, rawTx := encodePublicBEVMTransaction(t, application, key, denom, data)
 				txs = append(txs, rawTx)
 			}
 		}
@@ -382,6 +366,95 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
+	checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime)
+}
+
+func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, denom string, data *ethtypes.DynamicFeeTx) (common.Hash, []byte) {
+	t.Helper()
+	signer := ethtypes.LatestSignerForChainID(data.ChainID)
+	signed, err := ethtypes.SignNewTx(key, signer, data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var msg evmtypes.MsgEthereumTx
+	if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
+		t.Fatal(err)
+	}
+	txConfig := application.GetTxConfig()
+	tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := txConfig.TxEncoder()(tx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return signed.Hash(), raw
+}
+
+func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time) {
+	t.Helper()
+	// Return a 13-byte runtime that logs the value 42 with one topic, 1.
+	runtimeCode := common.FromHex("602a600052600160206000a100")
+	initCode := append(common.FromHex("600d600c600039600d6000f3"), runtimeCode...)
+	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
+	ctx, err := application.CreateQueryContext(application.LastBlockHeight(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nonce := application.EVMKeeper.GetNonce(ctx, sender)
+	contract := ethcrypto.CreateAddress(sender, nonce)
+	chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
+	run := func(to *common.Address, nonce uint64, code []byte) (*evmtypes.MsgEthereumTxResponse, []byte, common.Hash, common.Hash) {
+		t.Helper()
+		txHash, raw := encodePublicBEVMTransaction(t, application, key, profile.Chain.NativeDenom, &ethtypes.DynamicFeeTx{
+			ChainID: chainID, Nonce: nonce, To: to, Data: code, Gas: 100_000,
+			GasFeeCap: big.NewInt(1_000_000_000), GasTipCap: big.NewInt(0), Value: big.NewInt(0),
+		})
+		height := application.LastBlockHeight() + 1
+		blockHash := sha256.Sum256([]byte{byte(height)})
+		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
+			Height: height, Time: genesisTime.Add(time.Duration(height-1) * time.Second), Hash: blockHash[:],
+			Txs: [][]byte{raw}, NextValidatorsHash: validators.Hash(), ProposerAddress: validators.GetProposer().Address,
+		})
+		if err != nil || block == nil || len(block.TxResults) != 1 || block.TxResults[0].Code != 0 {
+			t.Fatalf("contract transaction failed at height %d: %+v, %v", height, block, err)
+		}
+		result, err := evmtypes.DecodeTxResponse(block.TxResults[0].Data)
+		if err != nil || result.VmError != "" || result.Hash != txHash.Hex() || result.GasUsed == 0 {
+			t.Fatalf("invalid contract transaction response: %+v, %v", result, err)
+		}
+		if _, err := application.Commit(); err != nil {
+			t.Fatal(err)
+		}
+		return result, block.TxResults[0].Data, txHash, blockHash
+	}
+	created, _, _, _ := run(nil, nonce, initCode)
+	ctx, err = application.CreateQueryContext(application.LastBlockHeight(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	codeHash := application.EVMKeeper.GetCodeHash(ctx, contract)
+	if code := application.EVMKeeper.GetCode(ctx, codeHash); !bytes.Equal(code, runtimeCode) || len(created.Logs) != 0 {
+		t.Fatalf("unexpected deployed runtime or constructor logs: code=%x logs=%v", code, created.Logs)
+	}
+	t.Logf("EVM contract deployed at height=%d gas=%d runtime_bytes=%d", application.LastBlockHeight(), created.GasUsed, len(runtimeCode))
+	called, responseData, txHash, blockHash := run(&contract, nonce+1, nil)
+	height := application.LastBlockHeight()
+	// Use the SDK decoder also used by its RPC backend. Raw message logs
+	// omit metadata that the decoder restores from the response and height.
+	logs, err := evmtypes.DecodeTxLogs(responseData, uint64(height))
+	if err != nil || len(logs) != 1 {
+		t.Fatalf("expected one contract event log: got %d, err=%v", len(logs), err)
+	}
+	event := logs[0]
+	if event.Address != contract || len(event.Topics) != 1 || event.Topics[0] != common.BigToHash(big.NewInt(1)) ||
+		!bytes.Equal(event.Data, common.LeftPadBytes([]byte{42}, 32)) || event.TxHash != txHash || event.BlockHash != blockHash ||
+		event.BlockNumber != uint64(height) || event.TxIndex != 0 || event.Index != 0 || event.Removed {
+		t.Fatalf("unexpected contract event log: %+v", event)
+	}
+	t.Logf("EVM contract call committed at height=%d gas=%d logs=%d tx_index=%d log_index=%d", height, called.GasUsed, len(called.Logs), event.TxIndex, event.Index)
+
 }
 
 func checkPublicBNativeSupply(t *testing.T, application *evmd.EVMD, ctx sdk.Context, denom string) math.Int {
