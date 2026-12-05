@@ -394,9 +394,10 @@ func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecds
 
 func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time) {
 	t.Helper()
-	// Return a 13-byte runtime that logs the value 42 with one topic, 1.
-	runtimeCode := common.FromHex("602a600052600160206000a100")
-	initCode := append(common.FromHex("600d600c600039600d6000f3"), runtimeCode...)
+	// Store 42 plus calldata size, emit one log, then revert if calldata is
+	// nonempty. This exercises rollback after both a write and a log.
+	runtimeCode := common.FromHex("36602a01600055602a600052600160206000a13615601d5760006000fd5b00")
+	initCode := append(common.FromHex("601f600c600039601f6000f3"), runtimeCode...)
 	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
 	ctx, err := application.CreateQueryContext(application.LastBlockHeight(), false)
 	if err != nil {
@@ -405,11 +406,11 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 	nonce := application.EVMKeeper.GetNonce(ctx, sender)
 	contract := ethcrypto.CreateAddress(sender, nonce)
 	chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
-	run := func(to *common.Address, nonce uint64, code []byte) (*evmtypes.MsgEthereumTxResponse, []byte, common.Hash, common.Hash) {
+	run := func(to *common.Address, nonce uint64, code []byte, value int64) (*evmtypes.MsgEthereumTxResponse, []byte, common.Hash, common.Hash) {
 		t.Helper()
 		txHash, raw := encodePublicBEVMTransaction(t, application, key, profile.Chain.NativeDenom, &ethtypes.DynamicFeeTx{
 			ChainID: chainID, Nonce: nonce, To: to, Data: code, Gas: 100_000,
-			GasFeeCap: big.NewInt(1_000_000_000), GasTipCap: big.NewInt(0), Value: big.NewInt(0),
+			GasFeeCap: big.NewInt(1_000_000_000), GasTipCap: big.NewInt(0), Value: big.NewInt(value),
 		})
 		height := application.LastBlockHeight() + 1
 		blockHash := sha256.Sum256([]byte{byte(height)})
@@ -421,7 +422,7 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 			t.Fatalf("contract transaction failed at height %d: %+v, %v", height, block, err)
 		}
 		result, err := evmtypes.DecodeTxResponse(block.TxResults[0].Data)
-		if err != nil || result.VmError != "" || result.Hash != txHash.Hex() || result.GasUsed == 0 {
+		if err != nil || result.Hash != txHash.Hex() || result.GasUsed == 0 {
 			t.Fatalf("invalid contract transaction response: %+v, %v", result, err)
 		}
 		if _, err := application.Commit(); err != nil {
@@ -429,22 +430,22 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 		}
 		return result, block.TxResults[0].Data, txHash, blockHash
 	}
-	created, _, _, _ := run(nil, nonce, initCode)
+	created, _, _, _ := run(nil, nonce, initCode, 0)
 	ctx, err = application.CreateQueryContext(application.LastBlockHeight(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	codeHash := application.EVMKeeper.GetCodeHash(ctx, contract)
-	if code := application.EVMKeeper.GetCode(ctx, codeHash); !bytes.Equal(code, runtimeCode) || len(created.Logs) != 0 {
+	if code := application.EVMKeeper.GetCode(ctx, codeHash); !bytes.Equal(code, runtimeCode) || created.VmError != "" || len(created.Logs) != 0 {
 		t.Fatalf("unexpected deployed runtime or constructor logs: code=%x logs=%v", code, created.Logs)
 	}
 	t.Logf("EVM contract deployed at height=%d gas=%d runtime_bytes=%d", application.LastBlockHeight(), created.GasUsed, len(runtimeCode))
-	called, responseData, txHash, blockHash := run(&contract, nonce+1, nil)
+	called, responseData, txHash, blockHash := run(&contract, nonce+1, nil, 0)
 	height := application.LastBlockHeight()
 	// Use the SDK decoder also used by its RPC backend. Raw message logs
 	// omit metadata that the decoder restores from the response and height.
 	logs, err := evmtypes.DecodeTxLogs(responseData, uint64(height))
-	if err != nil || len(logs) != 1 {
+	if err != nil || called.VmError != "" || len(logs) != 1 {
 		t.Fatalf("expected one contract event log: got %d, err=%v", len(logs), err)
 	}
 	event := logs[0]
@@ -454,6 +455,42 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 		t.Fatalf("unexpected contract event log: %+v", event)
 	}
 	t.Logf("EVM contract call committed at height=%d gas=%d logs=%d tx_index=%d log_index=%d", height, called.GasUsed, len(called.Logs), event.TxIndex, event.Index)
+	ctx, err = application.CreateQueryContext(height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	slot := common.Hash{}
+	wantSlot := common.BigToHash(big.NewInt(42))
+	if value := application.EVMKeeper.GetState(ctx, contract, slot); value != wantSlot {
+		t.Fatalf("unexpected committed contract state: %s", value)
+	}
+	denom := profile.Chain.NativeDenom
+	senderBefore := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(sender.Bytes()), denom).Amount
+	contractBefore := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(contract.Bytes()), denom).Amount
+	revertNonce := application.EVMKeeper.GetNonce(ctx, sender)
+	reverted, responseData, _, _ := run(&contract, revertNonce, []byte{1}, 1)
+	height = application.LastBlockHeight()
+	logs, err = evmtypes.DecodeTxLogs(responseData, uint64(height))
+	if err != nil || reverted.VmError != "execution reverted" || len(logs) != 0 {
+		t.Fatalf("unexpected reverted transaction: vm_error=%q logs=%d decode_err=%v", reverted.VmError, len(logs), err)
+	}
+	ctx, err = application.CreateQueryContext(height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if value := application.EVMKeeper.GetState(ctx, contract, slot); value != wantSlot {
+		t.Fatalf("reverted contract write persisted: %s", value)
+	}
+	senderAfter := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(sender.Bytes()), denom).Amount
+	contractAfter := application.BankKeeper.GetBalance(ctx, sdk.AccAddress(contract.Bytes()), denom).Amount
+	nonceAfter := application.EVMKeeper.GetNonce(ctx, sender)
+	fee := math.NewIntFromUint64(reverted.GasUsed).MulRaw(1_000_000_000)
+	if !senderBefore.Sub(senderAfter).Equal(fee) || !contractAfter.Equal(contractBefore) || nonceAfter != revertNonce+1 {
+		t.Fatalf("unexpected revert accounting: sender debit=%s contract credit=%s nonce=%d to %d",
+			senderBefore.Sub(senderAfter), contractAfter.Sub(contractBefore), revertNonce, nonceAfter)
+	}
+	t.Logf("EVM contract reverted at height=%d gas=%d logs=%d storage=42 fee=%s nonce=%d to %d",
+		height, reverted.GasUsed, len(logs), fee, revertNonce, nonceAfter)
 
 }
 
