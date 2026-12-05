@@ -10,11 +10,13 @@ import (
 	"crypto/ecdsa"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"maps"
 	"math/big"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -47,20 +49,50 @@ type publicBInitChainOptions map[string]any
 
 func (o publicBInitChainOptions) Get(key string) any { return o[key] }
 
+type publicBCommit struct {
+	Height  int64  `json:"height"`
+	AppHash string `json:"app_hash"`
+}
+
 func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	const child = "LQC_TEST_PUBLIC_GENESIS_B_INIT_CHAIN"
+	const commitFile = "LQC_TEST_PUBLIC_GENESIS_B_COMMITS"
+	const blockCount = 9
 	mode := os.Getenv(child)
 	if mode == "" {
+		var reference []publicBCommit
 		for _, mode := range []string{"declared", "gentx-only"} {
 			t.Run(mode, func(t *testing.T) {
+				path := filepath.Join(t.TempDir(), "commits.json")
 				cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestPublicTestnetBInMemoryInitChain$", "-test.v")
-				cmd.Env = append(os.Environ(), child+"="+mode)
+				cmd.Env = append(os.Environ(), child+"="+mode, commitFile+"="+path)
 				output, err := cmd.CombinedOutput()
 				if err != nil {
 					t.Fatalf("isolated InitChain subprocess: %v\n%s", err, output)
 				}
 				t.Log(string(output))
+				raw, err := os.ReadFile(path)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var actual []publicBCommit
+				if err := json.Unmarshal(raw, &actual); err != nil || len(actual) != blockCount {
+					t.Fatalf("invalid application commitments for %s: %+v, %v", mode, actual, err)
+				}
+				for i, commit := range actual {
+					if commit.Height != int64(i+1) || len(commit.AppHash) != sha256.Size*2 {
+						t.Fatalf("missing or malformed app hash for %s at height %d: %+v", mode, i+1, commit)
+					}
+				}
+				if mode == "declared" {
+					reference = actual
+				} else if !slices.Equal(reference, actual) {
+					t.Fatalf("app commitments differ between Genesis forms:\n declared=%+v\n gentx-only=%+v", reference, actual)
+				}
 			})
+		}
+		if !t.Failed() {
+			t.Logf("Both Genesis forms produced identical committed app hashes at heights 1 through %d", blockCount)
 		}
 		return
 	}
@@ -121,6 +153,16 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	application.SetVersion(app.Version)
 	if err := application.LoadLatestVersion(); err != nil {
 		t.Fatal(err)
+	}
+
+	commits := make([]publicBCommit, 0, blockCount)
+	recordCommit := func(height int64, appHash []byte) {
+		t.Helper()
+		committed := application.LastCommitID()
+		if committed.Version != height || !bytes.Equal(committed.Hash, appHash) {
+			t.Fatalf("height %d finalized app hash %X differs from committed state: %v", height, appHash, committed)
+		}
+		commits = append(commits, publicBCommit{Height: height, AppHash: hex.EncodeToString(committed.Hash)})
 	}
 
 	validators := make([]*cmttypes.Validator, 0, len(fixtureValidators))
@@ -335,6 +377,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if application.LastBlockHeight() != height {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
+		recordCommit(height, block.AppHash)
 		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
 		query, err := application.CreateQueryContext(height, false)
 		if err != nil {
@@ -366,7 +409,17 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
-	checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime)
+	checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime, recordCommit)
+	if len(commits) != blockCount {
+		t.Fatalf("collected %d application commitments, expected %d", len(commits), blockCount)
+	}
+	results, err := json.Marshal(commits)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(os.Getenv(commitFile), results, 0600); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, denom string, data *ethtypes.DynamicFeeTx) (common.Hash, []byte) {
@@ -392,7 +445,7 @@ func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecds
 	return signed.Hash(), raw
 }
 
-func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time) {
+func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time, recordCommit func(int64, []byte)) {
 	t.Helper()
 	// Store 42 plus calldata size, emit one log, then revert if calldata is
 	// nonempty. This exercises rollback after both a write and a log.
@@ -428,6 +481,7 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 		if _, err := application.Commit(); err != nil {
 			t.Fatal(err)
 		}
+		recordCommit(height, block.AppHash)
 		return result, block.TxResults[0].Data, txHash, blockHash
 	}
 	created, _, _, _ := run(nil, nonce, initCode, 0)
