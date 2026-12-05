@@ -212,6 +212,10 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	const priorityFee int64 = 100_000_000
 	const feeCapHeadroom int64 = 500_000_000
 	const cappedFeeHeadroom int64 = 50_000_000
+	foreignChainIDs := []uint64{
+		chainconfig.MainnetChainConfig().EVMChainID,
+		chainconfig.TestOnlyDevnetConfig().Chain.EVMChainID,
+	}
 	var senderBefore, recipientBefore math.Int
 	var nonceBefore uint64
 	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
@@ -235,21 +239,30 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			senderBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
 			recipientBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
 			nonceBefore = application.EVMKeeper.GetNonce(query, sender)
-			chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
-			signer := ethtypes.LatestSignerForChainID(chainID)
-			feeCaps := []int64{expectedFee}
+			publicChainID := profile.Chain.EVMChainID
+			type transfer struct {
+				chainID uint64
+				feeCap  int64
+			}
+			transfers := []transfer{{publicChainID, expectedFee + headroom}}
 			if height == raisedFeeHeight {
 				// Keep the first cap above the global floor so the current
 				// block's raised base fee is the constraint being tested.
-				feeCaps = []int64{expectedFee - 1, expectedFee}
-			} else {
-				feeCaps = []int64{expectedFee + headroom}
+				transfers = []transfer{{publicChainID, expectedFee - 1}, {publicChainID, expectedFee}}
+			} else if height == priorityFeeHeight {
+				transfers = []transfer{
+					{foreignChainIDs[0], expectedFee + headroom},
+					{foreignChainIDs[1], expectedFee + headroom},
+					{publicChainID, expectedFee + headroom},
+				}
 			}
 			txConfig := application.GetTxConfig()
-			for _, feeCap := range feeCaps {
+			for _, transfer := range transfers {
+				chainID := new(big.Int).SetUint64(transfer.chainID)
+				signer := ethtypes.LatestSignerForChainID(chainID)
 				signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
 					ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
-					Gas: 21_000, GasFeeCap: big.NewInt(feeCap), GasTipCap: big.NewInt(tipCap),
+					Gas: 21_000, GasFeeCap: big.NewInt(transfer.feeCap), GasTipCap: big.NewInt(tipCap),
 				})
 				if err != nil {
 					t.Fatal(err)
@@ -309,6 +322,15 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 					t.Fatalf("expected below-base-fee rejection at height %d: code=%d log=%s", height, rejected.Code, rejected.Log)
 				}
 				t.Logf("Rejected EVM transfer at height=%d fee_cap=%d base_fee=%d code=%d", height, expectedFee-1, expectedFee, rejected.Code)
+			}
+			if height == priorityFeeHeight {
+				for i, chainID := range foreignChainIDs {
+					rejected := block.TxResults[i]
+					if rejected.Code == 0 || !strings.Contains(strings.ToLower(rejected.Log), "invalid chain id") {
+						t.Fatalf("expected transaction chain ID %d to be rejected: code=%d log=%s", chainID, rejected.Code, rejected.Log)
+					}
+					t.Logf("Rejected EVM transfer at height=%d signed_chain_id=%d code=%d", height, chainID, rejected.Code)
+				}
 			}
 			result := block.TxResults[len(txs)-1]
 			if result.Code != 0 || result.GasUsed != 21_000 {
