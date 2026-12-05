@@ -85,6 +85,10 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 		t.Fatalf("regression requires exact committed height 11; got %d", before.Height)
 	}
 	writeRestartEvidence(t, root, "before.json", before)
+	signingSnapshot, err := os.ReadFile(filepath.Join(home, "data", "priv_validator_state.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	invokeRestartChild(t, root, "restart", "^TestRestartRuntimeChild$", []string{"LQC_RESTART_HOME=" + home, "LQC_RESTART_TARGET=21"})
 	after, err := readRestartEvidence(home)
 	if err != nil {
@@ -115,7 +119,8 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 	}{
 		{"same-height-app-hash-mismatch", "TestRestartAppHashMismatchChild", "LQC_RESTART_HASH_MISMATCH_HOME", 0},
 		{"signer-next-height", "TestRestartSignerNextHeightChild", "LQC_RESTART_SIGNER_NEXT_HOME", 1},
-		{"signer-ahead", "TestRestartSignerAheadChild", "LQC_RESTART_SIGNER_AHEAD_HOME", 2},
+		{"signer-ahead", "TestRestartSignerHeightMismatchChild", "LQC_RESTART_SIGNER_MISMATCH_HOME", 2},
+		{"signer-behind", "TestRestartSignerHeightMismatchChild", "LQC_RESTART_SIGNER_MISMATCH_HOME", 0},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			copyHome := filepath.Join(root, tc.name+"-home")
@@ -140,7 +145,13 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 			}); err != nil {
 				t.Fatal(err)
 			}
-			if tc.signingHeightOffset > 0 {
+			switch {
+			case tc.name == "signer-behind":
+				// Replay the signed snapshot from the first clean shutdown in the copy.
+				if err := os.WriteFile(filepath.Join(copyHome, "data", "priv_validator_state.json"), signingSnapshot, 0600); err != nil {
+					t.Fatal(err)
+				}
+			case tc.signingHeightOffset > 0:
 				signFutureRestartVote(t, copyHome, after.Height+tc.signingHeightOffset)
 			}
 			invokeRestartChild(t, root, tc.name, "^"+tc.child+"$", []string{tc.homeEnv + "=" + copyHome})
@@ -247,8 +258,8 @@ func TestRestartSignerNextHeightChild(t *testing.T) {
 	t.Logf("SIGNER_NEXT_HEIGHT_ACCEPTED committed=%d signed=%d; signing state unchanged", evidence.Height, evidence.SignedHeight)
 }
 
-func TestRestartSignerAheadChild(t *testing.T) {
-	home := os.Getenv("LQC_RESTART_SIGNER_AHEAD_HOME")
+func TestRestartSignerHeightMismatchChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_SIGNER_MISMATCH_HOME")
 	if home == "" {
 		t.Skip("isolated signer height subprocess only")
 	}
@@ -260,7 +271,7 @@ func TestRestartSignerAheadChild(t *testing.T) {
 	n, err := Open(home)
 	if n != nil {
 		_ = n.Close()
-		t.Fatal("future signing state returned a runnable node")
+		t.Fatal("inconsistent signing state returned a runnable node")
 	}
 	if err == nil || !strings.Contains(err.Error(), "signing state inconsistent with committed height") {
 		t.Fatalf("expected signer height rejection, got %v", err)
@@ -273,7 +284,7 @@ func TestRestartSignerAheadChild(t *testing.T) {
 	if err = cmtjson.Unmarshal(signingAfter, &signed); err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("SIGNER_AHEAD_REJECTED signed=%d; signing state unchanged", signed.Height)
+	t.Logf("SIGNER_HEIGHT_MISMATCH_REJECTED signed=%d; signing state unchanged", signed.Height)
 }
 
 func invokeRestartChild(t *testing.T, root, name, pattern string, environment []string) {
