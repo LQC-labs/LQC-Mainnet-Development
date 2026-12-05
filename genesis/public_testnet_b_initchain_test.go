@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"maps"
 	"math/big"
 	"os"
 	"os/exec"
@@ -46,15 +47,23 @@ func (o publicBInitChainOptions) Get(key string) any { return o[key] }
 
 func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	const child = "LQC_TEST_PUBLIC_GENESIS_B_INIT_CHAIN"
-	if os.Getenv(child) != "1" {
-		cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestPublicTestnetBInMemoryInitChain$", "-test.v")
-		cmd.Env = append(os.Environ(), child+"=1")
-		output, err := cmd.CombinedOutput()
-		if err != nil {
-			t.Fatalf("isolated InitChain subprocess: %v\n%s", err, output)
+	mode := os.Getenv(child)
+	if mode == "" {
+		for _, mode := range []string{"declared", "gentx-only"} {
+			t.Run(mode, func(t *testing.T) {
+				cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestPublicTestnetBInMemoryInitChain$", "-test.v")
+				cmd.Env = append(os.Environ(), child+"="+mode)
+				output, err := cmd.CombinedOutput()
+				if err != nil {
+					t.Fatalf("isolated InitChain subprocess: %v\n%s", err, output)
+				}
+				t.Log(string(output))
+			})
 		}
-		t.Log(string(output))
 		return
+	}
+	if mode != "declared" && mode != "gentx-only" {
+		t.Fatalf("unknown InitChain fixture mode %q", mode)
 	}
 
 	network := chainconfig.NetworkPublicTestnetB
@@ -64,6 +73,10 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatal(err)
 	}
 	doc := sdkGenesisFixture(t, validation, 18, profile.Chain.CosmosChainID, 1000, publicBGentxFixtureFee)
+	fixtureValidators := doc.Consensus.Validators
+	if mode == "gentx-only" {
+		doc.Consensus.Validators = nil
+	}
 	raw, digest := mainnetBytes(t, doc)
 	path := filepath.Join(t.TempDir(), "synthetic-genesis.json")
 	if err := os.WriteFile(path, raw, 0600); err != nil {
@@ -108,17 +121,28 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	validators := make([]*cmttypes.Validator, 0, len(doc.Consensus.Validators))
-	want := make(map[string]int64, len(doc.Consensus.Validators))
-	for _, validator := range doc.Consensus.Validators {
+	validators := make([]*cmttypes.Validator, 0, len(fixtureValidators))
+	want := make(map[string]int64, len(fixtureValidators))
+	for _, validator := range fixtureValidators {
 		validators = append(validators, cmttypes.NewValidator(validator.PubKey, validator.Power))
 		want[hex.EncodeToString(validator.PubKey.Bytes())] = validator.Power
 	}
+	offlinePower := make(map[string]int64, len(report.Validators))
+	for _, validator := range report.Validators {
+		offlinePower[validator.ConsensusPublicKey] = validator.VotingPower
+	}
+	if len(report.Validators) != len(want) || !maps.Equal(offlinePower, want) {
+		t.Fatalf("unexpected offline validator set: %+v", report.Validators)
+	}
 	validatorSet := cmttypes.NewValidatorSet(validators)
+	var requestValidators []abci.ValidatorUpdate
+	if mode == "declared" {
+		requestValidators = cmttypes.TM2PB.ValidatorUpdates(validatorSet)
+	}
 	params := doc.Consensus.Params.ToProto()
 	response, err := application.InitChain(&abci.RequestInitChain{
 		ChainId: doc.ChainID, Time: doc.GenesisTime, InitialHeight: doc.InitialHeight,
-		ConsensusParams: &params, Validators: cmttypes.TM2PB.ValidatorUpdates(validatorSet), AppStateBytes: doc.AppState,
+		ConsensusParams: &params, Validators: requestValidators, AppStateBytes: doc.AppState,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -164,7 +188,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		fees.NoBaseFee || fees.EnableHeight != 1 || !fees.BaseFee.Equal(fee) || !fees.MinGasPrice.Equal(fee) {
 		t.Fatalf("unexpected initialized EVM chain or fee settings: %+v %+v", evmConfig, fees)
 	}
-	t.Logf("InitChain initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", supply, bonded, collected)
+	t.Logf("InitChain fixture=%s initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", mode, supply, bonded, collected)
 	// Fix the synthetic gas target at 15M and fee change denominator at 8.
 	// A parent at 30M raises the fee by 1/8. The next parent uses only
 	// 21,000 gas, so the calculated reduction is bounded by the floor.
