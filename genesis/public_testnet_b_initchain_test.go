@@ -13,6 +13,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -165,8 +166,8 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	}
 	t.Logf("InitChain initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", supply, bonded, collected)
 	// Fix the synthetic gas target at 15M and fee change denominator at 8.
-	// A parent at 30M raises the fee by 1/8. The next empty parent would
-	// reduce it to 984,375,000, so the configured floor applies.
+	// A parent at 30M raises the fee by 1/8. The next parent uses only
+	// 21,000 gas, so the calculated reduction is bounded by the floor.
 	if params.Block.MaxGas != blockGasLimit || fees.ElasticityMultiplier != 2 || fees.BaseFeeChangeDenominator != 8 {
 		t.Fatalf("unexpected synthetic fee adjustment parameters: max_gas=%d fees=%+v", params.Block.MaxGas, fees)
 	}
@@ -180,15 +181,17 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
 	recipient := common.BytesToAddress(bytes.Repeat([]byte{90}, common.AddressLength))
 	denom := profile.Chain.NativeDenom
-	const transferHeight int64 = 5
+	const raisedFeeHeight int64 = 3
+	const floorFeeTransferHeight int64 = 5
 	var senderBefore, recipientBefore math.Int
 	var nonceBefore uint64
 	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
 		height := int64(index + 1)
 		expectedEventFee := math.LegacyNewDec(expectedFee).String()
+		hasTransfer := height == raisedFeeHeight || height == floorFeeTransferHeight
 		hash := sha256.Sum256([]byte{byte(height)})
 		var txs [][]byte
-		if height == transferHeight {
+		if hasTransfer {
 			query, err := application.CreateQueryContext(height-1, false)
 			if err != nil {
 				t.Fatal(err)
@@ -198,27 +201,35 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			nonceBefore = application.EVMKeeper.GetNonce(query, sender)
 			chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
 			signer := ethtypes.LatestSignerForChainID(chainID)
-			signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
-				ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
-				Gas: 21_000, GasFeeCap: big.NewInt(approvedBaseFee), GasTipCap: big.NewInt(0),
-			})
-			if err != nil {
-				t.Fatal(err)
-			}
-			var msg evmtypes.MsgEthereumTx
-			if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
-				t.Fatal(err)
+			feeCaps := []int64{expectedFee}
+			if height == raisedFeeHeight {
+				// Keep the first cap above the global floor so the current
+				// block's raised base fee is the constraint being tested.
+				feeCaps = []int64{expectedFee - 1, expectedFee}
 			}
 			txConfig := application.GetTxConfig()
-			tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
-			if err != nil {
-				t.Fatal(err)
+			for _, feeCap := range feeCaps {
+				signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
+					ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
+					Gas: 21_000, GasFeeCap: big.NewInt(feeCap), GasTipCap: big.NewInt(0),
+				})
+				if err != nil {
+					t.Fatal(err)
+				}
+				var msg evmtypes.MsgEthereumTx
+				if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
+					t.Fatal(err)
+				}
+				tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
+				if err != nil {
+					t.Fatal(err)
+				}
+				rawTx, err := txConfig.TxEncoder()(tx)
+				if err != nil {
+					t.Fatal(err)
+				}
+				txs = append(txs, rawTx)
 			}
-			rawTx, err := txConfig.TxEncoder()(tx)
-			if err != nil {
-				t.Fatal(err)
-			}
-			txs = [][]byte{rawTx}
 		}
 		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
 			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:], Txs: txs,
@@ -253,8 +264,15 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if height == 2 {
 			expectedGas = blockGasLimit
 		}
-		if height == transferHeight {
-			result := block.TxResults[0]
+		if hasTransfer {
+			if height == raisedFeeHeight {
+				rejected := block.TxResults[0]
+				if rejected.Code == 0 || !strings.Contains(rejected.Log, "max fee per gas less than block base fee") {
+					t.Fatalf("expected below-base-fee rejection at height %d: code=%d log=%s", height, rejected.Code, rejected.Log)
+				}
+				t.Logf("Rejected EVM transfer at height=%d fee_cap=%d base_fee=%d code=%d", height, expectedFee-1, expectedFee, rejected.Code)
+			}
+			result := block.TxResults[len(txs)-1]
 			if result.Code != 0 || result.GasUsed != 21_000 {
 				t.Fatalf("signed EVM transfer failed or used unexpected gas: code=%d gas=%d log=%s", result.Code, result.GasUsed, result.Log)
 			}
@@ -274,7 +292,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
 		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
-		if height == transferHeight {
+		if hasTransfer {
 			query, err := application.CreateQueryContext(height, false)
 			if err != nil {
 				t.Fatal(err)
