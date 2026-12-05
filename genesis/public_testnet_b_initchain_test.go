@@ -31,6 +31,7 @@ import (
 	sdkserver "github.com/cosmos/cosmos-sdk/server"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
+	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 	"github.com/cosmos/evm/evmd"
 	evmflags "github.com/cosmos/evm/server/flags"
@@ -160,7 +161,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	ctx := application.NewContext(false)
 	info := application.EVMKeeper.GetEvmCoinInfo(ctx)
 	unit := math.NewInt(1_000_000_000_000_000_000)
-	supply := application.BankKeeper.GetSupply(ctx, "alqctest").Amount
+	supply := checkPublicBNativeSupply(t, application, ctx, profile.Chain.NativeDenom)
 	bonded := application.BankKeeper.GetBalance(ctx, authtypes.NewModuleAddress(stakingtypes.BondedPoolName), "alqctest").Amount
 	if info.Denom != "alqctest" || info.Decimals != 18 || !supply.Equal(unit.MulRaw(10_000)) || !bonded.Equal(unit.MulRaw(4_000)) {
 		t.Fatalf("unexpected initialized coin or supply: %+v supply=%s bonded=%s", info, supply, bonded)
@@ -329,11 +330,18 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
 		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
+		query, err := application.CreateQueryContext(height, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		minted, burned := publicBNativeSupplyEvents(t, block, denom)
+		nextSupply := checkPublicBNativeSupply(t, application, query, denom)
+		if expected := supply.Add(minted).Sub(burned); !nextSupply.Equal(expected) {
+			t.Fatalf("height %d supply delta mismatch: before=%s minted=%s burned=%s after=%s", height, supply, minted, burned, nextSupply)
+		}
+		t.Logf("supply-delta height=%d before=%s minted=%s burned=%s after=%s", height, supply, minted, burned, nextSupply)
+		supply = nextSupply
 		if hasTransfer {
-			query, err := application.CreateQueryContext(height, false)
-			if err != nil {
-				t.Fatal(err)
-			}
 			senderAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
 			recipientAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
 			nonceAfter := application.EVMKeeper.GetNonce(query, sender)
@@ -352,4 +360,56 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
+}
+
+func checkPublicBNativeSupply(t *testing.T, application *evmd.EVMD, ctx sdk.Context, denom string) math.Int {
+	t.Helper()
+	ordinary, modules := math.ZeroInt(), math.ZeroInt()
+	application.BankKeeper.IterateAllBalances(ctx, func(address sdk.AccAddress, coin sdk.Coin) bool {
+		if coin.Denom == denom {
+			if _, isModule := application.AccountKeeper.GetAccount(ctx, address).(sdk.ModuleAccountI); isModule {
+				modules = modules.Add(coin.Amount)
+			} else {
+				ordinary = ordinary.Add(coin.Amount)
+			}
+		}
+		return false
+	})
+	supply := application.BankKeeper.GetSupply(ctx, denom).Amount
+	if summed := ordinary.Add(modules); !supply.Equal(summed) {
+		t.Fatalf("native supply %s differs from account sum %s", supply, summed)
+	}
+	t.Logf("supply-ledger height=%d ordinary=%s modules=%s supply=%s", ctx.BlockHeight(), ordinary, modules, supply)
+	return supply
+}
+
+func publicBNativeSupplyEvents(t *testing.T, block *abci.ResponseFinalizeBlock, denom string) (math.Int, math.Int) {
+	t.Helper()
+	minted, burned := math.ZeroInt(), math.ZeroInt()
+	accumulate := func(events []abci.Event) {
+		for _, event := range events {
+			if event.Type != banktypes.EventTypeCoinMint && event.Type != banktypes.EventTypeCoinBurn {
+				continue
+			}
+			for _, attr := range event.Attributes {
+				if attr.Key != sdk.AttributeKeyAmount {
+					continue
+				}
+				coins, err := sdk.ParseCoinsNormalized(attr.Value)
+				if err != nil {
+					t.Fatalf("invalid %s amount %q: %v", event.Type, attr.Value, err)
+				}
+				if event.Type == banktypes.EventTypeCoinMint {
+					minted = minted.Add(coins.AmountOf(denom))
+				} else {
+					burned = burned.Add(coins.AmountOf(denom))
+				}
+			}
+		}
+	}
+	accumulate(block.Events)
+	for _, result := range block.TxResults {
+		accumulate(result.Events)
+	}
+	return minted, burned
 }
