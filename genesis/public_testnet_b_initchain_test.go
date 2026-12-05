@@ -84,6 +84,14 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		baseapp.SetMinGasPrices(profile.MinimumGasPrice),
 		func(b *baseapp.BaseApp) { b.SetName(app.Name) },
 	)
+	const blockGasLimit = 30_000_000
+	application.SetEndBlocker(func(ctx sdk.Context) (sdk.EndBlock, error) {
+		if ctx.BlockHeight() == 2 {
+			// Feed synthetic usage into the real FeeMarket EndBlock path.
+			ctx = ctx.WithBlockGasUsed(blockGasLimit)
+		}
+		return application.EndBlocker(ctx)
+	})
 	t.Cleanup(func() {
 		if err := application.Close(); err != nil {
 			t.Errorf("close in-memory app: %v", err)
@@ -151,9 +159,15 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatalf("unexpected initialized EVM chain or fee settings: %+v %+v", evmConfig, fees)
 	}
 	t.Logf("InitChain initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", supply, bonded, collected)
-	// Height 1 uses the configured starting fee. With no gas wanted in
-	// height 1, the height 2 fee calculation is bounded by MinGasPrice.
-	for height := int64(1); height <= 2; height++ {
+	// Fix the synthetic gas target at 15M and fee change denominator at 8.
+	// A parent at 30M raises the fee by 1/8. The next empty parent would
+	// reduce it to 984,375,000, so the configured floor applies.
+	if params.Block.MaxGas != blockGasLimit || fees.ElasticityMultiplier != 2 || fees.BaseFeeChangeDenominator != 8 {
+		t.Fatalf("unexpected synthetic fee adjustment parameters: max_gas=%d fees=%+v", params.Block.MaxGas, fees)
+	}
+	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee} {
+		height := int64(index + 1)
+		expectedEventFee := math.LegacyNewDec(expectedFee).String()
 		hash := sha256.Sum256([]byte{byte(height)})
 		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
 			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:],
@@ -171,7 +185,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				continue
 			}
 			for _, attr := range event.Attributes {
-				if attr.Key == feemarkettypes.AttributeKeyBaseFee && attr.Value == fee.String() {
+				if attr.Key == feemarkettypes.AttributeKeyBaseFee && attr.Value == expectedEventFee {
 					foundBaseFee = true
 				}
 			}
@@ -181,13 +195,15 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		}
 		blockCtx := application.GetContextForFinalizeBlock(nil)
 		actualFee := application.EVMKeeper.GetBaseFee(blockCtx)
-		if actualFee == nil || actualFee.Cmp(math.NewInt(approvedBaseFee).BigInt()) != 0 {
+		if actualFee == nil || actualFee.Cmp(math.NewInt(expectedFee).BigInt()) != 0 {
 			t.Fatalf("unexpected EVM base fee at height %d: %v", height, actualFee)
 		}
+		var expectedGas uint64
 		if height == 2 {
-			if wanted := application.FeeMarketKeeper.GetBlockGasWanted(blockCtx); wanted != 0 {
-				t.Fatalf("expected zero gas wanted from the parent block, got %d", wanted)
-			}
+			expectedGas = blockGasLimit
+		}
+		if wanted := application.FeeMarketKeeper.GetBlockGasWanted(blockCtx); wanted != expectedGas {
+			t.Fatalf("height %d recorded gas wanted %d, expected %d", height, wanted, expectedGas)
 		}
 		if _, err := application.Commit(); err != nil {
 			t.Fatalf("commit height %d: %v", height, err)
@@ -195,6 +211,6 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if application.LastBlockHeight() != height {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
-		t.Logf("Committed in-memory empty block height=%d app_hash=%X evm_base_fee=%s", height, block.AppHash, actualFee)
+		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
 	}
 }
