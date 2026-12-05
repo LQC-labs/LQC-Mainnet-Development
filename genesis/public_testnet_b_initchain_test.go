@@ -61,6 +61,7 @@ type publicBCommit struct {
 func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	const child = "LQC_TEST_PUBLIC_GENESIS_B_INIT_CHAIN"
 	const commitFile = "LQC_TEST_PUBLIC_GENESIS_B_COMMITS"
+	const persistentDir = "LQC_TEST_PUBLIC_GENESIS_B_PERSISTENT_DIR"
 	const blockCount = 9
 	mode := os.Getenv(child)
 	if mode == "" {
@@ -98,9 +99,21 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if !t.Failed() {
 			t.Logf("Both Genesis forms produced identical committed app hashes at heights 1 through %d", blockCount)
 		}
+		t.Run("persistent-store", func(t *testing.T) {
+			dir := t.TempDir()
+			for _, mode := range []string{"persist-create", "persist-reopen"} {
+				cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestPublicTestnetBInMemoryInitChain$", "-test.v")
+				cmd.Env = append(os.Environ(), child+"="+mode, persistentDir+"="+dir)
+				output, err := cmd.CombinedOutput()
+				if err != nil {
+					t.Fatalf("isolated %s subprocess: %v\n%s", mode, err, output)
+				}
+				t.Log(string(output))
+			}
+		})
 		return
 	}
-	if mode != "declared" && mode != "gentx-only" {
+	if mode != "declared" && mode != "gentx-only" && mode != "persist-create" && mode != "persist-reopen" {
 		t.Fatalf("unknown InitChain fixture mode %q", mode)
 	}
 
@@ -109,6 +122,10 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	validation, err := app.NewSDKGenesisValidationContext(profile, network)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if mode == "persist-reopen" {
+		reopenPublicBStore(t, profile, os.Getenv(persistentDir))
+		return
 	}
 	doc := sdkGenesisFixture(t, validation, 18, profile.Chain.CosmosChainID, 1000, publicBGentxFixtureFee)
 	fixtureValidators := doc.Consensus.Validators
@@ -161,18 +178,20 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	t.Logf("CometBFT Genesis fixture=%s chain_id=%s initial_height=%d declared_validators=%d",
 		mode, cometDoc.ChainID, cometDoc.InitialHeight, len(cometDoc.Validators))
 
-	// Match the production app constructor's inputs without adding a public
-	// runtime entry point, opening a persistent DB, or starting CometBFT.
-	options := publicBInitChainOptions{
-		flags.FlagHome:             t.TempDir(),
-		evmflags.EVMChainID:        profile.Chain.EVMChainID,
-		sdkserver.FlagMinGasPrices: profile.MinimumGasPrice,
+	// Persistent mode writes only to a fresh TEST directory owned by the
+	// parent test. Neither mode starts CometBFT or an RPC service.
+	var store dbm.DB
+	if mode == "persist-create" {
+		dir := os.Getenv(persistentDir)
+		entries, err := os.ReadDir(dir)
+		if err != nil || len(entries) != 0 {
+			t.Fatalf("empty TEST database directory required: %v", err)
+		}
+		store = openPublicBTestDB(t, dir)
+	} else {
+		store = dbm.NewMemDB()
 	}
-	application := evmd.NewExampleApp(log.NewNopLogger(), dbm.NewMemDB(), false, options,
-		baseapp.SetChainID(profile.Chain.CosmosChainID),
-		baseapp.SetMinGasPrices(profile.MinimumGasPrice),
-		func(b *baseapp.BaseApp) { b.SetName(app.Name) },
-	)
+	application := newPublicBTestApp(t, profile, store)
 	const blockGasLimit = 30_000_000
 	application.SetEndBlocker(func(ctx sdk.Context) (sdk.EndBlock, error) {
 		if ctx.BlockHeight() == 2 {
@@ -181,12 +200,6 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		}
 		return application.EndBlocker(ctx)
 	})
-	t.Cleanup(func() {
-		if err := application.Close(); err != nil {
-			t.Errorf("close in-memory app: %v", err)
-		}
-	})
-	application.SetVersion(app.Version)
 	if err := application.LoadLatestVersion(); err != nil {
 		t.Fatal(err)
 	}
@@ -449,9 +462,20 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
-	checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime, recordCommit)
+	contract := checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime, recordCommit)
 	if len(commits) != blockCount {
 		t.Fatalf("collected %d application commitments, expected %d", len(commits), blockCount)
+	}
+	if mode == "persist-create" {
+		state := readPublicBStoreState(t, application, profile.Chain.NativeDenom, sender, contract)
+		data, err := json.Marshal(state)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(os.Getenv(persistentDir), "state.json"), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+		return
 	}
 	results, err := json.Marshal(commits)
 	if err != nil {
@@ -537,7 +561,7 @@ func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecds
 	return signed.Hash(), raw
 }
 
-func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time, recordCommit func(int64, []byte)) {
+func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time, recordCommit func(int64, []byte)) common.Address {
 	t.Helper()
 	// Store 42 plus calldata size, emit one log, then revert if calldata is
 	// nonempty. This exercises rollback after both a write and a log.
@@ -638,6 +662,89 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 	t.Logf("EVM contract reverted at height=%d gas=%d logs=%d storage=42 fee=%s nonce=%d to %d",
 		height, reverted.GasUsed, len(logs), fee, revertNonce, nonceAfter)
 
+	return contract
+}
+
+type publicBStoreState struct {
+	Height      int64          `json:"height"`
+	AppHash     string         `json:"app_hash"`
+	Supply      string         `json:"supply"`
+	Sender      common.Address `json:"sender"`
+	SenderNonce uint64         `json:"sender_nonce"`
+	Contract    common.Address `json:"contract"`
+	CodeHash    common.Hash    `json:"code_hash"`
+	Storage     common.Hash    `json:"storage"`
+}
+
+func openPublicBTestDB(t *testing.T, dir string) dbm.DB {
+	t.Helper()
+	if !filepath.IsAbs(dir) {
+		t.Fatal("absolute TEST database directory required")
+	}
+	store, err := dbm.NewDB("application", dbm.GoLevelDBBackend, dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return store
+}
+
+func newPublicBTestApp(t *testing.T, profile chainconfig.RuntimeConfig, store dbm.DB) *evmd.EVMD {
+	t.Helper()
+	options := publicBInitChainOptions{
+		flags.FlagHome: t.TempDir(), evmflags.EVMChainID: profile.Chain.EVMChainID,
+		sdkserver.FlagMinGasPrices: profile.MinimumGasPrice,
+	}
+	application := evmd.NewExampleApp(log.NewNopLogger(), store, false, options,
+		baseapp.SetChainID(profile.Chain.CosmosChainID),
+		baseapp.SetMinGasPrices(profile.MinimumGasPrice),
+		func(b *baseapp.BaseApp) { b.SetName(app.Name) },
+	)
+	t.Cleanup(func() {
+		if err := application.Close(); err != nil {
+			t.Errorf("close TEST application: %v", err)
+		}
+	})
+	application.SetVersion(app.Version)
+	return application
+}
+
+func readPublicBStoreState(t *testing.T, application *evmd.EVMD, denom string, sender, contract common.Address) publicBStoreState {
+	t.Helper()
+	commit := application.LastCommitID()
+	ctx, err := application.CreateQueryContext(commit.Version, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return publicBStoreState{
+		Height: commit.Version, AppHash: hex.EncodeToString(commit.Hash),
+		Supply: checkPublicBNativeSupply(t, application, ctx, denom).String(),
+		Sender: sender, SenderNonce: application.EVMKeeper.GetNonce(ctx, sender),
+		Contract: contract, CodeHash: application.EVMKeeper.GetCodeHash(ctx, contract),
+		Storage: application.EVMKeeper.GetState(ctx, contract, common.Hash{}),
+	}
+}
+
+func reopenPublicBStore(t *testing.T, profile chainconfig.RuntimeConfig, dir string) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(dir, "state.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var before publicBStoreState
+	if err := json.Unmarshal(raw, &before); err != nil {
+		t.Fatal(err)
+	}
+	application := newPublicBTestApp(t, profile, openPublicBTestDB(t, dir))
+	if err := application.LoadLatestVersion(); err != nil {
+		t.Fatal(err)
+	}
+	after := readPublicBStoreState(t, application, profile.Chain.NativeDenom, before.Sender, before.Contract)
+	if after != before || after.Height != 9 || after.SenderNonce != 7 ||
+		after.Storage != common.BigToHash(big.NewInt(42)) {
+		t.Fatalf("unexpected reopened TEST state: before=%+v after=%+v", before, after)
+	}
+	t.Logf("Reopened TEST app database height=%d app_hash=%s storage=42 sender_nonce=%d supply=%s",
+		after.Height, after.AppHash, after.SenderNonce, after.Supply)
 }
 
 func checkPublicBNativeSupply(t *testing.T, application *evmd.EVMD, ctx sdk.Context, denom string) math.Int {
