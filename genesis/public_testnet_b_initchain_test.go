@@ -8,9 +8,11 @@ package genesis_test
 import (
 	"bytes"
 	"crypto/ecdsa"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"maps"
 	"math/big"
 	"os"
@@ -413,6 +415,9 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
 		recordCommit(height, block.AppHash)
+		if height == cometDoc.InitialHeight {
+			checkPublicBCommitVotingPower(t, validatorSet, cometDoc.ChainID, height, hash[:], cometDoc.GenesisTime)
+		}
 		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
 		query, err := application.CreateQueryContext(height, false)
 		if err != nil {
@@ -455,6 +460,58 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	if err := os.WriteFile(os.Getenv(commitFile), results, 0600); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func checkPublicBCommitVotingPower(t *testing.T, validators *cmttypes.ValidatorSet, chainID string, height int64, blockHash []byte, timestamp time.Time) {
+	t.Helper()
+	// Public RFC 8032 seeds corresponding to the Genesis fixture vectors.
+	// These sign only synthetic precommits in memory.
+	seeds := []string{
+		"9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+		"4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+		"c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+		"f5e5767cf153319517630f226876b86c8160cc583bc013744c6bf255f5cc0ee5",
+	}
+	keys := make(map[string]ed25519.PrivateKey, len(seeds))
+	for _, raw := range seeds {
+		seed, err := hex.DecodeString(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		key := ed25519.NewKeyFromSeed(seed)
+		keys[hex.EncodeToString(key.Public().(ed25519.PublicKey))] = key
+	}
+	if validators.Size() != len(keys) || validators.TotalVotingPower() != 4_000 {
+		t.Fatalf("unexpected fixture validator set of size %d and power %d", validators.Size(), validators.TotalVotingPower())
+	}
+	partHash := sha256.Sum256([]byte("public B synthetic block part"))
+	blockID := cmttypes.BlockID{Hash: blockHash, PartSetHeader: cmttypes.PartSetHeader{Total: 1, Hash: partHash[:]}}
+	commit := &cmttypes.Commit{Height: height, Round: 0, BlockID: blockID, Signatures: make([]cmttypes.CommitSig, validators.Size())}
+	for i, validator := range validators.Validators {
+		key := keys[hex.EncodeToString(validator.PubKey.Bytes())]
+		if key == nil || validator.VotingPower != 1_000 {
+			t.Fatalf("unexpected fixture validator %v", validator)
+		}
+		if i >= 3 {
+			commit.Signatures[i] = cmttypes.NewCommitSigAbsent()
+			continue
+		}
+		commit.Signatures[i] = cmttypes.CommitSig{
+			BlockIDFlag: cmttypes.BlockIDFlagCommit, ValidatorAddress: validator.Address, Timestamp: timestamp,
+		}
+		commit.Signatures[i].Signature = ed25519.Sign(key, commit.VoteSignBytes(chainID, int32(i)))
+	}
+	if err := validators.VerifyCommit(chainID, blockID, height, commit); err != nil {
+		t.Fatalf("commit with 3000 of 4000 voting power rejected: %v", err)
+	}
+	reduced := commit.Clone()
+	reduced.Signatures[2] = cmttypes.NewCommitSigAbsent()
+	var insufficient cmttypes.ErrNotEnoughVotingPowerSigned
+	if err := validators.VerifyCommit(chainID, blockID, height, reduced); !errors.As(err, &insufficient) ||
+		insufficient.Got != 2_000 || insufficient.Needed != 2_666 {
+		t.Fatalf("expected insufficient voting power for two signatures: %v", err)
+	}
+	t.Logf("CometBFT synthetic commit height=%d: 3000/4000 accepted, 2000/4000 rejected", height)
 }
 
 func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, denom string, data *ethtypes.DynamicFeeTx) (common.Hash, []byte) {
