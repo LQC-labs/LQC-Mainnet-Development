@@ -393,6 +393,48 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	wrongInitialHeight.InitialHeight = 2
 	runModified("wrong-initial-height", wrongInitialHeight, "initial height 1")
 
+	for _, missing := range []struct {
+		path []string
+		want string
+	}{
+		{[]string{"genesis_time"}, "explicit time, initial height 1 and empty app hash required"},
+		{[]string{"initial_height"}, "explicit time, initial height 1 and empty app hash required"},
+		{[]string{"consensus"}, "explicit consensus parameters required"},
+		{[]string{"consensus", "params"}, "explicit consensus parameters required"},
+	} {
+		label := "missing-" + strings.Join(missing.path, "-")
+		var envelope map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &envelope); err != nil {
+			t.Fatal(err)
+		}
+		if len(missing.path) == 1 {
+			delete(envelope, missing.path[0])
+		} else {
+			var nested map[string]json.RawMessage
+			parent := missing.path[0]
+			if err := json.Unmarshal(envelope[parent], &nested); err != nil {
+				t.Fatal(err)
+			}
+			delete(nested, missing.path[1])
+			encoded, err := json.Marshal(nested)
+			if err != nil {
+				t.Fatal(err)
+			}
+			envelope[parent] = encoded
+		}
+		modified, err := json.Marshal(envelope)
+		if err != nil {
+			t.Fatal(err)
+		}
+		digest := sha256.Sum256(modified)
+		file := write(label+".json", modified)
+		run(label, string(network), configPath, file, hex.EncodeToString(digest[:]), 1, missing.want)
+		after, err := os.ReadFile(file)
+		if err != nil || !bytes.Equal(after, modified) {
+			t.Fatalf("Genesis was not preserved after %s: %v", label, err)
+		}
+	}
+
 	changeFeeMarket := func(param string, value json.RawMessage) genesis.MainnetDocument {
 		t.Helper()
 		var modules map[string]json.RawMessage
