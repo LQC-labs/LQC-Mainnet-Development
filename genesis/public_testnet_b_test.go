@@ -117,7 +117,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	if binary == "" {
 		return
 	}
-	runWithAllocation := func(label, selector, configPath, genesisPath, hash, allocationPath, allocationHash string, wantCode int, wantMessage string) []byte {
+	runWithAllocation := func(label, selector, configPath, genesisPath, hash, allocationPath, allocationHash string, wantCode int, wantMessage string, extraFlags ...string) []byte {
 		t.Helper()
 		args := []string{"genesis", "validate-sdk", "--network", selector, "--config", configPath, "--genesis", genesisPath}
 		if hash != "" {
@@ -129,7 +129,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		if allocationHash != "" {
 			args = append(args, "--expected-allocation-sha256", allocationHash)
 		}
-		cmd := exec.CommandContext(t.Context(), binary, args...)
+		cmd := exec.CommandContext(t.Context(), binary, append(args, extraFlags...)...)
 		output, err := cmd.CombinedOutput()
 		code := 0
 		if err != nil {
@@ -160,6 +160,28 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		actual.AllocationSHA256 != allocationDigest || actual.TotalSupply != report.TotalSupply || actual.LaunchApproved {
 		t.Fatalf("invalid CLI report: %s", result)
 	}
+	v1, v2 := records[1], records[2]
+	slot, account, key := v1[0], v1[2], v1[10]
+	checkSlot := func(label string, code int, message, slot, account, key string) []byte {
+		t.Helper()
+		return runWithAllocation(label, string(network), configPath, path, digest, allocationPath, allocationDigest, code, message,
+			"--validator-slot", slot, "--validator-account", account, "--validator-consensus-public-key", key)
+	}
+	slotResult := checkSlot("validator-slot-match", 0, "", slot, account, key)
+	var identity genesis.PublicTestnetBValidatorPreflight
+	if err := json.Unmarshal(slotResult, &identity); err != nil || identity.Slot != slot || identity.AccountAddress != account ||
+		identity.ConsensusPublicKey != key || identity.GenesisSHA256 != digest || identity.AllocationSHA256 != allocationDigest {
+		t.Fatalf("invalid validator preflight report: %s", slotResult)
+	}
+	checkSlot("validator-slot-mismatch", 1, "account address differs", v2[0], account, key)
+	checkSlot("validator-account-mismatch", 1, "account address differs", slot, v2[2], key)
+	checkSlot("validator-key-mismatch", 1, "local consensus public key differs", slot, account, v2[10])
+	checkSlot("validator-key-malformed", 1, "32 bytes encoded as lowercase hex", slot, account, "00")
+	runWithAllocation("validator-flags-incomplete", string(network), configPath, path, digest, allocationPath, allocationDigest,
+		1, "required together", "--validator-slot", slot)
+	runWithAllocation("validator-flags-on-mainnet", "mainnet", configPath, path, digest, "", "",
+		1, "validator identity flags require --network public-testnet-b", "--validator-slot", slot)
+
 	run("missing-hash", string(network), configPath, path, "", 1, "--expected-genesis-sha256 required")
 	run("wrong-hash", string(network), configPath, path, strings.Repeat("0", 64), 1, "Genesis SHA-256 mismatch")
 	wrongExternalPrice := cfg
