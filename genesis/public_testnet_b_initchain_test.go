@@ -769,11 +769,49 @@ func reopenPublicBStore(t *testing.T, profile chainconfig.RuntimeConfig, dir str
 	}
 	t.Logf("Reopened TEST app database height=%d app_hash=%s storage=42 sender_nonce=%d supply=%s",
 		after.Height, after.AppHash, after.SenderNonce, after.Supply)
+	checkPublicBHistory(t, application, after)
 	replay, err := os.ReadFile(filepath.Join(dir, "replay.tx"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	resumePublicBStore(t, application, profile, after, replay)
+	checkPublicBHistory(t, application, after)
+}
+
+func checkPublicBHistory(t *testing.T, application *evmd.EVMD, snapshot publicBStoreState) {
+	t.Helper()
+	latest := application.LastCommitID()
+	for _, want := range []struct {
+		height  int64
+		hasCode bool
+		storage int64
+		nonce   uint64
+	}{
+		{height: 6, hasCode: false, storage: 0, nonce: 4},
+		{height: 7, hasCode: true, storage: 0, nonce: 5},
+		{height: 8, hasCode: true, storage: 42, nonce: 6},
+		{height: 9, hasCode: true, storage: 42, nonce: 7},
+	} {
+		ctx, err := application.CreateQueryContext(want.height, false)
+		if err != nil {
+			t.Fatalf("historical query at height %d: %v", want.height, err)
+		}
+		codeHash := application.EVMKeeper.GetCodeHash(ctx, snapshot.Contract)
+		code := application.EVMKeeper.GetCode(ctx, codeHash)
+		storage := application.EVMKeeper.GetState(ctx, snapshot.Contract, common.Hash{})
+		nonce := application.EVMKeeper.GetNonce(ctx, snapshot.Sender)
+		if ctx.BlockHeight() != want.height || (len(code) != 0) != want.hasCode ||
+			want.hasCode && (codeHash != snapshot.CodeHash || ethcrypto.Keccak256Hash(code) != snapshot.CodeHash) ||
+			storage != common.BigToHash(big.NewInt(want.storage)) || nonce != want.nonce {
+			t.Fatalf("historical state mismatch at height %d: code_bytes=%d storage=%s nonce=%d",
+				want.height, len(code), storage, nonce)
+		}
+		t.Logf("Historical TEST state height=%d code_bytes=%d storage=%d sender_nonce=%d",
+			want.height, len(code), want.storage, nonce)
+	}
+	if now := application.LastCommitID(); now.Version != latest.Version || !bytes.Equal(now.Hash, latest.Hash) {
+		t.Fatalf("historical queries changed latest application commitment: before=%v after=%v", latest, now)
+	}
 }
 
 func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfig.RuntimeConfig, before publicBStoreState, replay []byte) {
