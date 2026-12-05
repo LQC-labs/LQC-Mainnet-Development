@@ -93,8 +93,12 @@ func validateMainnetGentxs(a mainnetSDKView, doc *MainnetDocument, auth authtype
 		if !ok || len(extensions.GetExtensionOptions()) != 0 || len(extensions.GetNonCriticalExtensionOptions()) != 0 {
 			return nil, fmt.Errorf("gentx extensions unsupported")
 		}
-		if signed.GetGas() == 0 || signed.GetUnordered() || signed.GetTimeoutHeight() != 0 || len(signed.FeeGranter()) != 0 || !bytes.Equal(signed.FeePayer(), operator) || uint64(len([]rune(signed.GetMemo()))) > auth.Params.MaxMemoCharacters {
+		if signed.GetGas() == 0 || signed.GetUnordered() || signed.GetTimeoutHeight() != 0 || len(signed.FeeGranter()) != 0 || !bytes.Equal(signed.FeePayer(), operator) {
 			return nil, fmt.Errorf("unsupported gentx envelope")
+		}
+		// The SDK ante handler measures the UTF-8 byte length of the memo.
+		if size := uint64(len(signed.GetMemo())); size > auth.Params.MaxMemoCharacters {
+			return nil, fmt.Errorf("gentx memo exceeds SDK limit: got %d bytes, maximum %d", size, auth.Params.MaxMemoCharacters)
 		}
 		fee := signed.GetFee()
 		if doc.Profile.Chain.NetworkKind == chainconfig.NetworkPublicTestnetB {

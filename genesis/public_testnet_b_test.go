@@ -27,6 +27,7 @@ import (
 	"github.com/LQC-labs/LQC-Mainnet-Development/node"
 	cmted25519 "github.com/cometbft/cometbft/crypto/ed25519"
 	sdk "github.com/cosmos/cosmos-sdk/types"
+	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 )
@@ -346,11 +347,19 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	}
 	runModified("staking-capacity-three", tooFewSlots, "nonempty gentx set within explicit max_validators required")
 	moniker := strings.Repeat("x", stakingtypes.MaxMonikerLength)
-	atLimit := sdkGenesisFixtureWithMoniker(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, moniker)
+	atLimit := sdkGenesisFixtureWithOptions(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, sdkGenesisFixtureOptions{firstMoniker: moniker})
 	atLimitRaw, atLimitHash := mainnetBytes(t, atLimit)
 	run("validator-moniker-at-limit", string(network), configPath, write("validator-moniker-at-limit.json", atLimitRaw), atLimitHash, 0, "")
-	overLimit := sdkGenesisFixtureWithMoniker(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, moniker+"x")
+	overLimit := sdkGenesisFixtureWithOptions(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, sdkGenesisFixtureOptions{firstMoniker: moniker + "x"})
 	runModified("validator-moniker-over-limit", overLimit, "invalid moniker length")
+	const character = "가"
+	memoLimit := int(authtypes.DefaultMaxMemoCharacters)
+	memo := strings.Repeat(character, memoLimit/len(character)) + strings.Repeat("x", memoLimit%len(character))
+	memoAtLimit := sdkGenesisFixtureWithOptions(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, sdkGenesisFixtureOptions{firstMemo: memo})
+	memoRaw, memoHash := mainnetBytes(t, memoAtLimit)
+	run("gentx-utf8-memo-at-limit", string(network), configPath, write("gentx-utf8-memo-at-limit.json", memoRaw), memoHash, 0, "")
+	memoOverLimit := sdkGenesisFixtureWithOptions(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, sdkGenesisFixtureOptions{firstMemo: memo + "x"})
+	runModified("gentx-utf8-memo-over-limit", memoOverLimit, "got 257 bytes, maximum 256")
 	// A valid consensus key type is not sufficient if it excludes the
 	// Ed25519 keys in the signed registration transactions.
 	badKeyType := doc

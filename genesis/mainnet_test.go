@@ -54,10 +54,15 @@ const publicBGentxFixtureFee = 3_000_000_000_000_000
 
 func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64) genesis.MainnetDocument {
 	t.Helper()
-	return sdkGenesisFixtureWithMoniker(t, a, decimals, signingChain, publicPower, feeAmount, "")
+	return sdkGenesisFixtureWithOptions(t, a, decimals, signingChain, publicPower, feeAmount, sdkGenesisFixtureOptions{})
 }
 
-func sdkGenesisFixtureWithMoniker(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64, firstMoniker string) genesis.MainnetDocument {
+type sdkGenesisFixtureOptions struct {
+	firstMoniker string
+	firstMemo    string
+}
+
+func sdkGenesisFixtureWithOptions(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64, options sdkGenesisFixtureOptions) genesis.MainnetDocument {
 	t.Helper()
 	cdc := a.AppCodec()
 	cfg := a.Profile()
@@ -144,8 +149,8 @@ func sdkGenesisFixtureWithMoniker(t *testing.T, a *app.GenesisValidationContext,
 		bank.Balances = append(bank.Balances, banktypes.Balance{Address: address.String(), Coins: funds})
 		bank.Supply = bank.Supply.Add(funds...)
 		moniker := fmt.Sprintf("offline-%d", i)
-		if i == 0 && firstMoniker != "" {
-			moniker = firstMoniker
+		if i == 0 && options.firstMoniker != "" {
+			moniker = options.firstMoniker
 		}
 		msg, err := stakingtypes.NewMsgCreateValidator(sdk.ValAddress(address).String(), consensusKey, bond, stakingtypes.NewDescription(moniker, "", "", "", ""), stakingtypes.NewCommissionRates(math.LegacyZeroDec(), math.LegacyOneDec(), math.LegacyOneDec()), math.OneInt())
 		if err != nil {
@@ -156,6 +161,9 @@ func sdkGenesisFixtureWithMoniker(t *testing.T, a *app.GenesisValidationContext,
 			t.Fatal(err)
 		}
 		builder.SetGasLimit(3_000_000)
+		if i == 0 {
+			builder.SetMemo(options.firstMemo)
+		}
 		if feeAmount > 0 {
 			builder.SetFeeAmount(sdk.NewCoins(sdk.NewInt64Coin(cfg.Chain.NativeDenom, feeAmount)))
 		}
