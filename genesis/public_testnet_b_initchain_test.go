@@ -16,6 +16,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -27,6 +28,7 @@ import (
 	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
 	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
 	abci "github.com/cometbft/cometbft/abci/types"
+	cmtjson "github.com/cometbft/cometbft/libs/json"
 	cmttypes "github.com/cometbft/cometbft/types"
 	dbm "github.com/cosmos/cosmos-db"
 	"github.com/cosmos/cosmos-sdk/baseapp"
@@ -125,6 +127,38 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	cometDoc, err := doc.AppGenesis.ToGenesisDoc()
+	if err != nil {
+		t.Fatal(err)
+	}
+	serializedCometDoc, err := cmtjson.Marshal(cometDoc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cometDoc, err = cmttypes.GenesisDocFromJSON(serializedCometDoc)
+	if err != nil {
+		t.Fatalf("converted %s Genesis rejected by CometBFT: %v", mode, err)
+	}
+	var originalState, cometState bytes.Buffer
+	if err := json.Compact(&originalState, doc.AppState); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Compact(&cometState, cometDoc.AppState); err != nil {
+		t.Fatal(err)
+	}
+	if cometDoc.ChainID != doc.ChainID || cometDoc.InitialHeight != doc.InitialHeight ||
+		!cometDoc.GenesisTime.Equal(doc.GenesisTime) || !bytes.Equal(cometDoc.AppHash, doc.AppHash) ||
+		!bytes.Equal(cometState.Bytes(), originalState.Bytes()) ||
+		!reflect.DeepEqual(cometDoc.ConsensusParams, doc.Consensus.Params) ||
+		!slices.EqualFunc(cometDoc.Validators, doc.Consensus.Validators, func(got, want cmttypes.GenesisValidator) bool {
+			return bytes.Equal(got.Address, want.Address) && got.PubKey.Equals(want.PubKey) &&
+				got.Power == want.Power && got.Name == want.Name
+		}) {
+		t.Fatalf("CometBFT Genesis changed validated %s inputs", mode)
+	}
+	t.Logf("CometBFT Genesis fixture=%s chain_id=%s initial_height=%d declared_validators=%d",
+		mode, cometDoc.ChainID, cometDoc.InitialHeight, len(cometDoc.Validators))
+
 	// Match the production app constructor's inputs without adding a public
 	// runtime entry point, opening a persistent DB, or starting CometBFT.
 	options := publicBInitChainOptions{
@@ -179,14 +213,15 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatalf("unexpected offline validator set: %+v", report.Validators)
 	}
 	validatorSet := cmttypes.NewValidatorSet(validators)
-	var requestValidators []abci.ValidatorUpdate
-	if mode == "declared" {
-		requestValidators = cmttypes.TM2PB.ValidatorUpdates(validatorSet)
+	requestSet := make([]*cmttypes.Validator, 0, len(cometDoc.Validators))
+	for _, validator := range cometDoc.Validators {
+		requestSet = append(requestSet, cmttypes.NewValidator(validator.PubKey, validator.Power))
 	}
-	params := doc.Consensus.Params.ToProto()
+	requestValidators := cmttypes.TM2PB.ValidatorUpdates(cmttypes.NewValidatorSet(requestSet))
+	params := cometDoc.ConsensusParams.ToProto()
 	response, err := application.InitChain(&abci.RequestInitChain{
-		ChainId: doc.ChainID, Time: doc.GenesisTime, InitialHeight: doc.InitialHeight,
-		ConsensusParams: &params, Validators: requestValidators, AppStateBytes: doc.AppState,
+		ChainId: cometDoc.ChainID, Time: cometDoc.GenesisTime, InitialHeight: cometDoc.InitialHeight,
+		ConsensusParams: &params, Validators: requestValidators, AppStateBytes: cometDoc.AppState,
 	})
 	if err != nil {
 		t.Fatal(err)
