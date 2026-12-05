@@ -51,6 +51,7 @@ func mainnetFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint
 }
 
 const publicBGentxFixtureFee = 3_000_000_000_000_000
+const sdkGenesisFixtureUnix = 1_700_000_000
 
 func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64) genesis.MainnetDocument {
 	t.Helper()
@@ -205,7 +206,7 @@ func sdkGenesisFixtureWithOptions(t *testing.T, a *app.GenesisValidationContext,
 	if err != nil {
 		t.Fatal(err)
 	}
-	return genesis.MainnetDocument{AppGenesis: genutiltypes.AppGenesis{AppName: app.Name, AppVersion: app.Version, ChainID: cfg.Chain.CosmosChainID, GenesisTime: time.Unix(1_700_000_000, 0).UTC(), InitialHeight: 1, AppState: raw, Consensus: consensus}, Profile: cfg, SchemaVersion: genesis.MainnetGenesisSchemaVersion}
+	return genesis.MainnetDocument{AppGenesis: genutiltypes.AppGenesis{AppName: app.Name, AppVersion: app.Version, ChainID: cfg.Chain.CosmosChainID, GenesisTime: time.Unix(sdkGenesisFixtureUnix, 0).UTC(), InitialHeight: 1, AppState: raw, Consensus: consensus}, Profile: cfg, SchemaVersion: genesis.MainnetGenesisSchemaVersion}
 }
 
 func mainnetBytes(t *testing.T, doc genesis.MainnetDocument) ([]byte, string) {

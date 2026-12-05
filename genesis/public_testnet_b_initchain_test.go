@@ -7,6 +7,7 @@ package genesis_test
 
 import (
 	"bytes"
+	"context"
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/sha256"
@@ -31,10 +32,12 @@ import (
 	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
 	abci "github.com/cometbft/cometbft/abci/types"
 	cmtjson "github.com/cometbft/cometbft/libs/json"
+	cmtproto "github.com/cometbft/cometbft/proto/tendermint/types"
 	cmttypes "github.com/cometbft/cometbft/types"
 	dbm "github.com/cosmos/cosmos-db"
 	"github.com/cosmos/cosmos-sdk/baseapp"
 	"github.com/cosmos/cosmos-sdk/client/flags"
+	cryptocodec "github.com/cosmos/cosmos-sdk/crypto/codec"
 	sdkserver "github.com/cosmos/cosmos-sdk/server"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
@@ -290,12 +293,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		t.Fatalf("unexpected synthetic fee adjustment parameters: max_gas=%d fees=%+v", params.Block.MaxGas, fees)
 	}
 	// Use the first funded fixture account and the first TEST allocation.
-	testScalar := make([]byte, 32)
-	testScalar[31] = 1
-	key, err := ethcrypto.ToECDSA(testScalar)
-	if err != nil {
-		t.Fatal(err)
-	}
+	key := publicBFixtureSenderKey(t)
 	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
 	recipient := common.BytesToAddress(bytes.Repeat([]byte{90}, common.AddressLength))
 	denom := profile.Chain.NativeDenom
@@ -538,6 +536,17 @@ func checkPublicBCommitVotingPower(t *testing.T, validators *cmttypes.ValidatorS
 	t.Logf("CometBFT synthetic commit height=%d: 3000/4000 accepted, 2000/4000 rejected", height)
 }
 
+func publicBFixtureSenderKey(t *testing.T) *ecdsa.PrivateKey {
+	t.Helper()
+	testScalar := make([]byte, 32)
+	testScalar[31] = 1
+	key, err := ethcrypto.ToECDSA(testScalar)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return key
+}
+
 func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, denom string, data *ethtypes.DynamicFeeTx) (common.Hash, []byte) {
 	t.Helper()
 	signer := ethtypes.LatestSignerForChainID(data.ChainID)
@@ -738,6 +747,15 @@ func reopenPublicBStore(t *testing.T, profile chainconfig.RuntimeConfig, dir str
 	if err := application.LoadLatestVersion(); err != nil {
 		t.Fatal(err)
 	}
+	// Match LQC's persistent app load path and upstream EVMD: hydrate the
+	// process-local EVM globals from the loaded store without rerunning Genesis.
+	module, ok := application.ModuleManager.Modules[evmtypes.ModuleName].(interface{ HydrateGlobals(context.Context) })
+	if !ok {
+		t.Fatal("pinned EVM hydration API unavailable")
+	}
+	module.HydrateGlobals(application.NewContextLegacy(true, cmtproto.Header{
+		Height: application.LastBlockHeight(), ChainID: profile.Chain.CosmosChainID,
+	}))
 	after := readPublicBStoreState(t, application, profile.Chain.NativeDenom, before.Sender, before.Contract)
 	if after != before || after.Height != 9 || after.SenderNonce != 7 ||
 		after.Storage != common.BigToHash(big.NewInt(42)) {
@@ -745,6 +763,67 @@ func reopenPublicBStore(t *testing.T, profile chainconfig.RuntimeConfig, dir str
 	}
 	t.Logf("Reopened TEST app database height=%d app_hash=%s storage=42 sender_nonce=%d supply=%s",
 		after.Height, after.AppHash, after.SenderNonce, after.Supply)
+	resumePublicBStore(t, application, profile, after)
+}
+
+func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfig.RuntimeConfig, before publicBStoreState) {
+	t.Helper()
+	ctx, err := application.CreateQueryContext(before.Height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	bonded, err := application.StakingKeeper.GetBondedValidatorsByPower(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	validators := make([]*cmttypes.Validator, 0, len(bonded))
+	for _, validator := range bonded {
+		sdkKey, err := validator.ConsPubKey()
+		if err != nil {
+			t.Fatal(err)
+		}
+		key, err := cryptocodec.ToCmtPubKeyInterface(sdkKey)
+		if err != nil {
+			t.Fatal(err)
+		}
+		validators = append(validators, cmttypes.NewValidator(key, validator.ConsensusPower(sdk.DefaultPowerReduction)))
+	}
+	validatorSet := cmttypes.NewValidatorSet(validators)
+	if validatorSet.Size() != 4 || validatorSet.TotalVotingPower() != 4_000 {
+		t.Fatalf("unexpected validator set after reopening: %v", validatorSet)
+	}
+
+	const feePerGas int64 = 1_000_000_000
+	senderKey := publicBFixtureSenderKey(t)
+	if ethcrypto.PubkeyToAddress(senderKey.PublicKey) != before.Sender {
+		t.Fatal("reopened sender differs from the fixture account")
+	}
+	txHash, rawTx := encodePublicBEVMTransaction(t, application, senderKey, profile.Chain.NativeDenom, &ethtypes.DynamicFeeTx{
+		ChainID: new(big.Int).SetUint64(profile.Chain.EVMChainID), Nonce: before.SenderNonce, To: &before.Contract,
+		Gas: 100_000, GasFeeCap: big.NewInt(feePerGas), GasTipCap: big.NewInt(0), Value: big.NewInt(0),
+	})
+	height := before.Height + 1
+	hash := sha256.Sum256([]byte{byte(height)})
+	block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
+		Height: height, Time: time.Unix(sdkGenesisFixtureUnix+height-1, 0).UTC(), Hash: hash[:],
+		Txs: [][]byte{rawTx}, NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
+	})
+	if err != nil || block == nil || len(block.TxResults) != 1 || block.TxResults[0].Code != 0 {
+		t.Fatalf("first block after reopening failed: %v, %v", block, err)
+	}
+	evm, err := evmtypes.DecodeTxResponse(block.TxResults[0].Data)
+	if err != nil || evm.VmError != "" || evm.Hash != txHash.Hex() || len(evm.Logs) != 1 {
+		t.Fatalf("unexpected resumed transaction response: %+v, %v", evm, err)
+	}
+	if _, err := application.Commit(); err != nil {
+		t.Fatal(err)
+	}
+	after := readPublicBStoreState(t, application, profile.Chain.NativeDenom, before.Sender, before.Contract)
+	if after.Height != height || after.AppHash == before.AppHash || after.AppHash != hex.EncodeToString(block.AppHash) ||
+		after.SenderNonce != before.SenderNonce+1 || after.CodeHash != before.CodeHash || after.Storage != before.Storage {
+		t.Fatalf("unexpected state after resumed block: before=%+v after=%+v", before, after)
+	}
+	t.Logf("Resumed TEST app at height=%d gas=%d logs=%d sender_nonce=%d", height, evm.GasUsed, len(evm.Logs), after.SenderNonce)
 }
 
 func checkPublicBNativeSupply(t *testing.T, application *evmd.EVMD, ctx sdk.Context, denom string) math.Int {
