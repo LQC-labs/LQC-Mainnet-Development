@@ -4,12 +4,15 @@
 package genesis
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"cosmossdk.io/math"
+	"github.com/cosmos/cosmos-sdk/codec"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
+	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
 )
 
 const (
@@ -77,6 +80,25 @@ func validatePublicTestnetBEconomics(meta banktypes.Metadata, decimals uint32, t
 	}
 	if testCount != testAccountCount || reserveCount != 1 {
 		return fmt.Errorf("public Testnet B requires four 1000 LQCTEST test accounts and one 1996 LQCTEST reserve")
+	}
+	return nil
+}
+
+// The two on-chain prices are independent of the node's local minimum even
+// though all three currently have the same approved numeric value.
+func validatePublicTestnetBFeeMarket(cdc codec.Codec, raw json.RawMessage) error {
+	const approvedMinGasPrice = 1_000_000_000
+	const approvedInitialBaseFee = 1_000_000_000
+
+	var market feemarkettypes.GenesisState
+	if err := cdc.UnmarshalJSON(raw, &market); err != nil {
+		return fmt.Errorf("public Testnet B FeeMarket Genesis: %w", err)
+	}
+	if market.Params.MinGasPrice.IsNil() || !market.Params.MinGasPrice.Equal(math.LegacyNewDec(approvedMinGasPrice)) {
+		return fmt.Errorf("public Testnet B feemarket.params.min_gas_price must be %d alqctest/gas", approvedMinGasPrice)
+	}
+	if market.Params.BaseFee.IsNil() || !market.Params.BaseFee.Equal(math.LegacyNewDec(approvedInitialBaseFee)) {
+		return fmt.Errorf("public Testnet B feemarket.params.base_fee must be %d alqctest/gas", approvedInitialBaseFee)
 	}
 	return nil
 }

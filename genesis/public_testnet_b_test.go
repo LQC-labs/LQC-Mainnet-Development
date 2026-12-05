@@ -40,7 +40,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	}
 
 	network := chainconfig.NetworkPublicTestnetB
-	cfg := chainconfig.RuntimeConfig{Chain: chainconfig.PublicTestnetBChainConfig(), MinimumGasPrice: "0.01alqctest"}
+	cfg := chainconfig.RuntimeConfig{Chain: chainconfig.PublicTestnetBChainConfig(), MinimumGasPrice: "1000000000alqctest"}
 	ctx, err := app.NewSDKGenesisValidationContext(cfg, network)
 	if err != nil {
 		t.Fatal(err)
@@ -159,6 +159,12 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	}
 	run("missing-hash", string(network), configPath, path, "", 1, "--expected-genesis-sha256 required")
 	run("wrong-hash", string(network), configPath, path, strings.Repeat("0", 64), 1, "Genesis SHA-256 mismatch")
+	wrongExternalPrice := cfg
+	wrongExternalPrice.MinimumGasPrice = "999999999alqctest"
+	run("wrong-external-node-minimum-gas-price", string(network), writeConfig("wrong-node-price-profile.json", wrongExternalPrice), path, digest, 1, "node MinimumGasPrice must be 1000000000alqctest")
+	wrongExternalPrefix := cfg
+	wrongExternalPrefix.Chain.Bech32Prefix = "lqc"
+	run("wrong-external-prefix", string(network), writeConfig("wrong-prefix-profile.json", wrongExternalPrefix), path, digest, 1, "fixed public Testnet B chain profile required")
 	runWithAllocation("missing-allocation-input", string(network), configPath, path, digest, "", "", 1, "--approved-allocation-tsv and --expected-allocation-sha256 required")
 	runWithAllocation("missing-allocation-path", string(network), configPath, path, digest, "", allocationDigest, 1, "--approved-allocation-tsv and --expected-allocation-sha256 required")
 	runWithAllocation("missing-allocation-hash", string(network), configPath, path, digest, allocationPath, "", 1, "--approved-allocation-tsv and --expected-allocation-sha256 required")
@@ -232,6 +238,52 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		raw, digest := mainnetBytes(t, modified)
 		run(label, string(network), configPath, write(label+".json", raw), digest, 1, wantMessage)
 	}
+	wrongGenesisPrice := doc
+	wrongGenesisPrice.Profile.MinimumGasPrice = "999999999alqctest"
+	runModified("wrong-genesis-node-minimum-gas-price", wrongGenesisPrice, "schema/profile mismatch")
+	wrongGenesisPrefix := doc
+	wrongGenesisPrefix.Profile.Chain.Bech32Prefix = "lqc"
+	runModified("wrong-genesis-prefix", wrongGenesisPrefix, "schema/profile mismatch")
+
+	changeFeeMarket := func(param string, value *string) genesis.MainnetDocument {
+		t.Helper()
+		var modules map[string]json.RawMessage
+		if err := json.Unmarshal(doc.AppState, &modules); err != nil {
+			t.Fatal(err)
+		}
+		var market map[string]json.RawMessage
+		if err := json.Unmarshal(modules["feemarket"], &market); err != nil {
+			t.Fatal(err)
+		}
+		var params map[string]json.RawMessage
+		if err := json.Unmarshal(market["params"], &params); err != nil {
+			t.Fatal(err)
+		}
+		marshal := func(v any) json.RawMessage {
+			t.Helper()
+			raw, err := json.Marshal(v)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return raw
+		}
+		if value == nil {
+			delete(params, param)
+		} else {
+			params[param] = marshal(*value)
+		}
+		market["params"] = marshal(params)
+		modules["feemarket"] = marshal(market)
+		changed := doc
+		changed.AppState = marshal(modules)
+		return changed
+	}
+	wrongFeeMarketMin, wrongInitialBaseFee := "999999999", "1000000001"
+	runModified("wrong-feemarket-min-gas-price", changeFeeMarket("min_gas_price", &wrongFeeMarketMin), "feemarket.params.min_gas_price must be 1000000000")
+	runModified("wrong-evm-initial-base-fee", changeFeeMarket("base_fee", &wrongInitialBaseFee), "feemarket.params.base_fee must be 1000000000")
+	runModified("missing-feemarket-min-gas-price", changeFeeMarket("min_gas_price", nil), "feemarket.params.min_gas_price must be 1000000000")
+	runModified("missing-evm-initial-base-fee", changeFeeMarket("base_fee", nil), "feemarket.params.base_fee must be 1000000000")
+
 	mainnetDocument := doc
 	mainnetDocument.Profile = mainnet
 	mainnetDocument.ChainID = mainnet.Chain.CosmosChainID

@@ -10,6 +10,7 @@ import (
 	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
 	"github.com/cosmos/cosmos-sdk/client"
 	"github.com/cosmos/cosmos-sdk/codec"
+	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
 )
 
 // Private view, assembled only from a checked runtime or sealed concrete context.
@@ -83,6 +84,11 @@ func validateMainnetSDK(v mainnetSDKView, g *LoadedMainnet, allocation *PublicTe
 	}
 	if err := validateMainnetModuleSet(state, expected); err != nil {
 		return nil, err
+	}
+	if doc.Profile.Chain.NetworkKind == chainconfig.NetworkPublicTestnetB {
+		if err := validatePublicTestnetBFeeMarket(v.codec, state[feemarkettypes.ModuleName]); err != nil {
+			return nil, err
+		}
 	}
 	if err := v.validate(state); err != nil {
 		return nil, fmt.Errorf("module Genesis: %w", err)

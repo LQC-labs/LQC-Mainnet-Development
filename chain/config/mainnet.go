@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"cosmossdk.io/math"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 )
 
@@ -30,6 +31,9 @@ func MainnetChainConfig() ChainConfig {
 // NetworkPublicTestnetB identifies the offline B-profile format. The runtime
 // ChainConfig.Validate deliberately continues to admit only Devnet and Mainnet.
 const NetworkPublicTestnetB NetworkKind = "public-testnet-b"
+
+// ApprovedPublicTestnetBNodeMinGasPrice is denominated in alqctest per gas.
+const ApprovedPublicTestnetBNodeMinGasPrice int64 = 1_000_000_000
 
 func PublicTestnetBChainConfig() ChainConfig {
 	return ChainConfig{
@@ -78,6 +82,9 @@ func (r RuntimeConfig) ValidateSDKGenesis(network NetworkKind) error {
 	price, err := sdk.ParseDecCoin(r.MinimumGasPrice)
 	if err != nil || price.Denom != r.Chain.NativeDenom || price.IsNegative() {
 		return fmt.Errorf("minimum gas price must be one nonnegative native-denomination decimal coin")
+	}
+	if network == NetworkPublicTestnetB && !price.Amount.Equal(math.LegacyNewDec(ApprovedPublicTestnetBNodeMinGasPrice)) {
+		return fmt.Errorf("public Testnet B node MinimumGasPrice must be %dalqctest", ApprovedPublicTestnetBNodeMinGasPrice)
 	}
 	return nil
 }

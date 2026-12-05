@@ -36,6 +36,7 @@ import (
 	genutiltypes "github.com/cosmos/cosmos-sdk/x/genutil/types"
 	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 	"github.com/cosmos/evm/crypto/ethsecp256k1"
+	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
 	evmtypes "github.com/cosmos/evm/x/vm/types"
 	"golang.org/x/sys/unix"
 )
@@ -74,6 +75,11 @@ func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals u
 		bank.DenomMetadata[0].Display = "LQCTEST"
 		bank.DenomMetadata[0].Symbol = "LQCTEST"
 		bank.DenomMetadata[0].DenomUnits[1].Denom = "LQCTEST"
+		var market feemarkettypes.GenesisState
+		cdc.MustUnmarshalJSON(state[feemarkettypes.ModuleName], &market)
+		market.Params.MinGasPrice = math.LegacyNewDec(1_000_000_000)
+		market.Params.BaseFee = math.LegacyNewDec(1_000_000_000)
+		state[feemarkettypes.ModuleName] = cdc.MustMarshalJSON(&market)
 	}
 	evm := evmtypes.DefaultGenesisState()
 	evm.Params.EvmDenom = cfg.Chain.NativeDenom
