@@ -129,7 +129,7 @@ func TestNodeReopenOnly(t *testing.T) {
 }
 
 func TestNodePreflightErrors(t *testing.T) {
-	for _, mode := range []string{"chain", "gentx", "consensus", "missing-key", "missing-state", "bad-state", "identity", "stored-genesis", "stored-validator", "unidentified-db", "db-symlink"} {
+	for _, mode := range []string{"chain", "gentx", "consensus", "missing-key", "missing-state", "bad-state", "identity", "stored-genesis", "stored-validator", "stored-height", "unidentified-db", "db-symlink"} {
 		t.Run(mode, func(t *testing.T) {
 			if runDevnetChild(t, "node-error-"+mode) {
 				return
@@ -203,7 +203,7 @@ func TestNodePreflightErrors(t *testing.T) {
 					t.Fatal(err)
 				}
 				expected = "symlink in node DB"
-			case "stored-genesis", "stored-validator":
+			case "stored-genesis", "stored-validator", "stored-height":
 				fd, err := openDevnetHome(home)
 				if err != nil {
 					t.Fatal(err)
@@ -246,14 +246,23 @@ func TestNodePreflightErrors(t *testing.T) {
 					if stateErr != nil {
 						t.Fatal(stateErr)
 					}
-					other := ed25519.GenPrivKeyFromSecret([]byte("stored validator mismatch test")).PubKey()
-					state.Validators = cmttypes.NewValidatorSet([]*cmttypes.Validator{cmttypes.NewValidator(other, 1)})
+					validatorKey := pv.Key.PubKey
+					if mode == "stored-validator" {
+						validatorKey = ed25519.GenPrivKeyFromSecret([]byte("stored validator mismatch test")).PubKey()
+						expected = "stored Comet chain/validator mismatch"
+					} else {
+						state.LastBlockHeight = 1
+						expected = "application/Comet heights differ; recovery required"
+					}
+					state.Validators = cmttypes.NewValidatorSet([]*cmttypes.Validator{cmttypes.NewValidator(validatorKey, 1)})
 					state.NextValidators = state.Validators.Copy()
+					if mode == "stored-height" {
+						state.LastValidators = state.Validators.Copy()
+					}
 					if stateErr = cmtstate.NewStore(database, cmtstate.StoreOptions{}).Save(state); stateErr != nil {
 						t.Fatal(stateErr)
 					}
 					raw, err = cmtjson.Marshal(genDoc)
-					expected = "stored Comet chain/validator mismatch"
 				}
 				if err != nil {
 					t.Fatal(err)
@@ -278,6 +287,12 @@ func TestNodePreflightErrors(t *testing.T) {
 					t.Fatalf("application DB was touched before rejecting the stored validator: %v", err)
 				}
 				t.Log("stored validator mismatch rejected before application DB creation")
+			}
+			if mode == "stored-height" {
+				if n != nil {
+					t.Fatal("height mismatch returned a runnable node")
+				}
+				t.Log("matching validator and Genesis with mismatched committed heights rejected")
 			}
 			if mode == "gentx" || mode == "consensus" {
 				database, openErr := dbm.NewDB("application", dbm.GoLevelDBBackend, filepath.Join(home, "data"))
