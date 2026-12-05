@@ -47,10 +47,12 @@ func mainnetFixtureProfile() chainconfig.RuntimeConfig {
 }
 
 func mainnetFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string) genesis.MainnetDocument {
-	return sdkGenesisFixture(t, a, decimals, signingChain, 1000)
+	return sdkGenesisFixture(t, a, decimals, signingChain, 1000, 0)
 }
 
-func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower int64) genesis.MainnetDocument {
+const publicBGentxFixtureFee = 3_000_000_000_000_000
+
+func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64) genesis.MainnetDocument {
 	t.Helper()
 	cdc := a.AppCodec()
 	cfg := a.Profile()
@@ -141,6 +143,9 @@ func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals u
 			t.Fatal(err)
 		}
 		builder.SetGasLimit(3_000_000)
+		if feeAmount > 0 {
+			builder.SetFeeAmount(sdk.NewCoins(sdk.NewInt64Coin(cfg.Chain.NativeDenom, feeAmount)))
+		}
 		if err := builder.SetSignatures(signing.SignatureV2{PubKey: account.PubKey(), Data: &signing.SingleSignatureData{SignMode: signing.SignMode_SIGN_MODE_DIRECT}, Sequence: 0}); err != nil {
 			t.Fatal(err)
 		}

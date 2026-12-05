@@ -16,11 +16,12 @@ import (
 )
 
 const (
-	publicTestnetBDenom            = "alqctest"
-	publicTestnetBUnit             = 1_000_000_000_000_000_000
-	publicTestnetBValidatorBalance = 1001
-	publicTestnetBTestBalance      = 1000
-	publicTestnetBReserveBalance   = 1996
+	publicTestnetBDenom                        = "alqctest"
+	publicTestnetBUnit                         = 1_000_000_000_000_000_000
+	publicTestnetBValidatorBalance             = 1001
+	publicTestnetBTestBalance                  = 1000
+	publicTestnetBReserveBalance               = 1996
+	approvedPublicTestnetBFeeMarketMinGasPrice = 1_000_000_000
 )
 
 // These values are from the approved public Testnet B economic table. A
@@ -87,7 +88,6 @@ func validatePublicTestnetBEconomics(meta banktypes.Metadata, decimals uint32, t
 // The two on-chain prices are independent of the node's local minimum even
 // though all three currently have the same approved numeric value.
 func validatePublicTestnetBFeeMarket(cdc codec.Codec, raw json.RawMessage) error {
-	const approvedMinGasPrice = 1_000_000_000
 	const approvedInitialBaseFee = 1_000_000_000
 
 	var market feemarkettypes.GenesisState
@@ -108,8 +108,8 @@ func validatePublicTestnetBFeeMarket(cdc codec.Codec, raw json.RawMessage) error
 	if market.Params.EnableHeight != 1 {
 		return fmt.Errorf("public Testnet B feemarket.params.enable_height must be 1")
 	}
-	if market.Params.MinGasPrice.IsNil() || !market.Params.MinGasPrice.Equal(math.LegacyNewDec(approvedMinGasPrice)) {
-		return fmt.Errorf("public Testnet B feemarket.params.min_gas_price must be %d alqctest/gas", approvedMinGasPrice)
+	if market.Params.MinGasPrice.IsNil() || !market.Params.MinGasPrice.Equal(math.LegacyNewDec(approvedPublicTestnetBFeeMarketMinGasPrice)) {
+		return fmt.Errorf("public Testnet B feemarket.params.min_gas_price must be %d alqctest/gas", approvedPublicTestnetBFeeMarketMinGasPrice)
 	}
 	if market.Params.BaseFee.IsNil() || !market.Params.BaseFee.Equal(math.LegacyNewDec(approvedInitialBaseFee)) {
 		return fmt.Errorf("public Testnet B feemarket.params.base_fee must be %d alqctest/gas", approvedInitialBaseFee)

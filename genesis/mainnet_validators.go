@@ -9,6 +9,8 @@ import (
 	"encoding/hex"
 	"fmt"
 
+	"cosmossdk.io/math"
+	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
 	cmttypes "github.com/cometbft/cometbft/types"
 	codectypes "github.com/cosmos/cosmos-sdk/codec/types"
 	cryptotypes "github.com/cosmos/cosmos-sdk/crypto/types"
@@ -88,7 +90,17 @@ func validateMainnetGentxs(a mainnetSDKView, doc *MainnetDocument, auth authtype
 		if !ok || len(extensions.GetExtensionOptions()) != 0 || len(extensions.GetNonCriticalExtensionOptions()) != 0 {
 			return nil, fmt.Errorf("gentx extensions unsupported")
 		}
-		if !signed.GetFee().IsZero() || signed.GetGas() == 0 || signed.GetUnordered() || signed.GetTimeoutHeight() != 0 || len(signed.FeeGranter()) != 0 || !bytes.Equal(signed.FeePayer(), operator) || uint64(len([]rune(signed.GetMemo()))) > auth.Params.MaxMemoCharacters {
+		if signed.GetGas() == 0 || signed.GetUnordered() || signed.GetTimeoutHeight() != 0 || len(signed.FeeGranter()) != 0 || !bytes.Equal(signed.FeePayer(), operator) || uint64(len([]rune(signed.GetMemo()))) > auth.Params.MaxMemoCharacters {
+			return nil, fmt.Errorf("unsupported gentx envelope")
+		}
+		fee := signed.GetFee()
+		if doc.Profile.Chain.NetworkKind == chainconfig.NetworkPublicTestnetB {
+			minimum := math.NewIntFromUint64(signed.GetGas()).MulRaw(approvedPublicTestnetBFeeMarketMinGasPrice)
+			budget := balances[address].AmountOf(msg.Value.Denom).Sub(msg.Value.Amount)
+			if len(fee) != 1 || fee[0].Denom != msg.Value.Denom || fee[0].Amount.LT(minimum) || fee[0].Amount.GT(budget) {
+				return nil, fmt.Errorf("public Testnet B gentx fee must meet the global minimum and fit the validator fee budget")
+			}
+		} else if !fee.IsZero() {
 			return nil, fmt.Errorf("unsupported gentx envelope")
 		}
 		if gas := doc.Consensus.Params.Block.MaxGas; gas >= 0 && signed.GetGas() > uint64(gas) {

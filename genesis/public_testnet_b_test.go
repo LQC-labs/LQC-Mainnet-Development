@@ -49,7 +49,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	if cfg.Chain.Validate() == nil || cfg.ValidateMainnetGenesis() == nil {
 		t.Fatal("offline B profile accepted by an existing runtime or Mainnet boundary")
 	}
-	doc := sdkGenesisFixture(t, ctx, 18, cfg.Chain.CosmosChainID, 1000)
+	doc := sdkGenesisFixture(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee)
 	raw, digest := mainnetBytes(t, doc)
 	dir := t.TempDir()
 	write := func(name string, data []byte) string {
@@ -263,6 +263,17 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		raw, digest := mainnetBytes(t, modified)
 		run(label, string(network), configPath, write(label+".json", raw), digest, 1, wantMessage)
 	}
+	for _, tc := range []struct {
+		label string
+		fee   int64
+	}{
+		{"gentx-fee-missing", 0},
+		{"gentx-fee-below-minimum", publicBGentxFixtureFee - 1},
+		{"gentx-fee-above-budget", 1_000_000_000_000_000_001},
+	} {
+		runModified(tc.label, sdkGenesisFixture(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, tc.fee),
+			"gentx fee must meet the global minimum and fit the validator fee budget")
+	}
 	wrongGenesisPrice := doc
 	wrongGenesisPrice.Profile.MinimumGasPrice = "999999999alqctest"
 	runModified("wrong-genesis-node-minimum-gas-price", wrongGenesisPrice, "schema/profile mismatch")
@@ -326,8 +337,8 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	wrongEVM := doc
 	wrongEVM.Profile.Chain.EVMChainID = 768167
 	runModified("wrong-evm-id", wrongEVM, "schema/profile mismatch")
-	runModified("wrong-signed-stake", sdkGenesisFixture(t, ctx, 18, cfg.Chain.CosmosChainID, 999), "requires 1000 LQCTEST self-delegation")
-	runModified("wrong-decimals", sdkGenesisFixture(t, ctx, 6, cfg.Chain.CosmosChainID, 1000), "requires LQCTEST display and symbol with 18 decimals")
+	runModified("wrong-signed-stake", sdkGenesisFixture(t, ctx, 18, cfg.Chain.CosmosChainID, 999, publicBGentxFixtureFee), "requires 1000 LQCTEST self-delegation")
+	runModified("wrong-decimals", sdkGenesisFixture(t, ctx, 6, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee), "requires LQCTEST display and symbol with 18 decimals")
 
 	mutateBank := func(update func(*banktypes.GenesisState)) genesis.MainnetDocument {
 		t.Helper()
