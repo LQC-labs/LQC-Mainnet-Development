@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -49,37 +50,22 @@ func OpenPersistent(logger log.Logger, home string) (result *App, err error) {
 		return nil, fmt.Errorf("logger required")
 	}
 	data := filepath.Join(home, "data")
-	if err = privatePersistentPath(home); err != nil {
-		return nil, err
-	}
-	if err = privatePersistentPath(data); err != nil {
-		return nil, err
-	}
-	identityPath := filepath.Join(data, "application.identity.json")
-	expected, err := json.Marshal(chainconfig.TestOnlyDevnetConfig())
+	expected := chainconfig.TestOnlyDevnetConfig()
+	exists, err := checkPersistentIdentity(home, expected)
 	if err != nil {
 		return nil, err
 	}
-	previous, readErr := os.ReadFile(identityPath)
-	if readErr == nil {
-		if err = privatePersistentFile(identityPath); err != nil {
-			return nil, err
-		}
-		var profile chainconfig.DevnetConfig
-		if json.Unmarshal(previous, &profile) != nil || profile.Validate() != nil {
-			return nil, fmt.Errorf("stored application chain identity mismatch")
-		}
-	} else if !os.IsNotExist(readErr) {
-		return nil, fmt.Errorf("read application identity: %w", readErr)
-	} else {
-		if _, statErr := os.Lstat(filepath.Join(data, "application.db")); !os.IsNotExist(statErr) {
-			return nil, fmt.Errorf("existing application DB has no trusted chain identity")
+	if !exists {
+		identityPath := filepath.Join(data, "application.identity.json")
+		content, marshalErr := json.Marshal(expected)
+		if marshalErr != nil {
+			return nil, marshalErr
 		}
 		f, createErr := os.OpenFile(identityPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
 		if createErr != nil {
 			return nil, createErr
 		}
-		_, writeErr := f.Write(expected)
+		_, writeErr := f.Write(content)
 		syncErr := f.Sync()
 		closeErr := f.Close()
 		if writeErr != nil {
@@ -147,6 +133,65 @@ func OpenPersistent(logger log.Logger, home string) (result *App, err error) {
 		return nil, err
 	}
 	return application, nil
+}
+
+// CheckPersistentIdentity validates an existing identity without opening a DB
+// or creating an identity for a fresh home.
+func CheckPersistentIdentity(home string) error {
+	_, err := checkPersistentIdentity(home, chainconfig.TestOnlyDevnetConfig())
+	return err
+}
+
+func checkPersistentIdentity(home string, expected chainconfig.DevnetConfig) (bool, error) {
+	data := filepath.Join(home, "data")
+	if err := privatePersistentPath(home); err != nil {
+		return false, err
+	}
+	if err := privatePersistentPath(data); err != nil {
+		return false, err
+	}
+
+	path := filepath.Join(data, "application.identity.json")
+	if err := privatePersistentFile(path); err != nil {
+		if !os.IsNotExist(err) {
+			return false, fmt.Errorf("application.identity.json: %w", err)
+		}
+		if _, err = os.Lstat(filepath.Join(data, "application.db")); !os.IsNotExist(err) {
+			return false, fmt.Errorf("existing application DB has no trusted chain identity")
+		}
+		return false, nil
+	}
+
+	content, err := os.ReadFile(path)
+	if err != nil {
+		return false, fmt.Errorf("read application.identity.json: %w", err)
+	}
+	if err := validatePersistentIdentityJSON(content, expected); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+func validatePersistentIdentityJSON(content []byte, expected chainconfig.DevnetConfig) error {
+	var stored chainconfig.DevnetConfig
+	decoder := json.NewDecoder(bytes.NewReader(content))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&stored); err != nil {
+		return fmt.Errorf("invalid application.identity.json: %w", err)
+	}
+	if err := decoder.Decode(new(json.RawMessage)); err != io.EOF {
+		if err == nil {
+			return fmt.Errorf("invalid application.identity.json: multiple JSON values")
+		}
+		return fmt.Errorf("invalid application.identity.json trailing data: %w", err)
+	}
+	if err := stored.Validate(); err != nil {
+		return fmt.Errorf("stored application chain identity mismatch: %w", err)
+	}
+	if stored != expected {
+		return fmt.Errorf("stored application chain identity mismatch: expected the fixed TEST profile")
+	}
+	return nil
 }
 
 // restorePersistentMempool replays normal in-memory head notifications, not
