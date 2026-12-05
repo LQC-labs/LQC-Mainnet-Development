@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -173,6 +174,13 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	checkHome()
 	t.Logf("public-b case=devnet-cli-start exit=1: %s", output)
 
+	cliHome := t.TempDir()
+	homeBefore := mainnetHomeSnapshot(t, cliHome)
+	t.Cleanup(func() {
+		if !maps.Equal(homeBefore, mainnetHomeSnapshot(t, cliHome)) {
+			t.Error("offline Public Testnet B CLI changed its scratch home")
+		}
+	})
 	runWithAllocation := func(label, selector, configPath, genesisPath, hash, allocationPath, allocationHash string, wantCode int, wantMessage string, extraFlags ...string) []byte {
 		t.Helper()
 		args := []string{"genesis", "validate-sdk", "--network", selector, "--config", configPath, "--genesis", genesisPath}
@@ -186,6 +194,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 			args = append(args, "--expected-allocation-sha256", allocationHash)
 		}
 		cmd := exec.CommandContext(t.Context(), binary, append(args, extraFlags...)...)
+		cmd.Env = append(os.Environ(), "HOME="+cliHome, "XDG_CONFIG_HOME="+cliHome)
 		output, err := cmd.CombinedOutput()
 		code := 0
 		if err != nil {
@@ -216,6 +225,29 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		actual.AllocationSHA256 != allocationDigest || actual.TotalSupply != report.TotalSupply || actual.LaunchApproved {
 		t.Fatalf("invalid CLI report: %s", result)
 	}
+	parentLink := filepath.Join(t.TempDir(), "input-parent-link")
+	if err := os.Symlink(dir, parentLink); err != nil {
+		t.Fatal(err)
+	}
+	approvedInputs := [3]string{configPath, path, allocationPath}
+	for i, name := range []string{"config", "genesis", "allocation"} {
+		realPath := approvedInputs[i]
+		leafLink := filepath.Join(t.TempDir(), name+"-leaf-link")
+		if err := os.Symlink(realPath, leafLink); err != nil {
+			t.Fatal(err)
+		}
+		for _, tc := range []struct {
+			label, input, want string
+		}{
+			{"leaf", leafLink, "open input file"},
+			{"parent", filepath.Join(parentLink, filepath.Base(realPath)), "open input directory"},
+		} {
+			inputs := approvedInputs
+			inputs[i] = tc.input
+			runWithAllocation(name+"-"+tc.label+"-symlink", string(network), inputs[0], inputs[1], digest, inputs[2], allocationDigest, 1, tc.want)
+		}
+	}
+
 	v1, v2 := records[1], records[2]
 	slot, account, key := v1[0], v1[2], v1[10]
 	checkSlot := func(label string, code int, message, slot, account, key string) []byte {
