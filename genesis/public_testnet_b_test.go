@@ -7,6 +7,7 @@ package genesis_test
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/csv"
 	"encoding/hex"
@@ -18,10 +19,12 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/LQC-labs/LQC-Mainnet-Development/app"
 	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
 	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
+	"github.com/LQC-labs/LQC-Mainnet-Development/node"
 	cmted25519 "github.com/cometbft/cometbft/crypto/ed25519"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
@@ -113,10 +116,61 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 
 	checkPublicBValidatorSlots(t, bound, report, records[1:5], digest, allocationDigest)
 
+	// The same Genesis that passes offline validation must be rejected by
+	// the existing single-validator runtime before it looks for keys or DBs.
+	home := filepath.Join(dir, "public-b-runtime-boundary")
+	for _, path := range []string{home, filepath.Join(home, "config"), filepath.Join(home, "data")} {
+		if err := os.Mkdir(path, 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	runtimeGenesis := filepath.Join(home, "config", "genesis.json")
+	if err := os.WriteFile(runtimeGenesis, raw, 0600); err != nil {
+		t.Fatal(err)
+	}
+	checkHome := func() {
+		t.Helper()
+		for _, d := range []string{"config", "data"} {
+			entries, err := os.ReadDir(filepath.Join(home, d))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if d == "data" && len(entries) != 0 ||
+				d == "config" && (len(entries) != 1 || entries[0].Name() != "genesis.json") {
+				t.Fatalf("unexpected files in %s after runtime rejection: %v", d, entries)
+			}
+		}
+		preserved, err := os.ReadFile(runtimeGenesis)
+		if err != nil || !bytes.Equal(preserved, raw) {
+			t.Fatalf("Genesis changed after runtime rejection: %v", err)
+		}
+	}
+	const runtimeBoundaryError = "fixed Devnet chain identity required"
+	n, err := node.Open(home)
+	if n != nil {
+		_ = n.Close()
+		t.Fatal("public B Genesis opened in the single-validator TEST runtime")
+	}
+	if err == nil || !strings.Contains(err.Error(), runtimeBoundaryError) {
+		t.Fatalf("unexpected public B runtime preflight result: %v", err)
+	}
+	checkHome()
+	t.Logf("public-b case=devnet-node-open rejected: %v", err)
+
 	binary := os.Getenv("LQC_STEP2_CLI_BINARY")
 	if binary == "" {
 		return
 	}
+	startCtx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+	output, err := exec.CommandContext(startCtx, binary, "start", "--test-devnet", "--evm-rpc", "--home", home).CombinedOutput()
+	var exit *exec.ExitError
+	if !errors.As(err, &exit) || exit.ExitCode() != 1 || !strings.Contains(string(output), runtimeBoundaryError) {
+		t.Fatalf("unexpected public B start result: %v\n%s", err, output)
+	}
+	checkHome()
+	t.Logf("public-b case=devnet-cli-start exit=1: %s", output)
+
 	runWithAllocation := func(label, selector, configPath, genesisPath, hash, allocationPath, allocationHash string, wantCode int, wantMessage string, extraFlags ...string) []byte {
 		t.Helper()
 		args := []string{"genesis", "validate-sdk", "--network", selector, "--config", configPath, "--genesis", genesisPath}
