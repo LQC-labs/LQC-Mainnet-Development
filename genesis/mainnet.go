@@ -120,12 +120,8 @@ func loadSDKGenesis(reader io.Reader, cfg chainconfig.RuntimeConfig, expectedSHA
 	if document.ChainID != cfg.Chain.CosmosChainID || len(document.ChainID) > genutiltypes.MaxChainIDLen || document.AppName != app.Name || document.AppVersion != app.Version {
 		return nil, fmt.Errorf("Genesis chain/application identity mismatch")
 	}
-	if network == chainconfig.NetworkMainnet {
-		if document.InitialHeight != 1 || document.GenesisTime.IsZero() || len(document.AppHash) != 0 {
-			return nil, fmt.Errorf("explicit time, initial height 1 and empty app hash required")
-		}
-	} else if document.InitialHeight < 1 || document.GenesisTime.IsZero() || len(document.AppHash) != 0 {
-		return nil, fmt.Errorf("explicit time, positive initial height and empty app hash required")
+	if document.InitialHeight != 1 || document.GenesisTime.IsZero() || len(document.AppHash) != 0 {
+		return nil, fmt.Errorf("explicit time, initial height 1 and empty app hash required")
 	}
 	if document.Consensus == nil || document.Consensus.Params == nil {
 		return nil, fmt.Errorf("explicit consensus parameters required")

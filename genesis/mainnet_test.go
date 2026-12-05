@@ -79,6 +79,8 @@ func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals u
 		cdc.MustUnmarshalJSON(state[feemarkettypes.ModuleName], &market)
 		market.Params.MinGasPrice = math.LegacyNewDec(1_000_000_000)
 		market.Params.BaseFee = math.LegacyNewDec(1_000_000_000)
+		market.Params.NoBaseFee = false
+		market.Params.EnableHeight = 1
 		state[feemarkettypes.ModuleName] = cdc.MustMarshalJSON(&market)
 	}
 	evm := evmtypes.DefaultGenesisState()

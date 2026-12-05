@@ -94,6 +94,20 @@ func validatePublicTestnetBFeeMarket(cdc codec.Codec, raw json.RawMessage) error
 	if err := cdc.UnmarshalJSON(raw, &market); err != nil {
 		return fmt.Errorf("public Testnet B FeeMarket Genesis: %w", err)
 	}
+	// The protobuf bool defaults to false, so require the explicit JSON
+	// field as well as the decoded value.
+	var fields struct {
+		Params map[string]json.RawMessage `json:"params"`
+	}
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return fmt.Errorf("public Testnet B FeeMarket activation: %w", err)
+	}
+	if market.Params.NoBaseFee || string(fields.Params["no_base_fee"]) != "false" {
+		return fmt.Errorf("public Testnet B feemarket.params.no_base_fee must be explicitly false")
+	}
+	if market.Params.EnableHeight != 1 {
+		return fmt.Errorf("public Testnet B feemarket.params.enable_height must be 1")
+	}
 	if market.Params.MinGasPrice.IsNil() || !market.Params.MinGasPrice.Equal(math.LegacyNewDec(approvedMinGasPrice)) {
 		return fmt.Errorf("public Testnet B feemarket.params.min_gas_price must be %d alqctest/gas", approvedMinGasPrice)
 	}

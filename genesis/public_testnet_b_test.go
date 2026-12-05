@@ -245,7 +245,11 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 	wrongGenesisPrefix.Profile.Chain.Bech32Prefix = "lqc"
 	runModified("wrong-genesis-prefix", wrongGenesisPrefix, "schema/profile mismatch")
 
-	changeFeeMarket := func(param string, value *string) genesis.MainnetDocument {
+	wrongInitialHeight := doc
+	wrongInitialHeight.InitialHeight = 2
+	runModified("wrong-initial-height", wrongInitialHeight, "initial height 1")
+
+	changeFeeMarket := func(param string, value json.RawMessage) genesis.MainnetDocument {
 		t.Helper()
 		var modules map[string]json.RawMessage
 		if err := json.Unmarshal(doc.AppState, &modules); err != nil {
@@ -270,7 +274,7 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		if value == nil {
 			delete(params, param)
 		} else {
-			params[param] = marshal(*value)
+			params[param] = value
 		}
 		market["params"] = marshal(params)
 		modules["feemarket"] = marshal(market)
@@ -278,9 +282,12 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		changed.AppState = marshal(modules)
 		return changed
 	}
-	wrongFeeMarketMin, wrongInitialBaseFee := "999999999", "1000000001"
-	runModified("wrong-feemarket-min-gas-price", changeFeeMarket("min_gas_price", &wrongFeeMarketMin), "feemarket.params.min_gas_price must be 1000000000")
-	runModified("wrong-evm-initial-base-fee", changeFeeMarket("base_fee", &wrongInitialBaseFee), "feemarket.params.base_fee must be 1000000000")
+	runModified("wrong-feemarket-no-base-fee", changeFeeMarket("no_base_fee", json.RawMessage(`true`)), "feemarket.params.no_base_fee must be explicitly false")
+	runModified("missing-feemarket-no-base-fee", changeFeeMarket("no_base_fee", nil), "feemarket.params.no_base_fee must be explicitly false")
+	runModified("wrong-feemarket-enable-height", changeFeeMarket("enable_height", json.RawMessage(`"2"`)), "feemarket.params.enable_height must be 1")
+	runModified("missing-feemarket-enable-height", changeFeeMarket("enable_height", nil), "feemarket.params.enable_height must be 1")
+	runModified("wrong-feemarket-min-gas-price", changeFeeMarket("min_gas_price", json.RawMessage(`"999999999"`)), "feemarket.params.min_gas_price must be 1000000000")
+	runModified("wrong-evm-initial-base-fee", changeFeeMarket("base_fee", json.RawMessage(`"1000000001"`)), "feemarket.params.base_fee must be 1000000000")
 	runModified("missing-feemarket-min-gas-price", changeFeeMarket("min_gas_price", nil), "feemarket.params.min_gas_price must be 1000000000")
 	runModified("missing-evm-initial-base-fee", changeFeeMarket("base_fee", nil), "feemarket.params.base_fee must be 1000000000")
 
