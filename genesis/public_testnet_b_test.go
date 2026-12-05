@@ -28,6 +28,7 @@ import (
 	cmted25519 "github.com/cometbft/cometbft/crypto/ed25519"
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
+	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 )
 
 func TestPublicTestnetBGenesisValidation(t *testing.T) {
@@ -329,6 +330,27 @@ func TestPublicTestnetBGenesisValidation(t *testing.T) {
 		raw, digest := mainnetBytes(t, modified)
 		run(label, string(network), configPath, write(label+".json", raw), digest, 1, wantMessage)
 	}
+	var state map[string]json.RawMessage
+	if err := json.Unmarshal(doc.AppState, &state); err != nil {
+		t.Fatal(err)
+	}
+	var staking stakingtypes.GenesisState
+	cdc := ctx.AppCodec()
+	cdc.MustUnmarshalJSON(state[stakingtypes.ModuleName], &staking)
+	staking.Params.MaxValidators = 3
+	state[stakingtypes.ModuleName] = cdc.MustMarshalJSON(&staking)
+	tooFewSlots := doc
+	tooFewSlots.AppState, err = json.Marshal(state)
+	if err != nil {
+		t.Fatal(err)
+	}
+	runModified("staking-capacity-three", tooFewSlots, "nonempty gentx set within explicit max_validators required")
+	moniker := strings.Repeat("x", stakingtypes.MaxMonikerLength)
+	atLimit := sdkGenesisFixtureWithMoniker(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, moniker)
+	atLimitRaw, atLimitHash := mainnetBytes(t, atLimit)
+	run("validator-moniker-at-limit", string(network), configPath, write("validator-moniker-at-limit.json", atLimitRaw), atLimitHash, 0, "")
+	overLimit := sdkGenesisFixtureWithMoniker(t, ctx, 18, cfg.Chain.CosmosChainID, 1000, publicBGentxFixtureFee, moniker+"x")
+	runModified("validator-moniker-over-limit", overLimit, "invalid moniker length")
 	// A valid consensus key type is not sufficient if it excludes the
 	// Ed25519 keys in the signed registration transactions.
 	badKeyType := doc

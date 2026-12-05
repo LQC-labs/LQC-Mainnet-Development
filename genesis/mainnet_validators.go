@@ -43,6 +43,9 @@ func validateMainnetGentxs(a mainnetSDKView, doc *MainnetDocument, auth authtype
 		if err := msg.Validate(a.validatorCodec); err != nil {
 			return nil, fmt.Errorf("create-validator: %w", err)
 		}
+		if _, err := msg.Description.EnsureLength(); err != nil {
+			return nil, fmt.Errorf("create-validator description: %w", err)
+		}
 		operator, err := sdk.ValAddressFromBech32(msg.ValidatorAddress)
 		if err != nil {
 			return nil, err

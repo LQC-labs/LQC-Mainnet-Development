@@ -54,6 +54,11 @@ const publicBGentxFixtureFee = 3_000_000_000_000_000
 
 func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64) genesis.MainnetDocument {
 	t.Helper()
+	return sdkGenesisFixtureWithMoniker(t, a, decimals, signingChain, publicPower, feeAmount, "")
+}
+
+func sdkGenesisFixtureWithMoniker(t *testing.T, a *app.GenesisValidationContext, decimals uint32, signingChain string, publicPower, feeAmount int64, firstMoniker string) genesis.MainnetDocument {
+	t.Helper()
 	cdc := a.AppCodec()
 	cfg := a.Profile()
 	publicB := cfg.Chain.NetworkKind == chainconfig.NetworkPublicTestnetB
@@ -77,6 +82,10 @@ func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals u
 		bank.DenomMetadata[0].Display = "LQCTEST"
 		bank.DenomMetadata[0].Symbol = "LQCTEST"
 		bank.DenomMetadata[0].DenomUnits[1].Denom = "LQCTEST"
+		var staking stakingtypes.GenesisState
+		cdc.MustUnmarshalJSON(state[stakingtypes.ModuleName], &staking)
+		staking.Params.MaxValidators = 4
+		state[stakingtypes.ModuleName] = cdc.MustMarshalJSON(&staking)
 		var market feemarkettypes.GenesisState
 		cdc.MustUnmarshalJSON(state[feemarkettypes.ModuleName], &market)
 		market.Params.MinGasPrice = math.LegacyNewDec(1_000_000_000)
@@ -134,7 +143,11 @@ func sdkGenesisFixture(t *testing.T, a *app.GenesisValidationContext, decimals u
 		funds := sdk.NewCoins(sdk.NewCoin(cfg.Chain.NativeDenom, balance))
 		bank.Balances = append(bank.Balances, banktypes.Balance{Address: address.String(), Coins: funds})
 		bank.Supply = bank.Supply.Add(funds...)
-		msg, err := stakingtypes.NewMsgCreateValidator(sdk.ValAddress(address).String(), consensusKey, bond, stakingtypes.NewDescription(fmt.Sprintf("offline-%d", i), "", "", "", ""), stakingtypes.NewCommissionRates(math.LegacyZeroDec(), math.LegacyOneDec(), math.LegacyOneDec()), math.OneInt())
+		moniker := fmt.Sprintf("offline-%d", i)
+		if i == 0 && firstMoniker != "" {
+			moniker = firstMoniker
+		}
+		msg, err := stakingtypes.NewMsgCreateValidator(sdk.ValAddress(address).String(), consensusKey, bond, stakingtypes.NewDescription(moniker, "", "", "", ""), stakingtypes.NewCommissionRates(math.LegacyZeroDec(), math.LegacyOneDec(), math.LegacyOneDec()), math.OneInt())
 		if err != nil {
 			t.Fatal(err)
 		}
