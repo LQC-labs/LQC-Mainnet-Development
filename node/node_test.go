@@ -17,11 +17,14 @@ import (
 
 	"cosmossdk.io/log/v2"
 	"github.com/LQC-labs/LQC-Mainnet-Development/app"
+	chainconfig "github.com/LQC-labs/LQC-Mainnet-Development/chain/config"
+	"github.com/LQC-labs/LQC-Mainnet-Development/genesis"
 	cmtdb "github.com/cometbft/cometbft-db"
 	"github.com/cometbft/cometbft/crypto/ed25519"
 	cmtjson "github.com/cometbft/cometbft/libs/json"
 	"github.com/cometbft/cometbft/privval"
 	cmtproto "github.com/cometbft/cometbft/proto/tendermint/types"
+	cmtstate "github.com/cometbft/cometbft/state"
 	cmttypes "github.com/cometbft/cometbft/types"
 	dbm "github.com/cosmos/cosmos-db"
 	"golang.org/x/sys/unix"
@@ -127,7 +130,7 @@ func TestNodeReopenOnly(t *testing.T) {
 }
 
 func TestNodePreflightErrors(t *testing.T) {
-	for _, mode := range []string{"chain", "gentx", "consensus", "missing-key", "missing-state", "bad-state", "identity", "stored-genesis", "unidentified-db", "db-symlink"} {
+	for _, mode := range []string{"chain", "gentx", "consensus", "missing-key", "missing-state", "bad-state", "identity", "application-identity-before-comet", "stored-genesis", "stored-validator", "stored-height", "unidentified-db", "db-symlink"} {
 		t.Run(mode, func(t *testing.T) {
 			if runDevnetChild(t, "node-error-"+mode) {
 				return
@@ -201,7 +204,7 @@ func TestNodePreflightErrors(t *testing.T) {
 					t.Fatal(err)
 				}
 				expected = "symlink in node DB"
-			case "stored-genesis":
+			case "application-identity-before-comet", "stored-genesis", "stored-validator", "stored-height":
 				fd, err := openDevnetHome(home)
 				if err != nil {
 					t.Fatal(err)
@@ -213,6 +216,10 @@ func TestNodePreflightErrors(t *testing.T) {
 				}
 				raw, err := os.ReadFile(filepath.Join(home, "config/genesis.json"))
 				if err != nil {
+					t.Fatal(err)
+				}
+				var document genesis.Document
+				if err = json.Unmarshal(raw, &document); err != nil {
 					t.Fatal(err)
 				}
 				sum := sha256.Sum256(raw)
@@ -228,15 +235,60 @@ func TestNodePreflightErrors(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
-				raw, err = cmtjson.Marshal(&cmttypes.GenesisDoc{ChainID: "wrong-devnet-1"})
+				if mode == "stored-genesis" || mode == "application-identity-before-comet" {
+					raw, err = cmtjson.Marshal(&cmttypes.GenesisDoc{ChainID: "wrong-devnet-1"})
+					expected = "stored Comet Genesis mismatch"
+				} else {
+					genDoc, convertErr := document.AppGenesis.ToGenesisDoc()
+					if convertErr != nil {
+						t.Fatal(convertErr)
+					}
+					state, stateErr := cmtstate.MakeGenesisState(genDoc)
+					if stateErr != nil {
+						t.Fatal(stateErr)
+					}
+					validatorKey := pv.Key.PubKey
+					if mode == "stored-validator" {
+						validatorKey = ed25519.GenPrivKeyFromSecret([]byte("stored validator mismatch test")).PubKey()
+						expected = "stored Comet chain/validator mismatch"
+					} else {
+						state.LastBlockHeight = 1
+						expected = "application/Comet heights differ; recovery required"
+					}
+					state.Validators = cmttypes.NewValidatorSet([]*cmttypes.Validator{cmttypes.NewValidator(validatorKey, 1)})
+					state.NextValidators = state.Validators.Copy()
+					if mode == "stored-height" {
+						state.LastValidators = state.Validators.Copy()
+					}
+					if stateErr = cmtstate.NewStore(database, cmtstate.StoreOptions{}).Save(state); stateErr != nil {
+						t.Fatal(stateErr)
+					}
+					raw, err = cmtjson.Marshal(genDoc)
+				}
 				if err != nil {
 					t.Fatal(err)
 				}
 				if err = database.SetSync([]byte("genesisDoc"), raw); err != nil {
 					t.Fatal(err)
 				}
-				database.Close()
-				expected = "Comet Genesis mismatch"
+				if err = database.Close(); err != nil {
+					t.Fatal(err)
+				}
+				if mode == "application-identity-before-comet" {
+					// A conflicting stored Genesis makes the preflight order observable.
+					identity := struct {
+						chainconfig.DevnetConfig
+						UnexpectedIdentityField bool
+					}{chainconfig.TestOnlyDevnetConfig(), true}
+					raw, err := json.Marshal(identity)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if err := os.WriteFile(filepath.Join(home, "data/application.identity.json"), raw, 0600); err != nil {
+						t.Fatal(err)
+					}
+					expected = `unknown field "UnexpectedIdentityField"`
+				}
 			}
 			n, err := Open(home)
 			if err == nil {
@@ -245,6 +297,18 @@ func TestNodePreflightErrors(t *testing.T) {
 			}
 			if !strings.Contains(err.Error(), expected) {
 				t.Fatalf("wrong error for %s: %v", mode, err)
+			}
+			if mode == "stored-validator" || mode == "application-identity-before-comet" {
+				if _, err := os.Stat(filepath.Join(home, "data/application.db")); !os.IsNotExist(err) {
+					t.Fatalf("application DB was touched before rejecting %s: %v", mode, err)
+				}
+				t.Logf("%s rejected before application DB creation", mode)
+			}
+			if mode == "stored-height" {
+				if n != nil {
+					t.Fatal("height mismatch returned a runnable node")
+				}
+				t.Log("matching validator and Genesis with mismatched committed heights rejected")
 			}
 			if mode == "gentx" || mode == "consensus" {
 				database, openErr := dbm.NewDB("application", dbm.GoLevelDBBackend, filepath.Join(home, "data"))

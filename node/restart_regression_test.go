@@ -5,12 +5,14 @@
 package node
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
@@ -23,6 +25,7 @@ import (
 	cmtdb "github.com/cometbft/cometbft-db"
 	cmtjson "github.com/cometbft/cometbft/libs/json"
 	"github.com/cometbft/cometbft/privval"
+	cmtproto "github.com/cometbft/cometbft/proto/tendermint/types"
 	cmtstate "github.com/cometbft/cometbft/state"
 	cmtstore "github.com/cometbft/cometbft/store"
 	evmmempool "github.com/cosmos/evm/mempool"
@@ -82,6 +85,10 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 		t.Fatalf("regression requires exact committed height 11; got %d", before.Height)
 	}
 	writeRestartEvidence(t, root, "before.json", before)
+	signingSnapshot, err := os.ReadFile(filepath.Join(home, "data", "priv_validator_state.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
 	invokeRestartChild(t, root, "restart", "^TestRestartRuntimeChild$", []string{"LQC_RESTART_HOME=" + home, "LQC_RESTART_TARGET=21"})
 	after, err := readRestartEvidence(home)
 	if err != nil {
@@ -106,6 +113,178 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 	}
 	unix.Flock(fd, unix.LOCK_UN)
 	t.Logf("RESTART PASS: height %d -> %d; block1=%s block11=%s; validators=1 power=1; signing %d -> %d; keys/Genesis unchanged; Close and flock PASS", before.Height, after.Height, before.Block1, before.Block11, before.SignedHeight, after.SignedHeight)
+	for _, tc := range []struct {
+		name, child, homeEnv string
+		signingHeightOffset  int64
+	}{
+		{"same-height-app-hash-mismatch", "TestRestartAppHashMismatchChild", "LQC_RESTART_HASH_MISMATCH_HOME", 0},
+		{"signer-next-height", "TestRestartSignerNextHeightChild", "LQC_RESTART_SIGNER_NEXT_HOME", 1},
+		{"signer-ahead", "TestRestartSignerHeightMismatchChild", "LQC_RESTART_SIGNER_MISMATCH_HOME", 2},
+		{"signer-behind", "TestRestartSignerHeightMismatchChild", "LQC_RESTART_SIGNER_MISMATCH_HOME", 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			copyHome := filepath.Join(root, tc.name+"-home")
+			if err := os.CopyFS(copyHome, os.DirFS(home)); err != nil {
+				t.Fatal(err)
+			}
+			// CopyFS uses conventional creation modes. Preserve the TEST home's
+			// private modes so the startup check reaches the stored-state guard.
+			if err := filepath.WalkDir(home, func(path string, entry fs.DirEntry, err error) error {
+				if err != nil {
+					return err
+				}
+				relative, err := filepath.Rel(home, path)
+				if err != nil {
+					return err
+				}
+				info, err := entry.Info()
+				if err != nil {
+					return err
+				}
+				return os.Chmod(filepath.Join(copyHome, relative), info.Mode().Perm())
+			}); err != nil {
+				t.Fatal(err)
+			}
+			switch {
+			case tc.name == "signer-behind":
+				// Replay the signed snapshot from the first clean shutdown in the copy.
+				if err := os.WriteFile(filepath.Join(copyHome, "data", "priv_validator_state.json"), signingSnapshot, 0600); err != nil {
+					t.Fatal(err)
+				}
+			case tc.signingHeightOffset > 0:
+				signFutureRestartVote(t, copyHome, after.Height+tc.signingHeightOffset)
+			}
+			invokeRestartChild(t, root, tc.name, "^"+tc.child+"$", []string{tc.homeEnv + "=" + copyHome})
+			unchanged, err := readRestartEvidence(home)
+			if err != nil || unchanged != after {
+				t.Fatalf("original TEST restart evidence changed: %+v, %v", unchanged, err)
+			}
+		})
+	}
+}
+
+func TestRestartAppHashMismatchChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_HASH_MISMATCH_HOME")
+	if home == "" {
+		t.Skip("isolated app hash mismatch subprocess only")
+	}
+	signingPath := filepath.Join(home, "data", "priv_validator_state.json")
+	signingBefore, err := os.ReadFile(signingPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	database, err := cmtdb.NewGoLevelDBWithOpts("state", filepath.Join(home, "data"), &opt.Options{ErrorIfMissing: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	store := cmtstate.NewStore(database, cmtstate.StoreOptions{})
+	state, err := store.Load()
+	if err == nil && (state.LastBlockHeight <= 0 || len(state.AppHash) != sha256.Size) {
+		err = fmt.Errorf("expected a committed TEST block with an application hash")
+	}
+	if err == nil {
+		state.AppHash = bytes.Clone(state.AppHash)
+		state.AppHash[0] ^= 1
+		err = store.Save(state)
+	}
+	if err = errors.Join(err, database.Close()); err != nil {
+		t.Fatal(err)
+	}
+
+	n, err := Open(home)
+	if n != nil {
+		_ = n.Close()
+		t.Fatal("mismatched application hash returned a runnable node")
+	}
+	if err == nil || !strings.Contains(err.Error(), "application/Comet app hashes differ; recovery required") {
+		t.Fatalf("expected same-height application hash rejection, got %v", err)
+	}
+	signingAfter, err := os.ReadFile(signingPath)
+	if err != nil || !bytes.Equal(signingBefore, signingAfter) {
+		t.Fatalf("TEST signing state changed after rejection: %v", err)
+	}
+	t.Logf("APP_HASH_MISMATCH_REJECTED height=%d signing state unchanged", state.LastBlockHeight)
+}
+
+func signFutureRestartVote(t *testing.T, home string, height int64) {
+	t.Helper()
+	fd, err := openDevnetHome(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unix.Close(fd)
+	signer, _, err := loadRuntimeKeys(fd, home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	vote := &cmtproto.Vote{
+		Type: cmtproto.PrecommitType, Height: height,
+		ValidatorAddress: signer.Key.Address,
+		Timestamp:        time.Unix(1, 0).UTC(),
+	}
+	if err := signer.SignVote("lqc-devnet-test-1", vote); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestRestartSignerNextHeightChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_SIGNER_NEXT_HOME")
+	if home == "" {
+		t.Skip("isolated next signer height subprocess only")
+	}
+	evidence, err := readRestartEvidence(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if evidence.SignedHeight != evidence.Height+1 {
+		t.Fatalf("expected signing height %d, got %d", evidence.Height+1, evidence.SignedHeight)
+	}
+	signingPath := filepath.Join(home, "data", "priv_validator_state.json")
+	signingBefore, err := os.ReadFile(signingPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n, err := Open(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := n.Close(); err != nil {
+		t.Fatal(err)
+	}
+	signingAfter, err := os.ReadFile(signingPath)
+	if err != nil || !bytes.Equal(signingBefore, signingAfter) {
+		t.Fatalf("TEST signing state changed during Open and Close: %v", err)
+	}
+	t.Logf("SIGNER_NEXT_HEIGHT_ACCEPTED committed=%d signed=%d; signing state unchanged", evidence.Height, evidence.SignedHeight)
+}
+
+func TestRestartSignerHeightMismatchChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_SIGNER_MISMATCH_HOME")
+	if home == "" {
+		t.Skip("isolated signer height subprocess only")
+	}
+	signingPath := filepath.Join(home, "data", "priv_validator_state.json")
+	signingBefore, err := os.ReadFile(signingPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n, err := Open(home)
+	if n != nil {
+		_ = n.Close()
+		t.Fatal("inconsistent signing state returned a runnable node")
+	}
+	if err == nil || !strings.Contains(err.Error(), "signing state inconsistent with committed height") {
+		t.Fatalf("expected signer height rejection, got %v", err)
+	}
+	signingAfter, err := os.ReadFile(signingPath)
+	if err != nil || !bytes.Equal(signingBefore, signingAfter) {
+		t.Fatalf("TEST signing state changed after rejection: %v", err)
+	}
+	var signed privval.FilePVLastSignState
+	if err = cmtjson.Unmarshal(signingAfter, &signed); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("SIGNER_HEIGHT_MISMATCH_REJECTED signed=%d; signing state unchanged", signed.Height)
 }
 
 func invokeRestartChild(t *testing.T, root, name, pattern string, environment []string) {

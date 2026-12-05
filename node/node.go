@@ -128,6 +128,9 @@ func Open(home string) (result *Node, err error) {
 			return nil, fmt.Errorf("signed history without node identity")
 		}
 	}
+	if err = app.CheckPersistentIdentity(home); err != nil {
+		return nil, err
+	}
 	if err = n.checkCometState(document); err != nil {
 		return nil, err
 	}

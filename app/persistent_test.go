@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"cosmossdk.io/log/v2"
@@ -108,6 +109,60 @@ func TestPersistentRejectsUntrustedPaths(t *testing.T) {
 			if a, err := OpenPersistent(log.NewNopLogger(), home); err == nil {
 				a.Close()
 				t.Fatal("untrusted home accepted")
+			}
+		})
+	}
+}
+
+func TestCheckPersistentIdentityJSON(t *testing.T) {
+	// This is the on-disk form emitted by the original TEST identity writer.
+	const legacy = `{"Chain":{"NetworkKind":"devnet","CosmosChainID":"lqc-devnet-test-1","EVMChainID":917001,"Bech32Prefix":"lqctest","NativeDenom":"atest"},"MinimumGasPrice":"0atest"}`
+	const reordered = `{
+		"MinimumGasPrice": "0atest",
+		"Chain": {
+			"NativeDenom": "atest",
+			"Bech32Prefix": "lqctest",
+			"EVMChainID": 917001,
+			"CosmosChainID": "lqc-devnet-test-1",
+			"NetworkKind": "devnet"
+		}
+	}`
+	for _, tc := range []struct {
+		name, content, wantError string
+	}{
+		{"legacy", legacy, ""},
+		{"reordered-and-whitespace", reordered + "\n\t", ""},
+		{"second-json-value", legacy + ` {}`, "multiple JSON values"},
+		{"invalid-trailing-data", legacy + " extra", "trailing data"},
+		{"unknown-chain-field", strings.Replace(legacy, `"Chain":{`, `"Chain":{"UnexpectedIdentityField":true,`, 1), `unknown field "UnexpectedIdentityField"`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			home := filepath.Join(t.TempDir(), "home")
+			if err := os.Mkdir(home, 0700); err != nil {
+				t.Fatal(err)
+			}
+			data := filepath.Join(home, "data")
+			if err := os.Mkdir(data, 0700); err != nil {
+				t.Fatal(err)
+			}
+			identity := filepath.Join(data, "application.identity.json")
+			if err := os.WriteFile(identity, []byte(tc.content), 0600); err != nil {
+				t.Fatal(err)
+			}
+			err := CheckPersistentIdentity(home)
+			if tc.wantError == "" {
+				if err != nil {
+					t.Fatal(err)
+				}
+			} else if err == nil || !strings.Contains(err.Error(), tc.wantError) {
+				t.Fatalf("expected %q, got %v", tc.wantError, err)
+			}
+			after, err := os.ReadFile(identity)
+			if err != nil || string(after) != tc.content {
+				t.Fatalf("identity file changed: %v", err)
+			}
+			if _, err := os.Lstat(filepath.Join(data, "application.db")); !os.IsNotExist(err) {
+				t.Fatalf("identity check created an application DB: %v", err)
 			}
 		})
 	}
