@@ -6,8 +6,10 @@
 package genesis_test
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"math/big"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -32,6 +34,9 @@ import (
 	evmflags "github.com/cosmos/evm/server/flags"
 	feemarkettypes "github.com/cosmos/evm/x/feemarket/types"
 	evmtypes "github.com/cosmos/evm/x/vm/types"
+	"github.com/ethereum/go-ethereum/common"
+	ethtypes "github.com/ethereum/go-ethereum/core/types"
+	ethcrypto "github.com/ethereum/go-ethereum/crypto"
 )
 
 type publicBInitChainOptions map[string]any
@@ -165,19 +170,65 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	if params.Block.MaxGas != blockGasLimit || fees.ElasticityMultiplier != 2 || fees.BaseFeeChangeDenominator != 8 {
 		t.Fatalf("unexpected synthetic fee adjustment parameters: max_gas=%d fees=%+v", params.Block.MaxGas, fees)
 	}
-	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee} {
+	// Use the first funded fixture account and the first TEST allocation.
+	testScalar := make([]byte, 32)
+	testScalar[31] = 1
+	key, err := ethcrypto.ToECDSA(testScalar)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sender := ethcrypto.PubkeyToAddress(key.PublicKey)
+	recipient := common.BytesToAddress(bytes.Repeat([]byte{90}, common.AddressLength))
+	denom := profile.Chain.NativeDenom
+	const transferHeight int64 = 5
+	var senderBefore, recipientBefore math.Int
+	var nonceBefore uint64
+	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
 		height := int64(index + 1)
 		expectedEventFee := math.LegacyNewDec(expectedFee).String()
 		hash := sha256.Sum256([]byte{byte(height)})
+		var txs [][]byte
+		if height == transferHeight {
+			query, err := application.CreateQueryContext(height-1, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			senderBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
+			recipientBefore = application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
+			nonceBefore = application.EVMKeeper.GetNonce(query, sender)
+			chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
+			signer := ethtypes.LatestSignerForChainID(chainID)
+			signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
+				ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
+				Gas: 21_000, GasFeeCap: big.NewInt(approvedBaseFee), GasTipCap: big.NewInt(0),
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var msg evmtypes.MsgEthereumTx
+			if err := msg.FromSignedEthereumTx(signed, signer); err != nil {
+				t.Fatal(err)
+			}
+			txConfig := application.GetTxConfig()
+			tx, err := msg.BuildTx(txConfig.NewTxBuilder(), denom)
+			if err != nil {
+				t.Fatal(err)
+			}
+			rawTx, err := txConfig.TxEncoder()(tx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			txs = [][]byte{rawTx}
+		}
 		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
-			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:],
+			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:], Txs: txs,
 			NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
 		})
 		if err != nil {
 			t.Fatalf("finalize height %d: %v", height, err)
 		}
-		if block == nil || len(block.AppHash) == 0 || len(block.TxResults) != 0 {
-			t.Fatalf("expected an empty block with an application hash at height %d: %+v", height, block)
+		if block == nil || len(block.AppHash) == 0 || len(block.TxResults) != len(txs) {
+			t.Fatalf("unexpected finalize response at height %d: %+v", height, block)
 		}
 		foundBaseFee := false
 		for _, event := range block.Events {
@@ -202,6 +253,17 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if height == 2 {
 			expectedGas = blockGasLimit
 		}
+		if height == transferHeight {
+			result := block.TxResults[0]
+			if result.Code != 0 || result.GasUsed != 21_000 {
+				t.Fatalf("signed EVM transfer failed or used unexpected gas: code=%d gas=%d log=%s", result.Code, result.GasUsed, result.Log)
+			}
+			evm, err := evmtypes.DecodeTxResponse(result.Data)
+			if err != nil || evm.VmError != "" || evm.GasUsed != 21_000 {
+				t.Fatalf("unexpected EVM transfer result: %+v, %v", evm, err)
+			}
+			expectedGas = 21_000
+		}
 		if wanted := application.FeeMarketKeeper.GetBlockGasWanted(blockCtx); wanted != expectedGas {
 			t.Fatalf("height %d recorded gas wanted %d, expected %d", height, wanted, expectedGas)
 		}
@@ -212,5 +274,22 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
 		}
 		t.Logf("Committed in-memory block height=%d app_hash=%X evm_base_fee=%s recorded_gas=%d", height, block.AppHash, actualFee, expectedGas)
+		if height == transferHeight {
+			query, err := application.CreateQueryContext(height, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			senderAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
+			recipientAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
+			nonceAfter := application.EVMKeeper.GetNonce(query, sender)
+			wantDebit := math.NewInt(expectedFee).MulRaw(21_000).AddRaw(1)
+			if debit := senderBefore.Sub(senderAfter); !debit.Equal(wantDebit) ||
+				!recipientAfter.Sub(recipientBefore).Equal(math.OneInt()) || nonceAfter != nonceBefore+1 {
+				t.Fatalf("unexpected EVM transfer state: sender debit=%s recipient credit=%s nonce=%d to %d",
+					debit, recipientAfter.Sub(recipientBefore), nonceBefore, nonceAfter)
+			}
+			t.Logf("EVM transfer committed at height=%d gas=21000 fee=%s nonce=%d to %d",
+				height, wantDebit.SubRaw(1), nonceBefore, nonceAfter)
+		}
 	}
 }
