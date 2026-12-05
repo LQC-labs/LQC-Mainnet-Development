@@ -460,7 +460,7 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
-	contract := checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime, recordCommit)
+	contract, replay := checkPublicBContractLog(t, application, key, profile, validatorSet, doc.GenesisTime, recordCommit)
 	if len(commits) != blockCount {
 		t.Fatalf("collected %d application commitments, expected %d", len(commits), blockCount)
 	}
@@ -470,7 +470,11 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(os.Getenv(persistentDir), "state.json"), data, 0600); err != nil {
+		dir := os.Getenv(persistentDir)
+		if err := os.WriteFile(filepath.Join(dir, "state.json"), data, 0600); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "replay.tx"), replay, 0600); err != nil {
 			t.Fatal(err)
 		}
 		return
@@ -570,7 +574,7 @@ func encodePublicBEVMTransaction(t *testing.T, application *evmd.EVMD, key *ecds
 	return signed.Hash(), raw
 }
 
-func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time, recordCommit func(int64, []byte)) common.Address {
+func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.PrivateKey, profile chainconfig.RuntimeConfig, validators *cmttypes.ValidatorSet, genesisTime time.Time, recordCommit func(int64, []byte)) (common.Address, []byte) {
 	t.Helper()
 	// Store 42 plus calldata size, emit one log, then revert if calldata is
 	// nonempty. This exercises rollback after both a write and a log.
@@ -584,12 +588,14 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 	nonce := application.EVMKeeper.GetNonce(ctx, sender)
 	contract := ethcrypto.CreateAddress(sender, nonce)
 	chainID := new(big.Int).SetUint64(profile.Chain.EVMChainID)
+	var lastSignedTx []byte
 	run := func(to *common.Address, nonce uint64, code []byte, value int64) (*evmtypes.MsgEthereumTxResponse, []byte, common.Hash, common.Hash) {
 		t.Helper()
 		txHash, raw := encodePublicBEVMTransaction(t, application, key, profile.Chain.NativeDenom, &ethtypes.DynamicFeeTx{
 			ChainID: chainID, Nonce: nonce, To: to, Data: code, Gas: 100_000,
 			GasFeeCap: big.NewInt(1_000_000_000), GasTipCap: big.NewInt(0), Value: big.NewInt(value),
 		})
+		lastSignedTx = raw
 		height := application.LastBlockHeight() + 1
 		blockHash := sha256.Sum256([]byte{byte(height)})
 		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
@@ -671,7 +677,7 @@ func checkPublicBContractLog(t *testing.T, application *evmd.EVMD, key *ecdsa.Pr
 	t.Logf("EVM contract reverted at height=%d gas=%d logs=%d storage=42 fee=%s nonce=%d to %d",
 		height, reverted.GasUsed, len(logs), fee, revertNonce, nonceAfter)
 
-	return contract
+	return contract, lastSignedTx
 }
 
 type publicBStoreState struct {
@@ -763,15 +769,22 @@ func reopenPublicBStore(t *testing.T, profile chainconfig.RuntimeConfig, dir str
 	}
 	t.Logf("Reopened TEST app database height=%d app_hash=%s storage=42 sender_nonce=%d supply=%s",
 		after.Height, after.AppHash, after.SenderNonce, after.Supply)
-	resumePublicBStore(t, application, profile, after)
+	replay, err := os.ReadFile(filepath.Join(dir, "replay.tx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	resumePublicBStore(t, application, profile, after, replay)
 }
 
-func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfig.RuntimeConfig, before publicBStoreState) {
+func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfig.RuntimeConfig, before publicBStoreState, replay []byte) {
 	t.Helper()
 	ctx, err := application.CreateQueryContext(before.Height, false)
 	if err != nil {
 		t.Fatal(err)
 	}
+	denom := profile.Chain.NativeDenom
+	senderAddress := sdk.AccAddress(before.Sender.Bytes())
+	balanceBefore := application.BankKeeper.GetBalance(ctx, senderAddress, denom).Amount
 	bonded, err := application.StakingKeeper.GetBondedValidatorsByPower(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -806,12 +819,16 @@ func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfi
 	hash := sha256.Sum256([]byte{byte(height)})
 	block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
 		Height: height, Time: time.Unix(sdkGenesisFixtureUnix+height-1, 0).UTC(), Hash: hash[:],
-		Txs: [][]byte{rawTx}, NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
+		Txs: [][]byte{replay, rawTx}, NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
 	})
-	if err != nil || block == nil || len(block.TxResults) != 1 || block.TxResults[0].Code != 0 {
+	if err != nil || block == nil || len(block.TxResults) != 2 || block.TxResults[1].Code != 0 {
 		t.Fatalf("first block after reopening failed: %v, %v", block, err)
 	}
-	evm, err := evmtypes.DecodeTxResponse(block.TxResults[0].Data)
+	stale := block.TxResults[0]
+	if stale.Code == 0 || !strings.Contains(stale.Log, "invalid nonce") {
+		t.Fatalf("expected the previously committed transaction to fail its nonce check: code=%d log=%s", stale.Code, stale.Log)
+	}
+	evm, err := evmtypes.DecodeTxResponse(block.TxResults[1].Data)
 	if err != nil || evm.VmError != "" || evm.Hash != txHash.Hex() || len(evm.Logs) != 1 {
 		t.Fatalf("unexpected resumed transaction response: %+v, %v", evm, err)
 	}
@@ -823,6 +840,16 @@ func resumePublicBStore(t *testing.T, application *evmd.EVMD, profile chainconfi
 		after.SenderNonce != before.SenderNonce+1 || after.CodeHash != before.CodeHash || after.Storage != before.Storage {
 		t.Fatalf("unexpected state after resumed block: before=%+v after=%+v", before, after)
 	}
+	query, err := application.CreateQueryContext(height, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	balanceAfter := application.BankKeeper.GetBalance(query, senderAddress, denom).Amount
+	fee := math.NewIntFromUint64(evm.GasUsed).MulRaw(feePerGas)
+	if debit := balanceBefore.Sub(balanceAfter); !debit.Equal(fee) {
+		t.Fatalf("resumed block charged %s, expected the fee for only one successful call: %s", debit, fee)
+	}
+	t.Logf("Replayed pre-restart TEST transaction rejected at height=%d code=%d; sender paid one fee=%s", height, stale.Code, fee)
 	t.Logf("Resumed TEST app at height=%d gas=%d logs=%d sender_nonce=%d", height, evm.GasUsed, len(evm.Logs), after.SenderNonce)
 }
 
