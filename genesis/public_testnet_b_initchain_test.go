@@ -182,13 +182,19 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	recipient := common.BytesToAddress(bytes.Repeat([]byte{90}, common.AddressLength))
 	denom := profile.Chain.NativeDenom
 	const raisedFeeHeight int64 = 3
-	const floorFeeTransferHeight int64 = 5
+	const priorityFeeHeight int64 = 5
+	const priorityFee int64 = 100_000_000
+	const feeCapHeadroom int64 = 500_000_000
 	var senderBefore, recipientBefore math.Int
 	var nonceBefore uint64
 	for index, expectedFee := range []int64{approvedBaseFee, approvedBaseFee, 1_125_000_000, approvedBaseFee, approvedBaseFee, approvedBaseFee} {
 		height := int64(index + 1)
 		expectedEventFee := math.LegacyNewDec(expectedFee).String()
-		hasTransfer := height == raisedFeeHeight || height == floorFeeTransferHeight
+		hasTransfer := height == raisedFeeHeight || height == priorityFeeHeight
+		var tipCap int64
+		if height == priorityFeeHeight {
+			tipCap = priorityFee
+		}
 		hash := sha256.Sum256([]byte{byte(height)})
 		var txs [][]byte
 		if hasTransfer {
@@ -206,12 +212,14 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 				// Keep the first cap above the global floor so the current
 				// block's raised base fee is the constraint being tested.
 				feeCaps = []int64{expectedFee - 1, expectedFee}
+			} else {
+				feeCaps = []int64{expectedFee + feeCapHeadroom}
 			}
 			txConfig := application.GetTxConfig()
 			for _, feeCap := range feeCaps {
 				signed, err := ethtypes.SignNewTx(key, signer, &ethtypes.DynamicFeeTx{
 					ChainID: chainID, Nonce: nonceBefore, To: &recipient, Value: big.NewInt(1),
-					Gas: 21_000, GasFeeCap: big.NewInt(feeCap), GasTipCap: big.NewInt(0),
+					Gas: 21_000, GasFeeCap: big.NewInt(feeCap), GasTipCap: big.NewInt(tipCap),
 				})
 				if err != nil {
 					t.Fatal(err)
@@ -300,14 +308,16 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 			senderAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(sender.Bytes()), denom).Amount
 			recipientAfter := application.BankKeeper.GetBalance(query, sdk.AccAddress(recipient.Bytes()), denom).Amount
 			nonceAfter := application.EVMKeeper.GetNonce(query, sender)
-			wantDebit := math.NewInt(expectedFee).MulRaw(21_000).AddRaw(1)
+			effectiveGasPrice := expectedFee + tipCap
+			wantFee := math.NewInt(effectiveGasPrice).MulRaw(21_000)
+			wantDebit := wantFee.AddRaw(1)
 			if debit := senderBefore.Sub(senderAfter); !debit.Equal(wantDebit) ||
 				!recipientAfter.Sub(recipientBefore).Equal(math.OneInt()) || nonceAfter != nonceBefore+1 {
 				t.Fatalf("unexpected EVM transfer state: sender debit=%s recipient credit=%s nonce=%d to %d",
 					debit, recipientAfter.Sub(recipientBefore), nonceBefore, nonceAfter)
 			}
-			t.Logf("EVM transfer committed at height=%d gas=21000 fee=%s nonce=%d to %d",
-				height, wantDebit.SubRaw(1), nonceBefore, nonceAfter)
+			t.Logf("EVM transfer committed at height=%d gas=21000 effective_gas_price=%d fee=%s nonce=%d to %d",
+				height, effectiveGasPrice, wantFee, nonceBefore, nonceAfter)
 		}
 	}
 }
