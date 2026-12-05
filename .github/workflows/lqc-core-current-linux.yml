@@ -75,8 +75,10 @@ jobs:
           go build -mod=readonly -p=2 -o "$RUNNER_TEMP/lqcd" ./cmd/lqcd
           "$RUNNER_TEMP/lqcd" --help
       - name: Check Flow adapter regressions (not full dApp integration)
+        env:
+          LQC_FLOW_EXPECTED_TESTS: ${{ github.base_ref == 'integration/lqc-core-01-02-20261121' && '35' || '25' }}
         run: |
           set -euo pipefail
           node --test --test-reporter=tap scripts/flow-quote-adapter.test.mjs | tee "$RUNNER_TEMP/lqc-flow.tap"
-          grep -Eq '^# tests 25$' "$RUNNER_TEMP/lqc-flow.tap"
+          grep -Eq "^# tests ${LQC_FLOW_EXPECTED_TESTS}$" "$RUNNER_TEMP/lqc-flow.tap"
           grep -Eq '^# fail 0$' "$RUNNER_TEMP/lqc-flow.tap"
