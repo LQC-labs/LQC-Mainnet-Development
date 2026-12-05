@@ -91,17 +91,7 @@ func newWithRuntimeOptions(logger log.Logger, db dbm.DB, home string, profile ch
 	if configured != nil && *configured != profile.Chain {
 		return nil, fmt.Errorf("process already configured for a different network; use a fresh process")
 	}
-	configureOnce.Do(func() {
-		cfg := sdk.GetConfig()
-		prefix := profile.Chain.Bech32Prefix
-		cfg.SetBech32PrefixForAccount(prefix, prefix+sdk.PrefixPublic)
-		cfg.SetBech32PrefixForValidator(prefix+sdk.PrefixValidator+sdk.PrefixOperator, prefix+sdk.PrefixValidator+sdk.PrefixOperator+sdk.PrefixPublic)
-		cfg.SetBech32PrefixForConsensusNode(prefix+sdk.PrefixValidator+sdk.PrefixConsensus, prefix+sdk.PrefixValidator+sdk.PrefixConsensus+sdk.PrefixPublic)
-		cfg.SetCoinType(hd.Bip44CoinType)
-		cfg.Seal()
-		chain := profile.Chain
-		configured = &chain
-	})
+	configureAddressPrefixes(profile.Chain)
 	if configured == nil {
 		return nil, fmt.Errorf("SDK configuration unavailable; use a fresh process")
 	}
@@ -131,6 +121,20 @@ func newWithRuntimeOptions(logger log.Logger, db dbm.DB, home string, profile ch
 		return nil, fmt.Errorf("load LQC application stores: %w", err)
 	}
 	return &App{SDK: application, Profile: profile}, nil
+}
+
+// configureAddressPrefixes requires configureMu to be held.
+func configureAddressPrefixes(chain chainconfig.ChainConfig) {
+	configureOnce.Do(func() {
+		cfg := sdk.GetConfig()
+		prefix := chain.Bech32Prefix
+		cfg.SetBech32PrefixForAccount(prefix, prefix+sdk.PrefixPublic)
+		cfg.SetBech32PrefixForValidator(prefix+sdk.PrefixValidator+sdk.PrefixOperator, prefix+sdk.PrefixValidator+sdk.PrefixOperator+sdk.PrefixPublic)
+		cfg.SetBech32PrefixForConsensusNode(prefix+sdk.PrefixValidator+sdk.PrefixConsensus, prefix+sdk.PrefixValidator+sdk.PrefixConsensus+sdk.PrefixPublic)
+		cfg.SetCoinType(hd.Bip44CoinType)
+		cfg.Seal()
+		configured = &chain
+	})
 }
 
 func (a *App) Close() error { return a.SDK.Close() }
