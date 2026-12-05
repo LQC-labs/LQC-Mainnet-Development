@@ -4,7 +4,7 @@ on:
   push:
     branches: [dev/lqc-core]
   pull_request:
-    branches: [main, dev/lqc-core]
+    branches: [main, dev/lqc-core, integration/lqc-core-01-02-20261121]
 
 permissions:
   contents: read
