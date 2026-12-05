@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"cosmossdk.io/log/v2"
 	"cosmossdk.io/math"
@@ -143,49 +144,57 @@ func TestPublicTestnetBInMemoryInitChain(t *testing.T) {
 	}
 	evmConfig := evmtypes.GetEthChainConfig()
 	fees := application.FeeMarketKeeper.GetParams(ctx)
-	fee := math.LegacyNewDec(1_000_000_000)
+	const approvedBaseFee int64 = 1_000_000_000
+	fee := math.LegacyNewDec(approvedBaseFee)
 	if evmConfig == nil || evmConfig.ChainID.Uint64() != 917010 || !evmtypes.IsLondon(evmConfig, 1) ||
 		fees.NoBaseFee || fees.EnableHeight != 1 || !fees.BaseFee.Equal(fee) || !fees.MinGasPrice.Equal(fee) {
 		t.Fatalf("unexpected initialized EVM chain or fee settings: %+v %+v", evmConfig, fees)
 	}
 	t.Logf("InitChain initialized four validators at 1000 power; supply=%s bonded=%s, collected fees=%s; London and FeeMarket active at height one", supply, bonded, collected)
-	// Invoke the app-level ABCI path only. No consensus node or RPC listener
-	// is needed to verify the fee emitted by the first in-memory block.
-	hash := sha256.Sum256([]byte("synthetic public Testnet B block one"))
-	block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
-		Height: doc.InitialHeight, Time: doc.GenesisTime, Hash: hash[:],
-		NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if block == nil || len(block.AppHash) == 0 {
-		t.Fatal("first in-memory block produced no application hash")
-	}
-	foundBaseFee := false
-	for _, event := range block.Events {
-		if event.Type != feemarkettypes.EventTypeFeeMarket {
-			continue
+	// Height 1 uses the configured starting fee. With no gas wanted in
+	// height 1, the height 2 fee calculation is bounded by MinGasPrice.
+	for height := int64(1); height <= 2; height++ {
+		hash := sha256.Sum256([]byte{byte(height)})
+		block, err := application.FinalizeBlock(&abci.RequestFinalizeBlock{
+			Height: height, Time: doc.GenesisTime.Add(time.Duration(height-1) * time.Second), Hash: hash[:],
+			NextValidatorsHash: validatorSet.Hash(), ProposerAddress: validatorSet.GetProposer().Address,
+		})
+		if err != nil {
+			t.Fatalf("finalize height %d: %v", height, err)
 		}
-		for _, attr := range event.Attributes {
-			if attr.Key == feemarkettypes.AttributeKeyBaseFee && attr.Value == fee.String() {
-				foundBaseFee = true
+		if block == nil || len(block.AppHash) == 0 || len(block.TxResults) != 0 {
+			t.Fatalf("expected an empty block with an application hash at height %d: %+v", height, block)
+		}
+		foundBaseFee := false
+		for _, event := range block.Events {
+			if event.Type != feemarkettypes.EventTypeFeeMarket {
+				continue
+			}
+			for _, attr := range event.Attributes {
+				if attr.Key == feemarkettypes.AttributeKeyBaseFee && attr.Value == fee.String() {
+					foundBaseFee = true
+				}
 			}
 		}
+		if !foundBaseFee {
+			t.Fatalf("missing expected FeeMarket base fee at height %d: %v", height, block.Events)
+		}
+		blockCtx := application.GetContextForFinalizeBlock(nil)
+		actualFee := application.EVMKeeper.GetBaseFee(blockCtx)
+		if actualFee == nil || actualFee.Cmp(math.NewInt(approvedBaseFee).BigInt()) != 0 {
+			t.Fatalf("unexpected EVM base fee at height %d: %v", height, actualFee)
+		}
+		if height == 2 {
+			if wanted := application.FeeMarketKeeper.GetBlockGasWanted(blockCtx); wanted != 0 {
+				t.Fatalf("expected zero gas wanted from the parent block, got %d", wanted)
+			}
+		}
+		if _, err := application.Commit(); err != nil {
+			t.Fatalf("commit height %d: %v", height, err)
+		}
+		if application.LastBlockHeight() != height {
+			t.Fatalf("committed height %d, expected %d", application.LastBlockHeight(), height)
+		}
+		t.Logf("Committed in-memory empty block height=%d app_hash=%X evm_base_fee=%s", height, block.AppHash, actualFee)
 	}
-	if !foundBaseFee {
-		t.Fatalf("first block did not emit the approved FeeMarket base fee: %v", block.Events)
-	}
-	actualFee := application.EVMKeeper.GetBaseFee(application.GetContextForFinalizeBlock(nil))
-	if actualFee == nil || actualFee.Cmp(math.NewInt(1_000_000_000).BigInt()) != 0 {
-		t.Fatalf("unexpected EVM base fee at height one: %v", actualFee)
-	}
-	if _, err := application.Commit(); err != nil {
-		t.Fatal(err)
-	}
-	if application.LastBlockHeight() != 1 {
-		t.Fatalf("unexpected committed in-memory height: %d", application.LastBlockHeight())
-	}
-	t.Logf("Committed in-memory block height=1 app_hash=%X evm_base_fee=%s", block.AppHash, actualFee)
-
 }
