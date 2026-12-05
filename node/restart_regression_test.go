@@ -5,12 +5,14 @@
 package node
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
@@ -106,6 +108,78 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 	}
 	unix.Flock(fd, unix.LOCK_UN)
 	t.Logf("RESTART PASS: height %d -> %d; block1=%s block11=%s; validators=1 power=1; signing %d -> %d; keys/Genesis unchanged; Close and flock PASS", before.Height, after.Height, before.Block1, before.Block11, before.SignedHeight, after.SignedHeight)
+	t.Run("same-height-app-hash-mismatch", func(t *testing.T) {
+		copyHome := filepath.Join(root, "hash-mismatch-home")
+		if err := os.CopyFS(copyHome, os.DirFS(home)); err != nil {
+			t.Fatal(err)
+		}
+		// CopyFS uses conventional creation modes. Preserve the TEST home's
+		// private modes so the startup check reaches the stored-state guard.
+		if err := filepath.WalkDir(home, func(path string, entry fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			relative, err := filepath.Rel(home, path)
+			if err != nil {
+				return err
+			}
+			info, err := entry.Info()
+			if err != nil {
+				return err
+			}
+			return os.Chmod(filepath.Join(copyHome, relative), info.Mode().Perm())
+		}); err != nil {
+			t.Fatal(err)
+		}
+		invokeRestartChild(t, root, "hash-mismatch", "^TestRestartAppHashMismatchChild$", []string{"LQC_RESTART_HASH_MISMATCH_HOME=" + copyHome})
+		unchanged, err := readRestartEvidence(home)
+		if err != nil || unchanged != after {
+			t.Fatalf("original TEST restart evidence changed: %+v, %v", unchanged, err)
+		}
+	})
+}
+
+func TestRestartAppHashMismatchChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_HASH_MISMATCH_HOME")
+	if home == "" {
+		t.Skip("isolated app hash mismatch subprocess only")
+	}
+	signingPath := filepath.Join(home, "data", "priv_validator_state.json")
+	signingBefore, err := os.ReadFile(signingPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	database, err := cmtdb.NewGoLevelDBWithOpts("state", filepath.Join(home, "data"), &opt.Options{ErrorIfMissing: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	store := cmtstate.NewStore(database, cmtstate.StoreOptions{})
+	state, err := store.Load()
+	if err == nil && (state.LastBlockHeight <= 0 || len(state.AppHash) != sha256.Size) {
+		err = fmt.Errorf("expected a committed TEST block with an application hash")
+	}
+	if err == nil {
+		state.AppHash = bytes.Clone(state.AppHash)
+		state.AppHash[0] ^= 1
+		err = store.Save(state)
+	}
+	if err = errors.Join(err, database.Close()); err != nil {
+		t.Fatal(err)
+	}
+
+	n, err := Open(home)
+	if n != nil {
+		_ = n.Close()
+		t.Fatal("mismatched application hash returned a runnable node")
+	}
+	if err == nil || !strings.Contains(err.Error(), "application/Comet app hashes differ; recovery required") {
+		t.Fatalf("expected same-height application hash rejection, got %v", err)
+	}
+	signingAfter, err := os.ReadFile(signingPath)
+	if err != nil || !bytes.Equal(signingBefore, signingAfter) {
+		t.Fatalf("TEST signing state changed after rejection: %v", err)
+	}
+	t.Logf("APP_HASH_MISMATCH_REJECTED height=%d signing state unchanged", state.LastBlockHeight)
 }
 
 func invokeRestartChild(t *testing.T, root, name, pattern string, environment []string) {
