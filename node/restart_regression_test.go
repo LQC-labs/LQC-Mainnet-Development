@@ -111,9 +111,11 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 	t.Logf("RESTART PASS: height %d -> %d; block1=%s block11=%s; validators=1 power=1; signing %d -> %d; keys/Genesis unchanged; Close and flock PASS", before.Height, after.Height, before.Block1, before.Block11, before.SignedHeight, after.SignedHeight)
 	for _, tc := range []struct {
 		name, child, homeEnv string
+		signingHeightOffset  int64
 	}{
-		{"same-height-app-hash-mismatch", "TestRestartAppHashMismatchChild", "LQC_RESTART_HASH_MISMATCH_HOME"},
-		{"signer-ahead", "TestRestartSignerAheadChild", "LQC_RESTART_SIGNER_AHEAD_HOME"},
+		{"same-height-app-hash-mismatch", "TestRestartAppHashMismatchChild", "LQC_RESTART_HASH_MISMATCH_HOME", 0},
+		{"signer-next-height", "TestRestartSignerNextHeightChild", "LQC_RESTART_SIGNER_NEXT_HOME", 1},
+		{"signer-ahead", "TestRestartSignerAheadChild", "LQC_RESTART_SIGNER_AHEAD_HOME", 2},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			copyHome := filepath.Join(root, tc.name+"-home")
@@ -138,8 +140,8 @@ func TestPersistentNodeRestartAtHeight11(t *testing.T) {
 			}); err != nil {
 				t.Fatal(err)
 			}
-			if tc.name == "signer-ahead" {
-				signFutureRestartVote(t, copyHome, after.Height+2)
+			if tc.signingHeightOffset > 0 {
+				signFutureRestartVote(t, copyHome, after.Height+tc.signingHeightOffset)
 			}
 			invokeRestartChild(t, root, tc.name, "^"+tc.child+"$", []string{tc.homeEnv + "=" + copyHome})
 			unchanged, err := readRestartEvidence(home)
@@ -212,6 +214,37 @@ func signFutureRestartVote(t *testing.T, home string, height int64) {
 	if err := signer.SignVote("lqc-devnet-test-1", vote); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func TestRestartSignerNextHeightChild(t *testing.T) {
+	home := os.Getenv("LQC_RESTART_SIGNER_NEXT_HOME")
+	if home == "" {
+		t.Skip("isolated next signer height subprocess only")
+	}
+	evidence, err := readRestartEvidence(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if evidence.SignedHeight != evidence.Height+1 {
+		t.Fatalf("expected signing height %d, got %d", evidence.Height+1, evidence.SignedHeight)
+	}
+	signingPath := filepath.Join(home, "data", "priv_validator_state.json")
+	signingBefore, err := os.ReadFile(signingPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n, err := Open(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := n.Close(); err != nil {
+		t.Fatal(err)
+	}
+	signingAfter, err := os.ReadFile(signingPath)
+	if err != nil || !bytes.Equal(signingBefore, signingAfter) {
+		t.Fatalf("TEST signing state changed during Open and Close: %v", err)
+	}
+	t.Logf("SIGNER_NEXT_HEIGHT_ACCEPTED committed=%d signed=%d; signing state unchanged", evidence.Height, evidence.SignedHeight)
 }
 
 func TestRestartSignerAheadChild(t *testing.T) {
