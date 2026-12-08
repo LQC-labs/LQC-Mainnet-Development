@@ -105,15 +105,36 @@ def main():
     parser.add_argument("--chain-id", required=True)
     parser.add_argument("--evm-chain-id", type=int, required=True)
     parser.add_argument("--stall-seconds", type=int, required=True)
+    parser.add_argument("--expected-comet-port", type=int)
+    parser.add_argument("--expected-evm-port", type=int)
     parser.add_argument("samples", type=Path, nargs="+")
     args = parser.parse_args()
     if args.stall_seconds < 1:
         parser.error("--stall-seconds must be positive")
+    ports = (args.expected_comet_port, args.expected_evm_port)
+    expected_urls = None
+    if any(port is not None for port in ports):
+        if not all(port is not None and 1 <= port <= 65535 for port in ports):
+            parser.error("provide both expected RPC ports in the range 1–65535")
+        comet_url = f"http://127.0.0.1:{args.expected_comet_port}/"
+        evm_url = f"http://127.0.0.1:{args.expected_evm_port}/"
+        expected_urls = {
+            "comet_status": comet_url + "status",
+            "comet_net_info": comet_url + "net_info",
+            "evm_chain_id": evm_url,
+            "evm_block_number": evm_url,
+        }
     try:
         rows = [(path.stem, json.loads(path.read_text())) for path in args.samples]
+        if expected_urls is not None:
+            for name, sample in rows:
+                for check, expected in expected_urls.items():
+                    if sample["checks"][check].get("request_url") != expected:
+                        raise ValueError(f"{name}: {check} request URL missing or mismatched")
         result = evaluate(rows, args.chain_id, args.evm_chain_id, args.stall_seconds)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(2, f"invalid observation: {error}\n")
+    result["rpc_request_urls_verified"] = expected_urls is not None
     print(json.dumps(result, indent=2))
     return 1 if result["active_incident"] is not None else 0
 
