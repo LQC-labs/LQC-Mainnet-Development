@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Evaluate chronological RPC snapshots of one node."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 
@@ -105,12 +105,15 @@ def main():
     parser.add_argument("--chain-id", required=True)
     parser.add_argument("--evm-chain-id", type=int, required=True)
     parser.add_argument("--stall-seconds", type=int, required=True)
+    parser.add_argument("--max-sample-age-seconds", type=int)
     parser.add_argument("--expected-comet-port", type=int)
     parser.add_argument("--expected-evm-port", type=int)
     parser.add_argument("samples", type=Path, nargs="+")
     args = parser.parse_args()
     if args.stall_seconds < 1:
         parser.error("--stall-seconds must be positive")
+    if args.max_sample_age_seconds is not None and args.max_sample_age_seconds < 1:
+        parser.error("--max-sample-age-seconds must be positive")
     ports = (args.expected_comet_port, args.expected_evm_port)
     expected_urls = None
     if any(port is not None for port in ports):
@@ -126,6 +129,15 @@ def main():
         }
     try:
         rows = [(path.stem, json.loads(path.read_text())) for path in args.samples]
+        if args.max_sample_age_seconds is not None:
+            latest = datetime.fromisoformat(rows[-1][1]["captured_at_utc"])
+            if latest.tzinfo is None:
+                raise ValueError("latest observation timestamp requires a UTC offset")
+            age = (datetime.now(timezone.utc) - latest).total_seconds()
+            if age < 0:
+                raise ValueError("latest observation is in the future")
+            if age > args.max_sample_age_seconds:
+                raise ValueError("latest observation is stale")
         if expected_urls is not None:
             for name, sample in rows:
                 for check, expected in expected_urls.items():
@@ -134,6 +146,7 @@ def main():
         result = evaluate(rows, args.chain_id, args.evm_chain_id, args.stall_seconds)
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(2, f"invalid observation: {error}\n")
+    result["latest_capture_age_checked"] = args.max_sample_age_seconds is not None
     result["rpc_request_urls_verified"] = expected_urls is not None
     print(json.dumps(result, indent=2))
     return 1 if result["active_incident"] is not None else 0
