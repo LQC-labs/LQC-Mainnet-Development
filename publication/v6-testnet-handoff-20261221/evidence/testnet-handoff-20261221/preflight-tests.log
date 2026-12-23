@@ -1,0 +1,28 @@
+test_manifest_rejects_parent_and_duplicate_paths (test_handoff.HandoffTests.test_manifest_rejects_parent_and_duplicate_paths) ... ok
+test_source_manifest_checks_content_and_count (test_handoff.HandoffTests.test_source_manifest_checks_content_and_count) ... ok
+test_duplicate_identity_port_and_unsafe_path_rejected (test_preflight.PreflightTests.test_duplicate_identity_port_and_unsafe_path_rejected) ... ok
+test_duplicate_json_members_are_rejected (test_preflight.PreflightTests.test_duplicate_json_members_are_rejected) ... ok
+test_incomplete_peer_mesh_rejected (test_preflight.PreflightTests.test_incomplete_peer_mesh_rejected) ... ok
+test_known_mainnet_evm_and_denom_rejected (test_preflight.PreflightTests.test_known_mainnet_evm_and_denom_rejected) ... ok
+test_mainnet_id_rejected (test_preflight.PreflightTests.test_mainnet_id_rejected) ... ok
+test_malformed_endpoint_is_reported_as_config_error (test_preflight.PreflightTests.test_malformed_endpoint_is_reported_as_config_error) ... ok
+test_mountinfo_escape (test_preflight.PreflightTests.test_mountinfo_escape) ... ok
+test_non_loopback_endpoint_rejected (test_preflight.PreflightTests.test_non_loopback_endpoint_rejected) ... ok
+test_sample_topology_is_valid_but_storage_unverified (test_preflight.PreflightTests.test_sample_topology_is_valid_but_storage_unverified) ... ok
+test_storage_source_ro_and_capacity_gates (test_preflight.PreflightTests.test_storage_source_ro_and_capacity_gates) ... ok
+test_unscoped_chain_id_rejected (test_preflight.PreflightTests.test_unscoped_chain_id_rejected) ... ok
+test_duplicate_genesis_members_are_rejected (test_unified_runner.UnifiedRunnerTests.test_duplicate_genesis_members_are_rejected) ... ok
+test_evidence_must_cover_exactly_the_four_planned_node_ids (test_unified_runner.UnifiedRunnerTests.test_evidence_must_cover_exactly_the_four_planned_node_ids) ... ok
+test_evm_denom_or_prefix_mismatch_rejected (test_unified_runner.UnifiedRunnerTests.test_evm_denom_or_prefix_mismatch_rejected) ... ok
+test_four_node_genesis_binding_rejects_hash_identity_power_and_chain_mismatch (test_unified_runner.UnifiedRunnerTests.test_four_node_genesis_binding_rejects_hash_identity_power_and_chain_mismatch) ... ok
+test_malformed_genesis_shapes_return_stable_rejection_statuses (test_unified_runner.UnifiedRunnerTests.test_malformed_genesis_shapes_return_stable_rejection_statuses) ... ok
+test_matching_bundle_joins_by_chain_id (test_unified_runner.UnifiedRunnerTests.test_matching_bundle_joins_by_chain_id) ... ok
+test_mismatched_chain_binding_rejected (test_unified_runner.UnifiedRunnerTests.test_mismatched_chain_binding_rejected) ... ok
+test_missing_genesis_and_missing_node_binding_are_rejected (test_unified_runner.UnifiedRunnerTests.test_missing_genesis_and_missing_node_binding_are_rejected) ... ok
+test_preflight_only_stays_explicitly_non_operational (test_unified_runner.UnifiedRunnerTests.test_preflight_only_stays_explicitly_non_operational) ... ok
+test_profile_matches_preserved_devnet_and_client_cli_export (test_unified_runner.UnifiedRunnerTests.test_profile_matches_preserved_devnet_and_client_cli_export) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.020s
+
+OK

@@ -1,0 +1,27 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { Script,createContext } from "node:vm";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseWalletObservation, walletObservationState, bindWalletObservationForm, parsePreview } from "./client.mjs";
+const files=new URL("./testdata/wallet-observation/",import.meta.url);
+const fixture=n=>readFileSync(new URL("observation-"+n+".json",files));
+const raw=n=>fixture(n).toString("utf8");
+const visible=(d)=>["registered","height","version","sequence","consistency"].map(n=>d.elements["observation-"+n].textContent);
+const expected={
+ "registered-metadata":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"],
+ "unregistered":["미등록 (합성)","9,007,199,254,740,993","0","0","두 조회 일치 (파일 표시)"]
+};
+const ids=["observation-json","observation-status","observation-form","observation-clear","observation-file","observation-height","observation-registered","observation-version","observation-sequence","observation-consistency"];
+function docDouble(ids){ const elements=Object.fromEntries(ids.map(id=>{const handlers=new Map();return [id,{value:"",textContent:"",dataset:{},files:[],addEventListener(n,f){handlers.set(n,f);},dispatch(n){return handlers.get(n)({preventDefault(){}});}}];})); return {elements,getElementById(id){return elements[id]}}; }
+for(const name of Object.keys(expected)){
+ test("actual Go observation parser: "+name,()=>{const record=parseWalletObservation(raw(name));assert.equal(typeof record.fixtureHeight,"string");assert.equal(BigInt(record.registrationSequence).toString(),record.registrationSequence);assert.equal(record.registered,name==="registered-metadata");assert.equal(walletObservationState(raw(name)).kind,"ready");});
+ test("actual Go observation local file: "+name,async()=>{const d=docDouble(ids),c=bindWalletObservationForm(d);const bytes=fixture(name),before=createHash("sha256").update(bytes).digest("hex");d.elements["observation-file"].files=[new File([bytes],name+".json",{type:"application/json"})];assert.equal((await d.elements["observation-file"].dispatch("change")).kind,"ready");assert.deepEqual(visible(d),expected[name]);assert.equal(createHash("sha256").update(fixture(name)).digest("hex"),before);});
+}
+test("Go uint64 maximum remains a decimal string",()=>{const v=JSON.parse(raw("registered-metadata"));v.version="18446744073709551615";assert.equal(parseWalletObservation(JSON.stringify(v)).version,v.version);});
+test("unsupported display schema and incompatible registration values clear prior display",()=>{const d=docDouble(ids),c=bindWalletObservationForm(d);const base=JSON.parse(raw("unregistered"));for(const edit of [{registered:true},{version:"1"},{registered:"false"},{rolloutStatus:"UNAVAILABLE"},{fixtureHeight:9007199254740993},{fixtureHeight:"0"},{consistency:"UNKNOWN"}]){c.load(raw("registered-metadata"));assert.equal(c.load(JSON.stringify({...base,...edit})).kind,"unavailable");assert.deepEqual(visible(d),Array(5).fill("—"));}assert.throws(()=>parsePreview(raw("registered-metadata")));});
+test("old preview and new observation remain separate",()=>{const old=readFileSync(new URL("./testdata/go-export/normal.json",import.meta.url),"utf8");assert.equal(parsePreview(old).height,"23");assert.throws(()=>parseWalletObservation(old));});
+test("unreadable observation file clears previous result",async()=>{const d=docDouble(ids),c=bindWalletObservationForm(d);c.load(raw("registered-metadata"));assert.equal((await c.loadFile({size:10,text(){throw Error("unavailable")}})).kind,"unavailable");assert.deepEqual(visible(d),Array(5).fill("—"));});
+test("clear supersedes pending observation read",async()=>{const d=docDouble(ids),c=bindWalletObservationForm(d);let resolve;const p=c.loadFile({size:300,text(){return new Promise(r=>resolve=r)}});assert.equal(d.elements["observation-status"].dataset.state,"loading");c.load("");resolve(raw("registered-metadata"));assert.equal((await p).kind,"superseded");assert.deepEqual(visible(d),Array(5).fill("—"));});
+test("latest observation wins",async()=>{const d=docDouble(ids),c=bindWalletObservationForm(d);let resolve;const p=c.loadFile({size:300,text(){return new Promise(r=>resolve=r)}});assert.equal((await c.loadFile(new File([fixture("unregistered")],"fixture.json"))).kind,"ready");resolve(raw("registered-metadata"));assert.equal((await p).kind,"superseded");assert.deepEqual(visible(d),expected.unregistered);});
+test("exact generated offline HTML program displays both new Go samples independently",()=>{const html=readFileSync(new URL("./preview.html",import.meta.url),"utf8");const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);const d=docDouble(ids);new Script(script).runInContext(createContext({document:d}),{timeout:1000});d.elements["sample-normal"].dispatch("click");d.elements["sample-registered"].dispatch("click");assert.deepEqual(visible(d),expected["registered-metadata"]);d.elements["sample-unregistered"].dispatch("click");assert.deepEqual(visible(d),expected.unregistered);assert.equal(d.elements["preview-height"].textContent,"23");d.elements["observation-clear"].dispatch("click");assert.deepEqual(visible(d),Array(5).fill("—"));assert.equal(d.elements["preview-height"].textContent,"23");});

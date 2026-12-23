@@ -1,0 +1,33 @@
+=== RUN   TestSyntheticMultiValidatorBlockHashRestoreContinuity
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=2 input_sha256=2a3a23d0a2029f1063923d9cd311caa7aea838494cd2dddebd2f329aa48e6201 app_hash=afaa6f469127e1114ed13da0de03f29c559cc1bf04e6987d07b2618f9504db95 store_version=2 validators=4
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=3 input_sha256=11b4bb909ca7dd563f81df0a9e978da2890730f0545870d8e90b4f1fa38634d3 app_hash=0b6637167272fb38ab3c9d0727fbce83722c9609b4c17c741ffa19139963237b store_version=3 validators=4
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=4 input_sha256=34137bf009473378d5f5a4a5db8ce978d6ddaaaa823a321110be6878677e5a0f app_hash=aec37ccb1af16baae08f6bf12dc0539ece6ad360ecb0e503af050dfb1b84b010 store_version=4 validators=4
+    multi_validator_block_continuity_test.go:109: four independent TEST DBs match across heights 2-4; mid-height 2 backup+restore replay matches; backup_tree_sha256=557283926a0c0cdc1f993c8665943af1dece0fb13831b579ade6daa230ae6ece blocks=3 final_app_hash=aec37ccb1af16baae08f6bf12dc0539ece6ad360ecb0e503af050dfb1b84b010 final_version=4 validators=4 no_network_consensus=true
+--- PASS: TestSyntheticMultiValidatorBlockHashRestoreContinuity (7.42s)
+=== RUN   TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore
+    multi_validator_persistent_test.go:107: four independent persistent TEST DBs match: genesis_sha256=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc commit_version=1 commit_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4; restart+backup+restore PASS
+--- PASS: TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore (8.34s)
+=== RUN   TestSyntheticMultiValidatorTestGenesis
+=== RUN   TestSyntheticMultiValidatorTestGenesis/supply-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/duplicate-key
+=== RUN   TestSyntheticMultiValidatorTestGenesis/power-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/profile-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/denom-mismatch
+=== NAME  TestSyntheticMultiValidatorTestGenesis
+    multi_validator_testnet_test.go:220: synthetic 4-validator TEST InitChain PASS: genesis=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 init_app_hash=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4 power=1 height=0 commit=false
+--- PASS: TestSyntheticMultiValidatorTestGenesis (0.45s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/supply-mismatch (0.00s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/duplicate-key (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/power-mismatch (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/profile-mismatch (0.00s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/denom-mismatch (0.01s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	16.476s
+=== RUN   TestPQC06CoreNativeOfflineIntegration
+    pqc06_core_native_integration_test.go:140: COMBINED_CORE_PQC_MULTIVALIDATOR validators=4 power=4 base=atest display=test native_amount=1.234567890123456789 committed_height=0 fixture_height=9007199254740993 scope=PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN
+--- PASS: TestPQC06CoreNativeOfflineIntegration (0.40s)
+=== RUN   TestPQC06CommittedBlockRestorePreviewContinuity
+    pqc06_core_native_integration_test.go:201: CORE_PQC_RESTORE_CONTINUITY height=3 commit_version=3 app_hash=e8472cf9a6853507efbda787b88a6e56d99acefd469d34ba5f71d3614c1c49c2 validator_count=4 core_state_and_sdk_preview_preserved=true synthetic_fixture_only=true
+--- PASS: TestPQC06CommittedBlockRestorePreviewContinuity (2.26s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	2.983s

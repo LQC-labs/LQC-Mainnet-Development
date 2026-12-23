@@ -1,0 +1,62 @@
+[
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 1,
+    "commitHash": "b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a",
+    "marker": "checkpoint-1",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  },
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 1,
+    "commitHash": "b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a",
+    "marker": "checkpoint-1",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  },
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 2,
+    "commitHash": "529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47",
+    "marker": "checkpoint-2",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  },
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 2,
+    "commitHash": "529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47",
+    "marker": "checkpoint-2",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  },
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 3,
+    "commitHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35",
+    "marker": "checkpoint-3",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  },
+  {
+    "scope": "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN",
+    "rolloutStatus": "MAINNET_NO_GO",
+    "storageVersion": 3,
+    "commitHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35",
+    "marker": "checkpoint-3",
+    "registered": false,
+    "version": 0,
+    "registrationSequence": 0
+  }
+]

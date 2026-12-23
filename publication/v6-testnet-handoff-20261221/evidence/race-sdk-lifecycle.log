@@ -1,0 +1,92 @@
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+=== RUN   TestPQC06CoreSDKRequestRestoredCopyAdvancesIndependently
+    pqc06_test_request_service_test.go:277: worker=create pid=230 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:278: worker=advance pid=249 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:279: worker=advance pid=268 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:280: worker=backup pid=287 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:281: worker=restore pid=307 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:285: worker=advance pid=326 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:289: worker=verify-source pid=346 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:293: restored TEST copy advanced independently; original remained IN_REVIEW: PASS
+--- PASS: TestPQC06CoreSDKRequestRestoredCopyAdvancesIndependently (14.71s)
+=== RUN   TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups
+=== RUN   TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/incomplete
+    pqc06_test_request_service_test.go:366: worker=create pid=365 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:367: worker=advance pid=385 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:368: worker=backup pid=404 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:384: worker=verify-source pid=441 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+=== RUN   TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/changed_database_file
+    pqc06_test_request_service_test.go:366: worker=create pid=460 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:367: worker=advance pid=479 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:368: worker=backup pid=498 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:384: worker=verify-source pid=537 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+=== RUN   TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/replaced_manifest_receipt
+    pqc06_test_request_service_test.go:366: worker=create pid=556 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:367: worker=advance pid=575 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:368: worker=backup pid=594 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:384: worker=verify-source pid=629 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+--- PASS: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups (31.88s)
+    --- PASS: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/incomplete (9.86s)
+    --- PASS: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/changed_database_file (12.11s)
+    --- PASS: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/replaced_manifest_receipt (9.91s)
+=== RUN   TestPQC06CoreSDKRequestLifecycle
+    pqc06_test_request_service_test.go:408: worker=create pid=648 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+=== RUN   TestPQC06CoreSDKRequestLifecycle/invalid_before_submission
+    pqc06_test_request_service_test.go:410: worker=reject pid=667 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+=== NAME  TestPQC06CoreSDKRequestLifecycle
+    pqc06_test_request_service_test.go:411: worker=advance pid=686 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+=== RUN   TestPQC06CoreSDKRequestLifecycle/stale_expected_revision
+    pqc06_test_request_service_test.go:412: worker=reject pid=705 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+=== RUN   TestPQC06CoreSDKRequestLifecycle/restart_submitted
+    pqc06_test_request_service_test.go:413: worker=observe pid=724 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+=== NAME  TestPQC06CoreSDKRequestLifecycle
+    pqc06_test_request_service_test.go:414: worker=advance pid=743 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+=== RUN   TestPQC06CoreSDKRequestLifecycle/restart_review
+    pqc06_test_request_service_test.go:415: worker=observe pid=763 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+=== NAME  TestPQC06CoreSDKRequestLifecycle
+    pqc06_test_request_service_test.go:416: worker=advance pid=782 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+=== RUN   TestPQC06CoreSDKRequestLifecycle/terminal_rejection
+    pqc06_test_request_service_test.go:417: worker=reject pid=801 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+=== RUN   TestPQC06CoreSDKRequestLifecycle/restart_closed
+    pqc06_test_request_service_test.go:418: worker=observe pid=820 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+--- PASS: TestPQC06CoreSDKRequestLifecycle (20.91s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/invalid_before_submission (2.13s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/stale_expected_revision (2.28s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/restart_submitted (2.16s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/restart_review (2.04s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/terminal_rejection (2.03s)
+    --- PASS: TestPQC06CoreSDKRequestLifecycle/restart_closed (2.05s)
+=== RUN   TestPQC06CoreSDKRequestTerminalBranches
+=== RUN   TestPQC06CoreSDKRequestTerminalBranches/cancelled
+    pqc06_test_request_service_test.go:431: worker=create pid=839 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:433: worker=advance pid=858 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:434: worker=advance pid=877 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:435: worker=advance pid=896 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:436: worker=reject pid=915 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:437: worker=observe pid=934 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+=== RUN   TestPQC06CoreSDKRequestTerminalBranches/expired
+    pqc06_test_request_service_test.go:431: worker=create pid=953 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:433: worker=advance pid=972 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:434: worker=advance pid=991 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:435: worker=advance pid=1011 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:436: worker=reject pid=1030 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:437: worker=observe pid=1050 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+--- PASS: TestPQC06CoreSDKRequestTerminalBranches (25.02s)
+    --- PASS: TestPQC06CoreSDKRequestTerminalBranches/cancelled (12.55s)
+    --- PASS: TestPQC06CoreSDKRequestTerminalBranches/expired (12.46s)
+=== RUN   TestPQC06CoreSDKRequestBoundaries
+=== RUN   TestPQC06CoreSDKRequestBoundaries/nil_and_invalid_context
+=== RUN   TestPQC06CoreSDKRequestBoundaries/unmarked_home
+=== RUN   TestPQC06CoreSDKRequestBoundaries/closed_and_cancelled_boundary
+    pqc06_test_request_service_test.go:464: worker=create pid=1069 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:466: worker=boundary pid=1088 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:467: worker=observe pid=1108 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+--- PASS: TestPQC06CoreSDKRequestBoundaries (6.17s)
+    --- PASS: TestPQC06CoreSDKRequestBoundaries/nil_and_invalid_context (0.00s)
+    --- PASS: TestPQC06CoreSDKRequestBoundaries/unmarked_home (0.00s)
+    --- PASS: TestPQC06CoreSDKRequestBoundaries/closed_and_cancelled_boundary (6.17s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	100.134s

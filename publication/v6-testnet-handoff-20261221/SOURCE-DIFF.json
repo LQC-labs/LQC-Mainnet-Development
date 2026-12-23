@@ -1,0 +1,10 @@
+{
+  "baseline_candidate": "v6-concurrency-consistency-candidate-20261220",
+  "baseline_files": 274,
+  "candidate_source_files": 274,
+  "added": [],
+  "removed": [],
+  "changed": [
+    "cmd/lqcd/main_test.go"
+  ]
+}

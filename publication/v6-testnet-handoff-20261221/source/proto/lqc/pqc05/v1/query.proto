@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package lqc.pqc05.v1;
+
+option go_package = "github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc05lab;pqc05";
+
+service Query {
+  rpc WalletKey(QueryWalletKeyRequest) returns (QueryWalletKeyResponse);
+}
+
+message QueryWalletKeyRequest {
+  string account = 1;
+}
+
+message QueryWalletKeyResponse {
+  string account = 1;
+  bytes genesis_commitment = 2;
+  uint64 evm_chain_id = 3;
+  int64 height = 4;
+  bool registered = 5;
+  bytes quantum_key = 6;
+  uint64 key_version = 7;
+  uint64 registration_sequence = 8;
+}

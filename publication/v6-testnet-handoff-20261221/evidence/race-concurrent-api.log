@@ -1,0 +1,8 @@
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+=== RUN   TestPQC06BatchConcurrentConsistency
+--- PASS: TestPQC06BatchConcurrentConsistency (8.04s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc06batchtest	9.531s

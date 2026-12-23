@@ -1,0 +1,9 @@
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+=== RUN   TestPQC06CumulativeBatchProfile
+PQC06 cumulative TEST benchmark: /home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-cumulative-test-candidate-20261220/evidence/recorded-cumulative-profile.json; one DB, 100/1000/10000 records
+--- PASS: TestPQC06CumulativeBatchProfile (4.48s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc06batchtest	4.582s

@@ -1,0 +1,9 @@
+{
+  "scope": "PQC06-EMPTY-PERSISTENT-TEST-FIXTURE-NOT-A-CHAIN",
+  "rolloutStatus": "MAINNET_NO_GO",
+  "storageVersion": 1,
+  "commitHash": "f9a5c389207247e83162c19f1670cd9faab1c99608d421c19f0c078ebbd238e0",
+  "registered": false,
+  "version": 0,
+  "registrationSequence": 0
+}

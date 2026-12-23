@@ -1,0 +1,15 @@
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app	84.440s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc05lab	14.883s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc06fixture	14.561s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	71.165s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc06batchtest	4.069s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/chain/config	0.006s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	8.322s
+--- FAIL: TestSyntheticMultiValidatorTestGenesis (0.09s)
+    multi_validator_testnet_test.go:36: LQC application initialization failed: chainConfig already set. Cannot set again the chainConfig
+FAIL
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/genesis	29.690s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/node	25.936s
+?   	github.com/LQC-labs/LQC-Mainnet-Development/qshield	[no test files]
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/tools/pqc06-restore-set	2.148s
+FAIL

@@ -1,0 +1,549 @@
+{
+  "scope": "single isolated local TEST Core DB; no network",
+  "go_version": "go1.25.9",
+  "single_database": true,
+  "process_restart_verified": true,
+  "stages": [
+    {
+      "scale": 100,
+      "phase": "append + transition + restart observation",
+      "process_ms": 239.000369,
+      "worker": {
+        "phase": "stage100",
+        "open_ms": 102.371348,
+        "append_ms": 6.729928,
+        "transition_ms": 16.327516,
+        "verify_ms": 1.2767,
+        "backup_ms": 0,
+        "query_ms": [
+          0.469423,
+          0.423374,
+          0.397308,
+          0.331941,
+          0.300876,
+          0.322209,
+          0.300832,
+          0.284364,
+          0.348513,
+          0.367696,
+          0.349961,
+          0.313782,
+          0.297065,
+          0.299071,
+          0.35023,
+          0.316815,
+          0.287918,
+          0.347718,
+          0.289138,
+          0.286645,
+          0.333148,
+          0.345703,
+          0.299078,
+          0.334814,
+          0.297016,
+          0.322244,
+          0.312872,
+          0.412799,
+          0.337787,
+          0.280174
+        ],
+        "integrity": {
+          "count": 100,
+          "statuses": {
+            "SUBMITTED": 100
+          },
+          "canonicalBytes": 41000,
+          "recordsSha256": "4a7e3b5165e223b06149155402841b6e0062ea40db3f5ec94235c0e6047dc723",
+          "storageVersion": 3,
+          "commitHash": "6f07a7cfd92b0fd0dc8088bb59f937bbc521af918b57b27cc22174d6980963ed"
+        },
+        "heap_alloc_bytes": 33436056,
+        "total_alloc_bytes": 11765384,
+        "heap_inuse_bytes": 47693824,
+        "envelope": {
+          "core": {
+            "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+            "storageVersion": 3,
+            "commitHash": "6f07a7cfd92b0fd0dc8088bb59f937bbc521af918b57b27cc22174d6980963ed",
+            "count": 100,
+            "recordId": "pqc06-test-request-00000001",
+            "request": {
+              "schema": "PQC06-TEST-REQUEST-STATE-V1",
+              "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+              "requestId": "fixture-request-0001",
+              "status": "SUBMITTED",
+              "revision": 1,
+              "tick": 1,
+              "expiryTick": 100,
+              "authority": "NO_AUTHORIZATION",
+              "rolloutStatus": "MAINNET_NO_GO"
+            },
+            "authority": "NO_AUTHORIZATION",
+            "rolloutStatus": "MAINNET_NO_GO"
+          },
+          "walletRegistered": false,
+          "walletStorageVersion": 3,
+          "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+        }
+      },
+      "home_bytes": 238502,
+      "growth_since_start_bytes": 233331,
+      "sdk_query_stats": {
+        "count": 30,
+        "mean_ms": 0.33201713333333344,
+        "max_ms": 0.469423,
+        "p95_ms": 0.423374
+      }
+    },
+    {
+      "scale": 1000,
+      "phase": "append then abrupt process exit",
+      "process_ms": 259.993611,
+      "worker": {
+        "phase": "crash1000",
+        "open_ms": 123.497151,
+        "append_ms": 33.098972,
+        "transition_ms": 0,
+        "verify_ms": 0,
+        "backup_ms": 0,
+        "query_ms": null,
+        "integrity": {
+          "count": 0,
+          "statuses": null,
+          "canonicalBytes": 0,
+          "recordsSha256": "",
+          "storageVersion": 0,
+          "commitHash": ""
+        },
+        "heap_alloc_bytes": 36891360,
+        "total_alloc_bytes": 14587984,
+        "heap_inuse_bytes": 52445184
+      },
+      "home_bytes": 1093245,
+      "growth_since_start_bytes": 1088074,
+      "sdk_query_stats": {
+        "count": 0,
+        "mean_ms": 0,
+        "max_ms": 0,
+        "p95_ms": 0
+      }
+    },
+    {
+      "scale": 1000,
+      "phase": "restart verification",
+      "process_ms": 267.457202,
+      "worker": {
+        "phase": "verify",
+        "open_ms": 136.780791,
+        "append_ms": 0,
+        "transition_ms": 0,
+        "verify_ms": 15.91826,
+        "backup_ms": 0,
+        "query_ms": [
+          0.856839,
+          0.474696,
+          0.394694,
+          0.431119,
+          0.37464,
+          0.340442,
+          0.381285,
+          0.348895,
+          0.338246,
+          0.496358,
+          0.444642,
+          0.350521,
+          0.405484,
+          0.374655,
+          0.409938,
+          0.420738,
+          0.366747,
+          0.351729,
+          0.422502,
+          0.523785,
+          0.504706,
+          0.419508,
+          0.42237,
+          0.401956,
+          0.353771,
+          0.408539,
+          0.335212,
+          0.361114,
+          0.443063,
+          0.417736
+        ],
+        "integrity": {
+          "count": 1000,
+          "statuses": {
+            "DRAFT": 900,
+            "SUBMITTED": 100
+          },
+          "canonicalBytes": 382100,
+          "recordsSha256": "9d788befe665a5a3ac7c6c3d05d719e8f4dcaaa11c63ddfd84cd9cf0d9e0218e",
+          "storageVersion": 4,
+          "commitHash": "fc2236ce6c7f4ddf7d988ff944cddbbaf29a4f418c5542c253d7be781df616c4"
+        },
+        "heap_alloc_bytes": 36855056,
+        "total_alloc_bytes": 12246856,
+        "heap_inuse_bytes": 51494912,
+        "envelope": {
+          "core": {
+            "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+            "storageVersion": 4,
+            "commitHash": "fc2236ce6c7f4ddf7d988ff944cddbbaf29a4f418c5542c253d7be781df616c4",
+            "count": 1000,
+            "recordId": "pqc06-test-request-00000001",
+            "request": {
+              "schema": "PQC06-TEST-REQUEST-STATE-V1",
+              "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+              "requestId": "fixture-request-0001",
+              "status": "SUBMITTED",
+              "revision": 1,
+              "tick": 1,
+              "expiryTick": 100,
+              "authority": "NO_AUTHORIZATION",
+              "rolloutStatus": "MAINNET_NO_GO"
+            },
+            "authority": "NO_AUTHORIZATION",
+            "rolloutStatus": "MAINNET_NO_GO"
+          },
+          "walletRegistered": false,
+          "walletStorageVersion": 4,
+          "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+        }
+      },
+      "home_bytes": 391307,
+      "growth_since_start_bytes": 386136,
+      "sdk_query_stats": {
+        "count": 30,
+        "mean_ms": 0.41919766666666686,
+        "max_ms": 0.856839,
+        "p95_ms": 0.523785
+      }
+    },
+    {
+      "scale": 1000,
+      "phase": "transition after restart",
+      "process_ms": 348.522076,
+      "worker": {
+        "phase": "transition1000",
+        "open_ms": 105.279999,
+        "append_ms": 0,
+        "transition_ms": 71.480591,
+        "verify_ms": 11.929477,
+        "backup_ms": 0,
+        "query_ms": [
+          0.60526,
+          0.367607,
+          0.333966,
+          0.429104,
+          0.367878,
+          0.387279,
+          0.414882,
+          0.359857,
+          0.3566,
+          0.337889,
+          0.410909,
+          0.368423,
+          0.364173,
+          0.390557,
+          0.426452,
+          0.396041,
+          0.39299,
+          0.374017,
+          1.71733,
+          1.041575,
+          1.034838,
+          1.016208,
+          0.341269,
+          0.322247,
+          0.350628,
+          0.473877,
+          0.379496,
+          0.317196,
+          0.29977,
+          0.364698
+        ],
+        "integrity": {
+          "count": 1000,
+          "statuses": {
+            "SUBMITTED": 1000
+          },
+          "canonicalBytes": 410000,
+          "recordsSha256": "928665f25789993c8d4e3ca3316951385f8926696dcd95489d4fb3849be33e80",
+          "storageVersion": 5,
+          "commitHash": "9c3cc2e2597b805244bfaf72d9de2856e8be1ed8622675049b2a800e28f0fce0"
+        },
+        "heap_alloc_bytes": 37713840,
+        "total_alloc_bytes": 26998800,
+        "heap_inuse_bytes": 53542912,
+        "envelope": {
+          "core": {
+            "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+            "storageVersion": 5,
+            "commitHash": "9c3cc2e2597b805244bfaf72d9de2856e8be1ed8622675049b2a800e28f0fce0",
+            "count": 1000,
+            "recordId": "pqc06-test-request-00000001",
+            "request": {
+              "schema": "PQC06-TEST-REQUEST-STATE-V1",
+              "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+              "requestId": "fixture-request-0001",
+              "status": "SUBMITTED",
+              "revision": 1,
+              "tick": 1,
+              "expiryTick": 100,
+              "authority": "NO_AUTHORIZATION",
+              "rolloutStatus": "MAINNET_NO_GO"
+            },
+            "authority": "NO_AUTHORIZATION",
+            "rolloutStatus": "MAINNET_NO_GO"
+          },
+          "walletRegistered": false,
+          "walletStorageVersion": 5,
+          "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+        }
+      },
+      "home_bytes": 1281796,
+      "growth_since_start_bytes": 1276625,
+      "sdk_query_stats": {
+        "count": 30,
+        "mean_ms": 0.4914338666666668,
+        "max_ms": 1.71733,
+        "p95_ms": 1.041575
+      }
+    },
+    {
+      "scale": 10000,
+      "phase": "append then abrupt process exit",
+      "process_ms": 520.373414,
+      "worker": {
+        "phase": "crash10000",
+        "open_ms": 111.437137,
+        "append_ms": 290.289283,
+        "transition_ms": 0,
+        "verify_ms": 0,
+        "backup_ms": 0,
+        "query_ms": null,
+        "integrity": {
+          "count": 0,
+          "statuses": null,
+          "canonicalBytes": 0,
+          "recordsSha256": "",
+          "storageVersion": 0,
+          "commitHash": ""
+        },
+        "heap_alloc_bytes": 54543024,
+        "total_alloc_bytes": 122275424,
+        "heap_inuse_bytes": 83034112
+      },
+      "home_bytes": 3782836,
+      "growth_since_start_bytes": 3777665,
+      "sdk_query_stats": {
+        "count": 0,
+        "mean_ms": 0,
+        "max_ms": 0,
+        "p95_ms": 0
+      }
+    },
+    {
+      "scale": 10000,
+      "phase": "restart verification",
+      "process_ms": 401.22376,
+      "worker": {
+        "phase": "verify",
+        "open_ms": 114.805473,
+        "append_ms": 0,
+        "transition_ms": 0,
+        "verify_ms": 157.740711,
+        "backup_ms": 0,
+        "query_ms": [
+          0.661502,
+          0.434851,
+          0.567039,
+          0.386231,
+          0.367125,
+          0.43691,
+          0.389667,
+          0.431798,
+          0.373148,
+          0.370771,
+          0.579102,
+          0.419979,
+          0.719071,
+          0.850641,
+          0.76397,
+          0.8448,
+          0.527638,
+          0.551908,
+          0.475085,
+          0.502835,
+          0.509925,
+          0.509964,
+          0.511234,
+          0.598542,
+          0.50818,
+          0.550097,
+          0.487301,
+          0.506694,
+          0.549004,
+          0.581604
+        ],
+        "integrity": {
+          "count": 10000,
+          "statuses": {
+            "DRAFT": 9000,
+            "SUBMITTED": 1000
+          },
+          "canonicalBytes": 3821000,
+          "recordsSha256": "d96f7db7b49223c31d523f03468147ec88fcf245220cb38f4e7f19c763b41ff3",
+          "storageVersion": 6,
+          "commitHash": "252bc2ef8a0787d31870edcce194775a02f562ee42aaa4269196a91ae6757603"
+        },
+        "heap_alloc_bytes": 49311296,
+        "total_alloc_bytes": 52472416,
+        "heap_inuse_bytes": 66494464,
+        "envelope": {
+          "core": {
+            "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+            "storageVersion": 6,
+            "commitHash": "252bc2ef8a0787d31870edcce194775a02f562ee42aaa4269196a91ae6757603",
+            "count": 10000,
+            "recordId": "pqc06-test-request-00000001",
+            "request": {
+              "schema": "PQC06-TEST-REQUEST-STATE-V1",
+              "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+              "requestId": "fixture-request-0001",
+              "status": "SUBMITTED",
+              "revision": 1,
+              "tick": 1,
+              "expiryTick": 100,
+              "authority": "NO_AUTHORIZATION",
+              "rolloutStatus": "MAINNET_NO_GO"
+            },
+            "authority": "NO_AUTHORIZATION",
+            "rolloutStatus": "MAINNET_NO_GO"
+          },
+          "walletRegistered": false,
+          "walletStorageVersion": 6,
+          "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+        }
+      },
+      "home_bytes": 2503633,
+      "growth_since_start_bytes": 2498462,
+      "sdk_query_stats": {
+        "count": 30,
+        "mean_ms": 0.5322205333333333,
+        "max_ms": 0.850641,
+        "p95_ms": 0.8448
+      }
+    },
+    {
+      "scale": 10000,
+      "phase": "transition + duplicate rejection",
+      "process_ms": 1457.411421,
+      "worker": {
+        "phase": "transition10000",
+        "open_ms": 145.553639,
+        "append_ms": 0,
+        "transition_ms": 523.360101,
+        "verify_ms": 112.799357,
+        "backup_ms": 0,
+        "query_ms": [
+          0.853922,
+          0.403589,
+          0.358749,
+          0.354572,
+          0.477706,
+          0.359263,
+          0.450508,
+          0.461327,
+          0.337183,
+          0.380761,
+          0.395879,
+          0.398342,
+          0.416316,
+          0.410506,
+          0.388831,
+          0.344637,
+          0.4875,
+          0.418485,
+          0.413593,
+          0.474938,
+          0.424563,
+          0.372712,
+          0.357461,
+          0.365062,
+          0.3895,
+          0.399507,
+          0.354127,
+          0.371294,
+          0.447248,
+          0.393349
+        ],
+        "integrity": {
+          "count": 10000,
+          "statuses": {
+            "SUBMITTED": 10000
+          },
+          "canonicalBytes": 4100000,
+          "recordsSha256": "81f72e5c86b9f1724cc66a5ddc012b633ebb1d3672ca7cd91868774cda8f2eba",
+          "storageVersion": 7,
+          "commitHash": "b3611e6f3f7d11ca472448fee2edfee432e60a839288077085cafa62e6f6b771"
+        },
+        "heap_alloc_bytes": 71986032,
+        "total_alloc_bytes": 237879264,
+        "heap_inuse_bytes": 99459072,
+        "envelope": {
+          "core": {
+            "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+            "storageVersion": 7,
+            "commitHash": "b3611e6f3f7d11ca472448fee2edfee432e60a839288077085cafa62e6f6b771",
+            "count": 10000,
+            "recordId": "pqc06-test-request-00000001",
+            "request": {
+              "schema": "PQC06-TEST-REQUEST-STATE-V1",
+              "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+              "requestId": "fixture-request-0001",
+              "status": "SUBMITTED",
+              "revision": 1,
+              "tick": 1,
+              "expiryTick": 100,
+              "authority": "NO_AUTHORIZATION",
+              "rolloutStatus": "MAINNET_NO_GO"
+            },
+            "authority": "NO_AUTHORIZATION",
+            "rolloutStatus": "MAINNET_NO_GO"
+          },
+          "walletRegistered": false,
+          "walletStorageVersion": 7,
+          "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+        }
+      },
+      "home_bytes": 5919177,
+      "growth_since_start_bytes": 5914006,
+      "sdk_query_stats": {
+        "count": 30,
+        "mean_ms": 0.41538100000000006,
+        "max_ms": 0.853922,
+        "p95_ms": 0.4875
+      }
+    }
+  ],
+  "sdk_query_stats": {
+    "count": 30,
+    "mean_ms": 0.5898254666666668,
+    "max_ms": 0.891472,
+    "p95_ms": 0.794502
+  },
+  "backup_ms": 71.238811,
+  "restore_ms": 512.729834,
+  "backup_bytes": 3997566,
+  "initial_home_bytes": 5171,
+  "final_home_bytes": 3996389,
+  "client_report": "/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-cumulative-test-candidate-20261220/evidence/cumulative-client-profile-rerun.json",
+  "notes": [
+    "Cumulative records are one-based, synthetic request fixtures under a dedicated TEST key prefix in one Core database.",
+    "Atomic bulk commits store/test state transitions without creating network endpoints or changing authorization paths.",
+    "Two workers exit with code 23 immediately after committed appends, without Close; fresh processes verify durable counts and continue.",
+    "Latency P95 is over 30 real typed SDK queries per scale; append/transition/backup/restore wall time is reported per batch."
+  ]
+}

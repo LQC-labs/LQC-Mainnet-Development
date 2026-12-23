@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package lqc.qshield.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/LQC-labs/LQC-Mainnet-Development/qshield";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+  rpc Withdraw(MsgWithdraw) returns (MsgWithdrawResponse);
+}
+
+message MsgWithdraw {
+  option (cosmos.msg.v1.signer) = "submitter";
+  string submitter = 1;
+  bytes recipient = 2;
+  bytes amount = 3;
+  uint64 nonce = 4;
+  uint64 expires_at = 5;
+  uint64 key_version = 6;
+  bytes ecdsa_signature = 7;
+  bytes mldsa_signature = 8;
+}
+
+message MsgWithdrawResponse {}

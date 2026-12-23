@@ -1,0 +1,7 @@
+{
+  "source": "pqc-10-06-sdk-display-development-20261218/test.stdout",
+  "source_sha256": "bdd85bbd36b017807e97943f26b7d4f8982413e5fcf97562b4b4ce70d241b61b",
+  "source_zip_sha256": "2f8a9b389004e8197bdd8777a113f8c16c6f59931d65ed2c8ffa06cf7d09972e",
+  "method": "extract DISPLAY_JSON from actual prior successful Go test output",
+  "count": 6
+}

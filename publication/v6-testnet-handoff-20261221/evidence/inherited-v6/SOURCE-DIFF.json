@@ -1,0 +1,12 @@
+{
+  "baseline": "/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-cumulative-test-candidate-20261220/source",
+  "source_files_before": 273,
+  "source_files_after": 273,
+  "added": [],
+  "removed": [],
+  "changed": [
+    "app/pqc05wallet/pqc06_test_request_batch.go",
+    "app/pqc06_test_request_batch.go",
+    "app/pqc06batchtest/cumulative_test.go"
+  ]
+}

@@ -1,0 +1,2 @@
+Filesystem         1B-blocks         Used    Available Use% Mounted on
+/dev/sdd       1081101176832 550735020032 475373801472  54% /home/user/lqc-work

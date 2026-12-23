@@ -1,0 +1,14 @@
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+=== RUN   TestCLIHelpListsImplementedOfflineCommands
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/root
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/genesis
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/mainnet_draft
+--- PASS: TestCLIHelpListsImplementedOfflineCommands (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/root (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/genesis (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/mainnet_draft (0.00s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	0.078s

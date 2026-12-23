@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kx11CG8tcwJrSwRO58mNP8rRmex56fTFjahJys4gj5o='; style-src 'sha256-bBzXsEy0Pj/UKuaKcnF8Ry5GdfCSXCXIEXzYBtzEtBQ='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LQC PQC-06 TEST 조회 미리보기</title><style>:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f3f5f8;color:#19283c}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 18px}
+main{max-width:840px;margin:auto}
+header{margin-bottom:24px}
+.brand{font-size:13px;font-weight:750;color:#35647b;letter-spacing:.12em}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:10px 0}
+p{line-height:1.55;margin:8px 0}
+.boundary{border-left:4px solid #a85d27;background:#fff7ec;padding:12px 16px;border-radius:6px;margin-top:18px;font-size:14px}
+.panel{background:white;border:1px solid #dce2ea;border-radius:14px;padding:22px;margin-top:16px;box-shadow:0 2px 8px #19283c0a}
+h2{font-size:19px;margin:0 0 14px}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+dl div{padding:15px;background:#f5f8fb;border:1px solid #e1e7ee;border-radius:9px;min-width:0}
+dt{font-size:13px;color:#49657f;margin:0 0 9px;font-weight:650}
+dd{margin:0;font-size:clamp(16px,2.35vw,23px);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#preview-status{margin:14px 0 0;color:#53667a;font-size:14px}
+#preview-status[data-state="ready"]{color:#17624b}
+#preview-status[data-state="unavailable"]{color:#a1362a}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
+textarea{width:100%;min-height:190px;resize:vertical;background:#f7f9fc;color:#24364a;border:1px solid #b7c7d8;border-radius:9px;padding:13px;font:13px/1.55 ui-monospace,monospace}
+textarea:focus,button:focus-visible{outline:3px solid #5b9ec8;outline-offset:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;border-radius:8px;border:1px solid #bdd0de;background:#eef3f7;color:#244963;padding:10px 15px;font-weight:650;font-size:14px}
+button.primary{background:#225773;color:white;border-color:#225773}
+.footnote{font-size:13px;color:#53667a;margin:16px 1px}
+@media(max-width:620px){body{padding:22px 12px}.panel{padding:16px}dl{grid-template-columns:1fr}dd{font-size:21px}}
+
+input[type="file"]{display:block;width:100%;margin:0 0 18px;border:1px solid #b7c7d8;border-radius:9px;padding:10px;background:#f7f9fc;font:14px system-ui,sans-serif}
+input[type="file"]:focus-visible{outline:3px solid #5b9ec8;outline-offset:2px}
+#preview-status[data-state="loading"]{color:#35647b}
+
+#observation-status{margin:14px 0 18px;color:#53667a;font-size:14px}
+#observation-status[data-state="ready"]{color:#17624b}
+#observation-status[data-state="unavailable"]{color:#a1362a}
+#observation-status[data-state="loading"]{color:#35647b}
+#observation-registered,#observation-consistency{font-size:clamp(15px,2vw,19px)}
+
+#persistent-status{margin:14px 0 18px;color:#53667a;font-size:14px}
+#persistent-status[data-state="ready"]{color:#17624b}
+#persistent-status[data-state="unavailable"]{color:#a1362a}
+#persistent-status[data-state="loading"]{color:#35647b}
+#persistent-registered,#persistent-rollout{font-size:clamp(15px,2vw,19px)}
+.persistent-hash{grid-column:1/-1}
+#persistent-commit-hash{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+
+.comparison-files,.comparison-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.comparison-files>div{min-width:0}
+.comparison-values dd{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#compare-status{margin:0 0 14px;color:#53667a;font-size:14px}
+#compare-status[data-state="matched"]{color:#17624b}
+#compare-status[data-state="different"],#compare-status[data-state="unavailable"]{color:#a1362a}
+#compare-status[data-state="loading"]{color:#35647b}
+@media(max-width:620px){.comparison-files,.comparison-values{grid-template-columns:1fr}}
+
+#continuity-status{margin:14px 0;color:#53667a;font-size:14px}
+#continuity-status[data-state="ready"]{color:#17624b}
+#continuity-status[data-state="unavailable"]{color:#a1362a}
+#continuity-status[data-state="loading"]{color:#35647b}
+.continuity-table{margin:12px 0 20px;overflow-x:auto;border:1px solid #d7e0e8;border-radius:9px}
+.continuity-table table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:13px}
+.continuity-table thead{background:#edf3f7;color:#244963}
+.continuity-table th,.continuity-table td{padding:12px 9px;border-bottom:1px solid #d7e0e8;vertical-align:top;overflow-wrap:anywhere}
+.continuity-table tbody tr:last-child>*{border-bottom:0}
+.continuity-table th:first-child{width:65px}
+.continuity-table th:last-child{width:78px}
+.continuity-table td:nth-child(2),.continuity-table td:nth-child(3){font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.continuity-table td:last-child{font-weight:650}
+@media(max-width:620px){.continuity-table table{min-width:500px}.continuity-table th,.continuity-table td{padding:10px 7px}}
+
+.native-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+.native-network{grid-column:1/-1}
+#native-amount,#native-units,#native-network{font:600 15px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#native-status{margin:14px 0 18px;color:#53667a;font-size:14px}
+#native-status[data-state="ready"]{color:#17624b}
+#native-status[data-state="unavailable"]{color:#a1362a}
+#native-status[data-state="loading"]{color:#35647b}
+@media(max-width:620px){.native-values{grid-template-columns:1fr}}
+
+#replay-status{margin:14px 0;color:#53667a;font-size:14px}
+#replay-status[data-state="matched"]{color:#17624b}
+#replay-status[data-state="different"],#replay-status[data-state="unavailable"]{color:#a1362a}
+#replay-status[data-state="loading"]{color:#35647b}
+#replay-observation,#replay-rollout{font-size:clamp(15px,2vw,19px)}
+
+#recoverydiag-status[data-state="ready"]{color:#17624b}
+#recoverydiag-status[data-state="failed"],#recoverydiag-status[data-state="unavailable"]{color:#a1362a}
+#recoverydiag-status[data-state="loading"]{color:#35647b}
+#recoverydiag-hash{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+
+#recoverycompare-status[data-state="matched"]{color:#17624b}
+#recoverycompare-status[data-state="different"],#recoverycompare-status[data-state="failed"],#recoverycompare-status[data-state="unavailable"]{color:#a1362a}
+#recoverycompare-status[data-state="loading"]{color:#35647b}
+#recoverycompare-hash{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+
+#recoverycompare-form details{margin:12px 0;padding:12px;border:1px solid #d7e0e8;border-radius:8px}
+#recoverycompare-form summary{cursor:pointer;font-weight:600}
+
+#recoveryreport-status[data-state="ready"]{color:#17624b}
+#recoveryreport-status[data-state="unavailable"]{color:#a1362a}
+#recoveryreport-status[data-state="loading"]{color:#35647b}
+#recoveryreport-hash{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+
+.reportpair-values{grid-template-columns:repeat(2,minmax(0,1fr))}
+#reportpair-leftHash,#reportpair-rightHash{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+#reportpair-status[data-state="matched"]{color:#17624b}
+#reportpair-status[data-state="same-version-different"],#reportpair-status[data-state="unavailable"]{color:#a1362a}
+#reportpair-status[data-state="different-version"],#reportpair-status[data-state="loading"]{color:#35647b}
+@media(max-width:620px){.reportpair-values{grid-template-columns:1fr}}
+
+#reportreceipt-status[data-state="ready"]{color:#17624b}
+#reportreceipt-status[data-state="unavailable"]{color:#a1362a}
+#reportreceipt-status[data-state="loading"]{color:#35647b}
+#reportreceipt-sha{font:600 14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+
+#reportbatch-status[data-state="ready"]{color:#17624b}
+#reportbatch-status[data-state="unavailable"]{color:#a1362a}
+#reportbatch-status[data-state="loading"]{color:#35647b}
+#reportbatch-order{white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto;font-size:13px}
+
+#reportbatch-status[data-state="generated"]{color:#17624b}
+
+#reportbatch-position{max-width:100px}
+#reportbatch-order-status{font-size:13px;color:#49657f}
+.reportbatch-order-actions{flex-wrap:wrap}
+
+#restoreset-status[data-state="generated"],#restoreset-status[data-state="ready"]{color:#17624b}
+#restoreset-status[data-state="unavailable"]{color:#a1362a}
+#restoreset-status[data-state="loading"]{color:#35647b}
+#restoreset-sha,#restoreset-batch-sha{overflow-wrap:anywhere}
+</style></head>
+<body><main><header><div class="brand">LQC MAINNET DEVELOPMENT</div>
+<h1>양자저항 TEST 지갑 조회</h1><p>Core와 PQC SDK의 격리 TEST 출력을 읽기 전용으로 표시합니다.</p>
+<div class="boundary"><strong>MAINNET NO-GO</strong> · 실제 지갑, 복구 승인, 거래 또는 네트워크 연결 기능은 없습니다.</div></header>
+<section class="panel" aria-labelledby="native-title"><h2 id="native-title">Core TEST 네이티브 자산 표시</h2>
+<p>Core의 로컬 금액 변환 출력만 표시합니다. 실제 잔액 또는 거래 정보가 아닙니다.</p>
+<dl class="native-values"><div><dt>표시 금액</dt><dd id="native-amount">—</dd></div><div><dt>정확한 원시 단위</dt><dd id="native-units">—</dd></div><div><dt>소수 자릿수</dt><dd id="native-decimals">—</dd></div><div class="native-network"><dt>격리 TEST 프로필</dt><dd id="native-network">—</dd></div></dl>
+<p id="native-status" role="status" aria-live="polite">Core TEST 자산 표시 JSON을 불러오세요.</p>
+<form id="native-form"><label for="native-file">Core TEST 자산 표시 JSON 파일</label><input id="native-file" type="file" accept=".json,application/json"><label for="native-json">또는 Core 출력 JSON</label><textarea id="native-json" spellcheck="false" maxlength="4096" placeholder="Core의 TEST 자산 표시 JSON을 붙여 넣으세요."></textarea><div class="actions"><button class="primary" type="submit">금액 표시</button><button type="button" id="sample-native">실제 Core TEST 예시</button><button type="button" id="native-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">기존 키 조회 미리보기</h2>
+<dl><div><dt>합성 조회 높이</dt><dd id="preview-height">—</dd></div>
+<div><dt>키 버전</dt><dd id="preview-version">—</dd></div>
+<div><dt>등록 순번</dt><dd id="preview-sequence">—</dd></div></dl>
+<p id="preview-status" role="status" aria-live="polite">TEST 조회 데이터를 불러오세요.</p></section>
+<section class="panel"><h2>TEST 데이터 불러오기</h2>
+<form id="preview-form"><label for="preview-file">SDK에서 내보낸 TEST JSON 파일</label><input id="preview-file" type="file" accept=".json,application/json"><label for="preview-json">또는 SDK 표시 JSON</label><textarea id="preview-json" spellcheck="false" maxlength="4096" placeholder="PQC-06 TEST 표시 JSON을 붙여 넣으세요."></textarea>
+<div class="actions"><button class="primary" type="submit">조회 표시</button><button type="button" id="preview-clear">지우기</button><button type="button" id="sample-normal">실제 TEST 예시</button><button type="button" id="sample-large">최대 범위 예시</button></div></form></section>
+<section class="panel" aria-labelledby="observation-title"><h2 id="observation-title">TEST 지갑 상태 관찰</h2>
+<dl class="observation-values"><div><dt>등록 상태</dt><dd id="observation-registered">—</dd></div><div><dt>합성 조회 높이</dt><dd id="observation-height">—</dd></div><div><dt>키 버전</dt><dd id="observation-version">—</dd></div><div><dt>등록 순번</dt><dd id="observation-sequence">—</dd></div><div><dt>일관성 표시</dt><dd id="observation-consistency">—</dd></div></dl>
+<p id="observation-status" role="status" aria-live="polite">합성 TEST 지갑 관찰 파일을 불러오세요.</p>
+<form id="observation-form"><label for="observation-file">SDK 합성 관찰 JSON 파일</label><input id="observation-file" type="file" accept=".json,application/json"><label for="observation-json">또는 합성 관찰 JSON</label><textarea id="observation-json" spellcheck="false" maxlength="4096" placeholder="SDK 관찰 JSON을 붙여 넣으세요."></textarea><div class="actions"><button class="primary" type="submit">관찰 표시</button><button type="button" id="observation-clear">지우기</button><button type="button" id="sample-registered">등록 예시</button><button type="button" id="sample-unregistered">미등록 예시</button></div></form></section>
+<section class="panel" aria-labelledby="localwallet-title"><h2 id="localwallet-title">Core · PQC SDK 로컬 지갑 조회</h2>
+<p>Core의 빈 메모리 TEST 저장소를 SDK가 조회한 기록입니다. 블록 높이, 현재 지갑 등록 정보 또는 복구 요청 결과가 아닙니다.</p>
+<dl><div><dt>저장 버전</dt><dd id="localwallet-storage-version">—</dd></div><div><dt>기록된 등록 상태</dt><dd id="localwallet-registered">—</dd></div><div><dt>처리 범위</dt><dd id="localwallet-disposition">—</dd></div><div><dt>출시 상태</dt><dd id="localwallet-rollout">—</dd></div></dl>
+<p id="localwallet-status" role="status" aria-live="polite">Core와 PQC SDK의 로컬 관찰 JSON을 불러오세요.</p>
+<form id="localwallet-form"><label for="localwallet-file">Core SDK 로컬 관찰 JSON 파일</label><input id="localwallet-file" type="file" accept=".json,application/json">
+<label for="localwallet-json">또는 로컬 관찰 JSON</label><textarea id="localwallet-json" spellcheck="false" maxlength="4096" placeholder="Core TEST 관찰 JSON을 붙여 넣으세요."></textarea>
+<div class="actions"><button class="primary" type="submit">관찰 표시</button><button type="button" id="sample-localwallet">실제 로컬 TEST 예시</button><button type="button" id="localwallet-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="requeststate-title"><h2 id="requeststate-title">복구 요청 상태 모형 (격리 TEST)</h2>
+<p>Go TEST 상태 모델의 출력 기록을 표시합니다. 실제 지갑 복구 신청·승인·실행과 연결되어 있지 않습니다.</p>
+<dl><div><dt>기록 상태</dt><dd id="requeststate-status-value">—</dd></div><div><dt>기록 순번</dt><dd id="requeststate-revision">—</dd></div><div><dt>TEST 진행값</dt><dd id="requeststate-tick">—</dd></div><div><dt>TEST 만료값</dt><dd id="requeststate-expiry">—</dd></div><div><dt>복구 권한</dt><dd id="requeststate-authority">—</dd></div><div><dt>출시 상태</dt><dd id="requeststate-rollout">—</dd></div></dl>
+<p id="requeststate-status" role="status" aria-live="polite">격리 TEST 요청 상태 기록을 불러오세요.</p>
+<form id="requeststate-form"><label for="requeststate-file">Go SDK TEST 출력 JSON 파일 또는 Go SDK 전체 출력 / 상태 기록 JSON</label><input id="requeststate-file" type="file" accept=".json,application/json">
+<label for="requeststate-json">또는 Go SDK 전체 출력 / 상태 기록 JSON</label><textarea id="requeststate-json" spellcheck="false" maxlength="4096"></textarea>
+<div class="actions"><button class="primary" type="submit">기록 표시</button><button type="button" id="sample-requeststate">Go TEST 검토 중 예시</button><button type="button" id="requeststate-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="recoverydiag-title"><h2 id="recoverydiag-title">복구 진단 기록 (격리 TEST)</h2>
+<p>제공된 Core·SDK 진단 기록만 표시합니다. 파일 진위 검증이나 실제 DB 복구 기능은 없습니다.</p>
+<dl><div><dt>작업</dt><dd id="recoverydiag-operation">—</dd></div><div><dt>결과</dt><dd id="recoverydiag-result">—</dd></div><div><dt>진단 단계</dt><dd id="recoverydiag-stage">—</dd></div><div><dt>저장 버전</dt><dd id="recoverydiag-version">—</dd></div><div><dt>커밋 해시</dt><dd id="recoverydiag-hash">—</dd></div><div><dt>복구 권한</dt><dd id="recoverydiag-authority">—</dd></div><div><dt>출시 상태</dt><dd id="recoverydiag-rollout">—</dd></div></dl>
+<p id="recoverydiag-status" role="status" aria-live="polite">격리 TEST 복구 진단 기록을 불러오세요.</p>
+<form id="recoverydiag-form"><label for="recoverydiag-file">SDK TEST 진단 JSON 파일</label><input id="recoverydiag-file" type="file" accept=".json,application/json"><label for="recoverydiag-json">또는 TEST 진단 JSON</label><textarea id="recoverydiag-json" spellcheck="false" maxlength="4096"></textarea><div class="actions"><button class="primary" type="submit">진단 표시</button><button type="button" id="recoverydiag-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="recoverycompare-title"><h2 id="recoverycompare-title">복원·재개방·SDK 요청 상태 대조 (격리 TEST)</h2>
+<p>복원과 재개방 완료 기록, 동일 체크포인트의 전체 Core·SDK 조회 기록을 비교합니다. 실제 DB 검증이나 복구 승인이 아닙니다.</p>
+<form id="recoverycompare-form">
+<label for="recoverycompare-restore-file">백업 복원 진단 파일 (RESTORE)</label><input id="recoverycompare-restore-file" type="file" accept=".json,application/json"><label for="recoverycompare-restore-json">또는 복원 진단 JSON</label><textarea id="recoverycompare-restore-json" spellcheck="false" maxlength="4096"></textarea>
+<label for="recoverycompare-reopen-file">복원 DB 재개방 진단 파일 (REOPEN)</label><input id="recoverycompare-reopen-file" type="file" accept=".json,application/json"><label for="recoverycompare-reopen-json">또는 재개방 진단 JSON</label><textarea id="recoverycompare-reopen-json" spellcheck="false" maxlength="4096"></textarea>
+<label for="recoverycompare-sdk-file">Core·PQC SDK 전체 조회 파일</label><input id="recoverycompare-sdk-file" type="file" accept=".json,application/json"><label for="recoverycompare-sdk-json">또는 전체 SDK 조회 JSON</label><textarea id="recoverycompare-sdk-json" spellcheck="false" maxlength="4096"></textarea>
+<details><summary>원본 DB 연속성 추가 대조 (선택)</summary>
+<p>백업 전 원본, 복원 DB 재개방, 복원 후 원본의 전체 SDK 조회 기록 세 가지를 모두 입력하면 요청 상태의 각 필드도 함께 대조합니다.</p>
+<label for="recoverycompare-sourceBefore-file">백업 전 원본 SDK 조회 파일</label><input id="recoverycompare-sourceBefore-file" type="file" accept=".json,application/json"><label for="recoverycompare-sourceBefore-json">또는 백업 전 원본 SDK JSON</label><textarea id="recoverycompare-sourceBefore-json" spellcheck="false" maxlength="4096"></textarea>
+<label for="recoverycompare-reopenedSDK-file">복원 DB 재개방 SDK 조회 파일</label><input id="recoverycompare-reopenedSDK-file" type="file" accept=".json,application/json"><label for="recoverycompare-reopenedSDK-json">또는 복원 DB 재개방 SDK JSON</label><textarea id="recoverycompare-reopenedSDK-json" spellcheck="false" maxlength="4096"></textarea>
+<label for="recoverycompare-sourceAfter-file">복원 후 원본 SDK 조회 파일</label><input id="recoverycompare-sourceAfter-file" type="file" accept=".json,application/json"><label for="recoverycompare-sourceAfter-json">또는 복원 후 원본 SDK JSON</label><textarea id="recoverycompare-sourceAfter-json" spellcheck="false" maxlength="4096"></textarea>
+</details><div class="actions"><button class="primary" type="submit">기록 대조</button><button type="button" id="recoverycompare-clear">지우기</button></div></form>
+<p id="recoverycompare-status" role="status" aria-live="polite">복원·재개방·Core SDK 조회 기록을 각각 불러오세요.</p>
+<dl><div><dt>저장 버전 대조</dt><dd id="recoverycompare-versionCheck">—</dd></div><div><dt>커밋 해시 대조</dt><dd id="recoverycompare-hashCheck">—</dd></div><div><dt>원본 연속성 대조</dt><dd id="recoverycompare-sourceCheck">—</dd></div><div><dt>요청 상태</dt><dd id="recoverycompare-status-value">—</dd></div><div><dt>기록 순번</dt><dd id="recoverycompare-revision">—</dd></div><div><dt>공통 저장 버전</dt><dd id="recoverycompare-version">—</dd></div><div><dt>공통 커밋 해시</dt><dd id="recoverycompare-hash">—</dd></div></dl>
+</section>
+<section class="panel" aria-labelledby="recoveryreport-title"><h2 id="recoveryreport-title">원본 연속성 통합 보고서 (격리 TEST)</h2>
+<p>Go SDK에서 내보낸 단일 JSON 보고서의 6개 기록을 다시 대조합니다. 실제 DB 검증이나 복구 기능은 없습니다.</p>
+<dl><div><dt>연속성 대조</dt><dd id="recoveryreport-source-check">—</dd></div><div><dt>요청 상태</dt><dd id="recoveryreport-status-value">—</dd></div><div><dt>기록 순번</dt><dd id="recoveryreport-revision">—</dd></div><div><dt>저장 버전</dt><dd id="recoveryreport-version">—</dd></div><div><dt>커밋 해시</dt><dd id="recoveryreport-hash">—</dd></div><div><dt>복구 권한</dt><dd id="recoveryreport-authority">—</dd></div><div><dt>출시 상태</dt><dd id="recoveryreport-rollout">—</dd></div></dl>
+<p id="recoveryreport-status" role="status" aria-live="polite">격리 TEST 연속성 보고서를 불러오세요.</p>
+<form id="recoveryreport-form"><label for="recoveryreport-file">Go SDK TEST 연속성 보고서 JSON 파일</label><input id="recoveryreport-file" type="file" accept=".json,application/json"><label for="recoveryreport-json">또는 보고서 JSON</label><textarea id="recoveryreport-json" spellcheck="false" maxlength="16384"></textarea><div class="actions"><button class="primary" type="submit">보고서 표시</button><button type="button" id="recoveryreport-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="reportpair-title"><h2 id="reportpair-title">TEST 연속성 보고서 두 개 비교</h2>
+<p>각 보고서의 내부 일치를 확인한 후 저장 버전·해시·요청 상태를 나란히 표시합니다. 실제 시간 순서나 운영 상태를 판단하지 않습니다.</p>
+<p id="reportpair-status" role="status" aria-live="polite">두 TEST 보고서를 입력하세요.</p>
+<dl class="reportpair-values"><div><dt>왼쪽 요청 상태</dt><dd id="reportpair-leftStatus">—</dd></div><div><dt>오른쪽 요청 상태</dt><dd id="reportpair-rightStatus">—</dd></div>
+<div><dt>왼쪽 저장 버전</dt><dd id="reportpair-leftVersion">—</dd></div><div><dt>오른쪽 저장 버전</dt><dd id="reportpair-rightVersion">—</dd></div>
+<div><dt>왼쪽 기록 tick</dt><dd id="reportpair-leftTick">—</dd></div><div><dt>오른쪽 기록 tick</dt><dd id="reportpair-rightTick">—</dd></div>
+<div><dt>왼쪽 만료 tick</dt><dd id="reportpair-leftExpiry">—</dd></div><div><dt>오른쪽 만료 tick</dt><dd id="reportpair-rightExpiry">—</dd></div>
+<div><dt>왼쪽 커밋 해시</dt><dd id="reportpair-leftHash">—</dd></div><div><dt>오른쪽 커밋 해시</dt><dd id="reportpair-rightHash">—</dd></div>
+<div><dt>저장 버전 비교</dt><dd id="reportpair-versionCheck">—</dd></div><div><dt>해시 비교</dt><dd id="reportpair-hashCheck">—</dd></div><div><dt>전체 요청 필드 비교</dt><dd id="reportpair-requestCheck">—</dd></div></dl>
+<form id="reportpair-form"><div class="comparison-files"><div><label for="reportpair-left-file">왼쪽 TEST JSON 파일</label><input id="reportpair-left-file" type="file" accept=".json,application/json"><label for="reportpair-left-json">또는 왼쪽 보고서 JSON</label><textarea id="reportpair-left-json" spellcheck="false" maxlength="16384"></textarea></div>
+<div><label for="reportpair-right-file">오른쪽 TEST JSON 파일</label><input id="reportpair-right-file" type="file" accept=".json,application/json"><label for="reportpair-right-json">또는 오른쪽 보고서 JSON</label><textarea id="reportpair-right-json" spellcheck="false" maxlength="16384"></textarea></div></div>
+<div class="actions"><button class="primary" type="submit">보고서 대조</button><button type="button" id="reportpair-clear">지우기</button></div></form>
+<label for="reportpair-export-json">비교 결과 JSON</label><textarea id="reportpair-export-json" readonly spellcheck="false" aria-describedby="reportpair-status"></textarea>
+<div class="actions"><a id="reportpair-export-download" download="LQC-PQC06-TEST-Report-Comparison.json" hidden>비교 결과 JSON 파일 저장</a><a id="reportpair-bundle-download" download="LQC-PQC06-TEST-Report-Comparison-Bundle.json" hidden>두 입력 보고서 포함 TEST 묶음 저장</a></div>
+<label for="reportpair-verify-file">저장된 SDK 호환 비교 결과 JSON 파일</label><input id="reportpair-verify-file" type="file" accept=".json,application/json">
+<label for="reportpair-verify-json">또는 비교 결과 JSON 입력</label><textarea id="reportpair-verify-json" maxlength="16384" spellcheck="false"></textarea>
+<div class="actions"><button type="button" id="reportpair-verify">공급된 결과 대조</button></div><p id="reportpair-verify-status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="reportbundle-title"><h2 id="reportbundle-title">저장된 TEST 보고서 묶음 대조</h2>
+<p>묶음은 두 입력 보고서의 JSON 텍스트와 계산 결과를 포함합니다. 외부 진위·실제 DB·권한을 확인하지 않습니다.</p>
+<p id="reportbundle-status" role="status" aria-live="polite">TEST 비교 묶음을 불러오세요.</p>
+<dl><div><dt>비교 유형</dt><dd id="reportbundle-kind">—</dd></div><div><dt>왼쪽 요청 상태</dt><dd id="reportbundle-left-status">—</dd></div><div><dt>오른쪽 요청 상태</dt><dd id="reportbundle-right-status">—</dd></div>
+<div><dt>왼쪽 저장 버전</dt><dd id="reportbundle-left-version">—</dd></div><div><dt>오른쪽 저장 버전</dt><dd id="reportbundle-right-version">—</dd></div>
+<div><dt>왼쪽 커밋 해시</dt><dd id="reportbundle-left-hash">—</dd></div><div><dt>오른쪽 커밋 해시</dt><dd id="reportbundle-right-hash">—</dd></div>
+<div><dt>복구 권한</dt><dd id="reportbundle-authority">—</dd></div><div><dt>출시 상태</dt><dd id="reportbundle-rollout">—</dd></div></dl>
+<form id="reportbundle-form"><label for="reportbundle-file">TEST 묶음 JSON 파일</label><input id="reportbundle-file" type="file" accept=".json,application/json">
+<label for="reportbundle-json">또는 묶음 JSON 입력</label><textarea id="reportbundle-json" maxlength="73728" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" type="submit">묶음 대조</button><button type="button" id="reportbundle-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="reportreceipt-title"><h2 id="reportreceipt-title">TEST 비교 묶음 파일 무결성 검증</h2>
+<p>별도로 보관한 기준 영수증과 파일 바이트 및 비교 결과를 대조합니다. 외부 진위·작성자·복구 권한 확인은 아닙니다.</p>
+<p id="reportreceipt-status" role="status" aria-live="polite">TEST 묶음과 별도 기준 영수증을 선택하세요.</p>
+<dl><div><dt>SHA-256</dt><dd id="reportreceipt-sha">—</dd></div><div><dt>파일 크기 (바이트)</dt><dd id="reportreceipt-bytes">—</dd></div><div><dt>비교 유형</dt><dd id="reportreceipt-kind">—</dd></div>
+<div><dt>왼쪽 요청 상태</dt><dd id="reportreceipt-left-status">—</dd></div><div><dt>오른쪽 요청 상태</dt><dd id="reportreceipt-right-status">—</dd></div>
+<div><dt>복구 권한</dt><dd id="reportreceipt-authority">—</dd></div><div><dt>출시 상태</dt><dd id="reportreceipt-rollout">—</dd></div></dl>
+<form id="reportreceipt-form"><label for="reportreceipt-bundle-file">TEST 비교 묶음 파일</label><input id="reportreceipt-bundle-file" type="file" accept=".json,application/json">
+<label for="reportreceipt-reference-file">별도 기준 영수증 파일</label><input id="reportreceipt-reference-file" type="file" accept=".json,application/json">
+<div class="actions"><button class="primary" type="submit">무결성 검증</button><button type="button" id="reportreceipt-clear">지우기</button></div></form></section>
+<section class="panel" aria-labelledby="reportbatch-title"><h2 id="reportbatch-title">TEST 일괄 기록 생성·재검증</h2>
+<p>두 파일 목록의 같은 위치가 한 쌍입니다. 아래 순서에서 묶음과 영수증이 같은 위치에 오도록 조정하세요. 최대 64쌍으로 새 기록을 만들거나 기존 기록과 비교합니다.</p>
+<p id="reportbatch-status" role="status" aria-live="polite">TEST 묶음과 영수증을 선택하세요. 재검증에는 저장 기록도 필요합니다.</p>
+<dl><div><dt>검증된 쌍</dt><dd id="reportbatch-pairs">—</dd></div><div><dt>총 묶음 바이트</dt><dd id="reportbatch-bytes">—</dd></div><div><dt>일치</dt><dd id="reportbatch-matched">—</dd></div><div><dt>같은 버전·다른 내용</dt><dd id="reportbatch-same-version-different">—</dd></div><div><dt>다른 버전</dt><dd id="reportbatch-different-version">—</dd></div><div><dt>권한</dt><dd id="reportbatch-authority">—</dd></div><div><dt>출시 상태</dt><dd id="reportbatch-rollout">—</dd></div></dl>
+<form id="reportbatch-form"><label for="reportbatch-bundles">TEST 묶음 파일 (1~64개)</label><input id="reportbatch-bundles" type="file" multiple accept=".json,application/json">
+<label for="reportbatch-references">기준 영수증 파일 (같은 순서)</label><input id="reportbatch-references" type="file" multiple accept=".json,application/json">
+<label for="reportbatch-record">저장된 일괄 기록 파일 (재검증용)</label><input id="reportbatch-record" type="file" accept=".json,application/json">
+<label>선택된 쌍 순서</label><pre id="reportbatch-order">—</pre>
+<label for="reportbatch-position">이동할 항목 번호</label><input id="reportbatch-position" type="text" inputmode="numeric" maxlength="2" value="1">
+<div class="actions reportbatch-order-actions"><button type="button" id="reportbatch-bundle-up">묶음 ↑</button><button type="button" id="reportbatch-bundle-down">묶음 ↓</button><button type="button" id="reportbatch-reference-up">영수증 ↑</button><button type="button" id="reportbatch-reference-down">영수증 ↓</button><button type="button" id="reportbatch-reset-order">원래 순서로</button></div>
+<p id="reportbatch-order-status" role="status" aria-live="polite">—</p>
+<div class="actions"><button type="button" id="reportbatch-generate">새 TEST 기록 생성</button><button class="primary" type="submit">일괄 재검증</button><button type="button" id="reportbatch-clear">지우기</button></div>
+<a id="reportbatch-download" download="LQC-PQC06-TEST-Batch-Record.json" hidden>생성된 TEST 기록 저장</a></form></section>
+<section class="panel" aria-labelledby="restoreset-title"><h2 id="restoreset-title">TEST 단일 인계 파일 생성·재검증</h2>
+<p>별도 배치 기준을 선택하고 복원 보고서 6개로 인계 파일을 생성하거나 기존 인계 파일을 재검증합니다. 36개 비교는 로컬에서 재계산합니다.</p>
+<p id="restoreset-status" role="status" aria-live="polite">별도 배치 기준과 인계 파일 또는 복원 보고서 6개를 선택하세요.</p>
+<dl><div><dt>복원 기록</dt><dd id="restoreset-reports">—</dd></div><div><dt>비교 조합</dt><dd id="restoreset-pairs">—</dd></div>
+<div><dt>인계 파일 바이트</dt><dd id="restoreset-bytes">—</dd></div><div><dt>일치</dt><dd id="restoreset-matched">—</dd></div>
+<div><dt>같은 버전·다른 내용</dt><dd id="restoreset-same-version-different">—</dd></div><div><dt>다른 버전</dt><dd id="restoreset-different-version">—</dd></div>
+<div><dt>인계 파일 SHA-256</dt><dd id="restoreset-sha" class="hash-value">—</dd></div><div><dt>배치 기준 SHA-256</dt><dd id="restoreset-batch-sha" class="hash-value">—</dd></div>
+<div><dt>저장 검증 기록 대조</dt><dd id="restoreset-summary-match">—</dd></div><div><dt>권한</dt><dd id="restoreset-authority">—</dd></div><div><dt>출시 상태</dt><dd id="restoreset-rollout">—</dd></div></dl>
+<form id="restoreset-form"><label for="restoreset-file">TEST 단일 인계 파일</label><input id="restoreset-file" type="file" accept=".json,application/json">
+<label for="restoreset-reference">별도 배치 기준 파일</label><input id="restoreset-reference" type="file" accept=".json,application/json">
+<label for="restoreset-report-files">복원 보고서 6개 (새 파일 생성용)</label><input id="restoreset-report-files" type="file" multiple accept=".json,application/json">
+<label for="restoreset-stored-summary">저장 검증 기록 (선택: 별도 대조용)</label><input id="restoreset-stored-summary" type="file" accept=".json,application/json">
+<div class="actions"><button type="button" id="restoreset-generate">새 TEST 인계 파일 생성</button><button class="primary" type="submit">인계 파일 재검증</button><button type="button" id="restoreset-clear">지우기</button></div>
+<a id="restoreset-download" download="LQC-PQC06-TEST-Restore-Set.json" hidden>생성된 TEST 인계 파일 저장</a>
+<a id="restoreset-summary-download" download="LQC-PQC06-TEST-Restore-Set-Check.json" hidden>TEST 검증 기록 저장</a></form></section>
+<section class="panel" aria-labelledby="persistent-title"><h2 id="persistent-title">빈 TEST 저장 체크포인트</h2>
+<dl class="persistent-values"><div><dt>저장 버전 (블록 높이 아님)</dt><dd id="persistent-storage-version">—</dd></div><div><dt>등록 상태</dt><dd id="persistent-registered">—</dd></div>
+<div><dt>키 버전</dt><dd id="persistent-version">—</dd></div><div><dt>등록 순번</dt><dd id="persistent-sequence">—</dd></div><div><dt>출시 상태</dt><dd id="persistent-rollout">—</dd></div><div class="persistent-hash"><dt>파일에 기록된 커밋 해시</dt><dd id="persistent-commit-hash">—</dd></div></dl>
+<p id="persistent-status" role="status" aria-live="polite">빈 TEST 저장 관찰 파일을 불러오세요.</p>
+<form id="persistent-form"><label for="persistent-file">Core 복원·SDK TEST 관찰 JSON 파일</label><input id="persistent-file" type="file" accept=".json,application/json"><label for="persistent-json">또는 관찰 JSON</label><textarea id="persistent-json" spellcheck="false" maxlength="4096" placeholder="빈 TEST 저장 관찰 JSON을 붙여 넣으세요."></textarea><div class="actions"><button class="primary" type="submit">저장 관찰 표시</button><button type="button" id="persistent-clear">지우기</button><button type="button" id="sample-persistent">복원 시험 예시</button></div></form></section>
+<section class="panel" aria-labelledby="compare-title"><h2 id="compare-title">저장·복원 TEST 기록 비교</h2>
+<p>같은 빈 TEST 저장 체크포인트의 원본 기록과 복원 기록을 비교합니다. 파일 진위나 실제 DB 상태의 검증은 아닙니다.</p>
+<div class="comparison-files"><div><label for="compare-left-file">원본 TEST 관찰 파일</label><input id="compare-left-file" type="file" accept=".json,application/json"></div>
+<div><label for="compare-right-file">복원 TEST 관찰 파일</label><input id="compare-right-file" type="file" accept=".json,application/json"></div></div>
+<p id="compare-status" role="status" aria-live="polite">원본·복원 TEST 관찰 파일을 각각 선택하세요.</p>
+<dl class="comparison-values"><div><dt>원본 파일에 기록된 해시</dt><dd id="compare-left-hash">—</dd></div><div><dt>복원 파일에 기록된 해시</dt><dd id="compare-right-hash">—</dd></div></dl>
+<div class="actions"><button type="button" id="sample-compare">실제 TEST 예시 비교</button><button type="button" id="compare-clear">지우기</button></div></section>
+<section class="panel" aria-labelledby="continuity-title"><h2 id="continuity-title">TEST 저장 상태 연속성</h2>
+<p>실제 격리 시험에서 생성한 무해한 TEST 저장값 3개와 복구 기록을 비교합니다. 저장 버전은 블록 높이가 아닙니다.</p>
+<dl class="continuity-metrics"><div><dt>저장 체크포인트</dt><dd id="continuity-count">—</dd></div><div><dt>일치 복구 기록</dt><dd id="continuity-recovery">—</dd></div><div><dt>관측 기록</dt><dd id="continuity-observations">—</dd></div></dl>
+<p id="continuity-status" role="status" aria-live="polite">TEST 복구 기록을 불러오세요.</p>
+<div class="continuity-table"><table><thead><tr><th scope="col">저장 버전</th><th scope="col">저장 시 해시</th><th scope="col">복구 시 해시</th><th scope="col">비교</th></tr></thead><tbody><tr><th scope="row">1</th><td id="continuity-stored-1">—</td><td id="continuity-restored-1">—</td><td id="continuity-match-1">—</td></tr><tr><th scope="row">2</th><td id="continuity-stored-2">—</td><td id="continuity-restored-2">—</td><td id="continuity-match-2">—</td></tr><tr><th scope="row">3</th><td id="continuity-stored-3">—</td><td id="continuity-restored-3">—</td><td id="continuity-match-3">—</td></tr></tbody></table></div>
+<form id="continuity-form"><label for="continuity-file">Core·SDK 상태 연속성 TEST JSON 파일</label><input id="continuity-file" type="file" accept=".json,application/json"><label for="continuity-json">또는 관측 JSON</label><textarea id="continuity-json" spellcheck="false" maxlength="12000" placeholder="저장·복구 관측 6개가 담긴 JSON을 붙여 넣으세요."></textarea><div class="actions"><button class="primary" type="submit">기록 비교</button><button type="button" id="sample-continuity">실제 복구 TEST 예시</button><button type="button" id="continuity-clear">지우기</button></div></form>
+</section>
+<section class="panel" aria-labelledby="replay-title"><h2 id="replay-title">TEST 복구 재개방 기록 대조</h2>
+<p>이전 Core·SDK의 저장·복구 6개 기록과 별도 재개방 시험의 4개 기록을 대조합니다. 합성 지갑 높이를 저장 버전이나 실제 지갑 복구 권한으로 해석하지 않습니다.</p>
+<dl class="continuity-metrics"><div><dt>일치 항목</dt><dd id="replay-count">—</dd></div><div><dt>기록된 지갑 상태</dt><dd id="replay-observation">—</dd></div><div><dt>출시 상태</dt><dd id="replay-rollout">—</dd></div></dl>
+<p id="replay-status" role="status" aria-live="polite">연속성 기록과 실제 재개방 관측 기록을 각각 선택하세요.</p>
+<div class="continuity-table"><table><thead><tr><th scope="col">TEST 단계</th><th scope="col">연속성 기록 해시</th><th scope="col">재개방 관측 해시</th><th scope="col">대조</th></tr></thead><tbody><tr><th scope="row">저장 버전 1</th><td id="replay-reference-0">—</td><td id="replay-archive-0">—</td><td id="replay-match-0">—</td></tr><tr><th scope="row">저장 버전 2</th><td id="replay-reference-1">—</td><td id="replay-archive-1">—</td><td id="replay-match-1">—</td></tr><tr><th scope="row">저장 버전 3</th><td id="replay-reference-2">—</td><td id="replay-archive-2">—</td><td id="replay-match-2">—</td></tr><tr><th scope="row">최종 재개방</th><td id="replay-reference-3">—</td><td id="replay-archive-3">—</td><td id="replay-match-3">—</td></tr></tbody></table></div>
+<div class="comparison-files"><div><label for="replay-reference-file">연속성 6개 기록 JSON</label><input id="replay-reference-file" type="file" accept=".json,application/json"></div><div><label for="replay-archive-file">독립 재개방 4개 기록 JSON</label><input id="replay-archive-file" type="file" accept=".json,application/json"></div></div>
+<div class="actions"><button type="button" id="sample-replay">실제 재개방 TEST 예시 대조</button><button type="button" id="replay-clear">지우기</button></div>
+</section>
+<p class="footnote">표시 형식 확인은 데이터 진위, 키 소유권 또는 복구 권한의 검증이 아닙니다. 예시는 이전 SDK 합성 TEST의 실제 출력입니다.</p></main><script>// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Presentation-only client for a synthetic PQC-06 TEST preview. This module
+// does not contact a chain, sign a transaction, or authorize a recovery.
+const SCHEMA = "PQC06-TEST-PREVIEW-DISPLAY-V1";
+const SCOPE = "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN";
+const DISPOSITION = "PREVIEW_ONLY";
+const FIELDS = ["schema", "scope", "height", "version", "registrationSequence", "disposition"];
+const MAX_HEIGHT = "9223372036854775807";
+const MAX_COUNTER = "18446744073709551614";
+
+function decimal(value, maximum) {
+  return typeof value === "string" && /^[1-9][0-9]*$/.test(value)
+    && (value.length < maximum.length ||
+        (value.length === maximum.length && value <= maximum));
+}
+function grouped(value) {
+  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function parsePreview(raw) {
+  if (typeof raw !== "string" || raw.length > 4096 || raw.trim() === "")
+    throw new Error("TEST 조회 데이터가 비어 있거나 지원 범위를 벗어났습니다.");
+  let r;
+  try { r = JSON.parse(raw); }
+  catch { throw new Error("JSON 형식을 확인하세요."); }
+  if (!r || typeof r !== "object" || Array.isArray(r) ||
+      Object.keys(r).length !== FIELDS.length ||
+      !FIELDS.every(key => Object.hasOwn(r, key)) ||
+      r.schema !== SCHEMA || r.scope !== SCOPE || r.disposition !== DISPOSITION) {
+    throw new Error("지원하는 PQC-06 TEST 표시 형식이 아닙니다.");
+  }
+  if (!decimal(r.height, MAX_HEIGHT) ||
+      !decimal(r.version, MAX_COUNTER) ||
+      !decimal(r.registrationSequence, MAX_COUNTER)) {
+    throw new Error("블록 높이, 키 버전 또는 등록 순번 형식을 확인하세요.");
+  }
+  // Always retain the exact original decimal strings. This is a view only,
+  // not a claim that the file or its contents were authenticated by a chain.
+  return Object.freeze({
+    schema: SCHEMA, scope: SCOPE, disposition: DISPOSITION,
+    height: r.height, version: r.version, registrationSequence: r.registrationSequence,
+  });
+}
+
+function previewState(raw) {
+  if (typeof raw === "string" && raw.length <= 4096 && raw.trim() === "") {
+    return Object.freeze({ kind: "empty", message: "TEST 조회 데이터를 불러오세요.", data: null });
+  }
+  try {
+    const record = parsePreview(raw);
+    return Object.freeze({
+      kind: "ready",
+      message: "TEST 조회 표시 데이터 형식을 확인했습니다.",
+      data: Object.freeze({
+        height: grouped(record.height),
+        version: grouped(record.version),
+        registrationSequence: grouped(record.registrationSequence),
+      }),
+      raw: record,
+    });
+  } catch (err) {
+    // Do not retain a previous successful value after an invalid input.
+    return Object.freeze({ kind: "unavailable", message: err.message, data: null });
+  }
+}
+
+// The UI can use this controller with a real document or a test double.
+// The optional asynchronous local file input never contacts a server,
+// stores data, or invokes an approval or wallet API.
+function bindLocalDataForm(doc, prefix, stateFor, fieldIDs, maxFileSize = 4096, readFile = null) {
+  const byId = id => {
+    const element = doc.getElementById(id);
+    if (!element) throw new Error("Missing preview element: " + id);
+    return element;
+  };
+  const input = byId(prefix + "-json");
+  const status = byId(prefix + "-status");
+  const form = byId(prefix + "-form");
+  const clear = byId(prefix + "-clear");
+  const fileInput = doc.getElementById(prefix + "-file");
+  let revision = 0;
+  const values = Object.fromEntries(Object.entries(fieldIDs).map(([key,id]) => [key,byId(prefix + "-" + id)]));
+  function render(state) {
+    status.textContent = state.message;
+    status.dataset.state = state.kind;
+    for (const key of Object.keys(values))
+      values[key].textContent = state.data ? state.data[key] : "—";
+    return state;
+  }
+  function cancelPending() {
+    revision += 1;
+    if (fileInput) fileInput.value = "";
+    return revision;
+  }
+  function load(raw) {
+    cancelPending();
+    input.value = raw;
+    return render(stateFor(raw));
+  }
+  async function loadFile(file) {
+    const ticket = cancelPending();
+    input.value = "";
+    const unavailable = message =>
+      Object.freeze({ kind: "unavailable", message, data: null });
+    const superseded = () =>
+      Object.freeze({ kind: "superseded", data: null });
+    if (!file || !Number.isInteger(file.size) || file.size < 1 ||
+        file.size > maxFileSize || (!readFile && typeof file.text !== "function")) {
+      return render(unavailable(`1~${maxFileSize}바이트의 TEST JSON 파일을 선택하세요.`));
+    }
+    render(Object.freeze({ kind: "loading", message: "TEST 파일을 읽는 중입니다.", data: null }));
+    let raw;
+    try {
+      raw = await (readFile ? readFile(file) : file.text());
+    } catch {
+      if (ticket !== revision) return superseded();
+      return render(unavailable("TEST 파일을 읽을 수 없습니다."));
+    }
+    if (ticket !== revision) return superseded();
+    if (typeof raw !== "string" || raw.length > maxFileSize || raw.trim() === "")
+      return render(unavailable("TEST JSON 파일 내용이 비어 있거나 지원 범위를 벗어났습니다."));
+    return load(raw);
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    load(input.value);
+  });
+  clear.addEventListener("click", () => load(""));
+  // An edit invalidates any pending file read and the previous display.
+  input.addEventListener("input", () => {
+    cancelPending();
+    render(stateFor(""));
+  });
+  if (fileInput) fileInput.addEventListener("change", () => {
+    const files = fileInput.files;
+    if (!files || files.length !== 1) return load("");
+    return loadFile(files[0]);
+  });
+  load("");
+  return Object.freeze({ load, loadFile });
+}
+
+// Retain the original client API and presentation behavior.
+function bindPreviewForm(doc) {
+  return bindLocalDataForm(doc, "preview", previewState, {
+    height:"height", version:"version", registrationSequence:"sequence",
+  });
+}
+
+const OBSERVATION_SCHEMA = "PQC06-SYNTHETIC-WALLET-OBSERVATION-V1";
+const OBSERVATION_FIELDS = ["schema","scope","fixtureHeight","registered","version","registrationSequence","consistency","rolloutStatus"];
+const OBSERVATION_MAX_COUNTER = "18446744073709551615";
+
+// This is a separate presentation schema. The content is not an authenticated
+// wallet/chain statement; no permission, signature or transaction is created.
+function parseWalletObservation(raw) {
+  if (typeof raw !== "string" || raw.length > 4096 || raw.trim() === "")
+    throw new Error("합성 TEST 관찰 데이터가 비어 있거나 지원 범위를 벗어났습니다.");
+  let r;
+  try { r = JSON.parse(raw); } catch { throw new Error("JSON 형식을 확인하세요."); }
+  if (!r || typeof r !== "object" || Array.isArray(r) ||
+      Object.keys(r).length !== OBSERVATION_FIELDS.length ||
+      !OBSERVATION_FIELDS.every(key => Object.hasOwn(r,key)) ||
+      r.schema !== OBSERVATION_SCHEMA || r.scope !== SCOPE ||
+      r.consistency !== "MATCHED_READS_ONLY" || r.rolloutStatus !== "MAINNET_NO_GO" ||
+      typeof r.registered !== "boolean") {
+    throw new Error("지원하는 합성 TEST 관찰 형식이 아닙니다.");
+  }
+  if (!decimal(r.fixtureHeight,MAX_HEIGHT) ||
+      (r.registered ? !(decimal(r.version,OBSERVATION_MAX_COUNTER) && decimal(r.registrationSequence,OBSERVATION_MAX_COUNTER)) :
+        (r.version !== "0" || r.registrationSequence !== "0"))) {
+    throw new Error("합성 등록 상태와 관찰 값이 일치하지 않습니다.");
+  }
+  return Object.freeze({
+    schema:OBSERVATION_SCHEMA, scope:SCOPE, fixtureHeight:r.fixtureHeight,
+    registered:r.registered, version:r.version, registrationSequence:r.registrationSequence,
+    consistency:"MATCHED_READS_ONLY", rolloutStatus:"MAINNET_NO_GO",
+  });
+}
+
+function walletObservationState(raw) {
+  if (typeof raw === "string" && raw.length <= 4096 && raw.trim() === "")
+    return Object.freeze({kind:"empty",message:"합성 TEST 지갑 관찰 파일을 불러오세요.",data:null});
+  try {
+    const record=parseWalletObservation(raw);
+    return Object.freeze({kind:"ready",message:"합성 관찰 데이터 형식을 확인했습니다. 파일의 진위는 검증하지 않습니다.",
+      data:Object.freeze({fixtureHeight:grouped(record.fixtureHeight),registered:record.registered?"등록됨 (합성)":"미등록 (합성)",version:grouped(record.version),registrationSequence:grouped(record.registrationSequence),consistency:"두 조회 일치 (파일 표시)"}),raw:record});
+  } catch(err) { return Object.freeze({kind:"unavailable",message:err.message,data:null}); }
+}
+
+function bindWalletObservationForm(doc) {
+  return bindLocalDataForm(doc,"observation",walletObservationState,{
+    fixtureHeight:"height",registered:"registered",version:"version",registrationSequence:"sequence",consistency:"consistency",
+  });
+}
+
+// Separate representation for the one empty, disk-backed TEST checkpoint.
+// Unlike the synthetic wallet preview, its storageVersion is not a chain height.
+const PERSISTENT_OBSERVATION_SCOPE = "PQC06-EMPTY-PERSISTENT-TEST-FIXTURE-NOT-A-CHAIN";
+const PERSISTENT_OBSERVATION_FIELDS = ["scope","rolloutStatus","storageVersion","commitHash","registered","version","registrationSequence"];
+
+function parsePersistentObservation(raw) {
+  if (typeof raw !== "string" || raw.length > 4096 || raw.trim() === "")
+    throw new Error("빈 TEST 저장 관찰 파일이 비어 있거나 지원 범위를 벗어났습니다.");
+  let r;
+  try { r = JSON.parse(raw); } catch { throw new Error("JSON 형식을 확인하세요."); }
+  if (!r || typeof r !== "object" || Array.isArray(r) ||
+      Object.keys(r).length !== PERSISTENT_OBSERVATION_FIELDS.length ||
+      !PERSISTENT_OBSERVATION_FIELDS.every(key => Object.hasOwn(r,key)) ||
+      r.scope !== PERSISTENT_OBSERVATION_SCOPE || r.rolloutStatus !== "MAINNET_NO_GO" ||
+      r.storageVersion !== 1 || r.registered !== false || r.version !== 0 ||
+      r.registrationSequence !== 0 || typeof r.commitHash !== "string" ||
+      !/^[a-f0-9]{64}$/.test(r.commitHash)) {
+    throw new Error("지원하는 빈 TEST 저장 체크포인트 관찰 형식이 아닙니다.");
+  }
+  return Object.freeze({scope:r.scope,rolloutStatus:r.rolloutStatus,
+    storageVersion:r.storageVersion,commitHash:r.commitHash,registered:r.registered,
+    version:r.version,registrationSequence:r.registrationSequence});
+}
+
+function persistentObservationState(raw) {
+  if (typeof raw === "string" && raw.length <= 4096 && raw.trim() === "")
+    return Object.freeze({kind:"empty",message:"빈 TEST 저장 관찰 파일을 불러오세요.",data:null});
+  try {
+    const r = parsePersistentObservation(raw);
+    return Object.freeze({kind:"ready",message:"파일 표시 형식을 확인했습니다. 실제 DB·체인 상태 및 파일 진위는 확인하지 않습니다.",
+      raw:r,data:Object.freeze({storageVersion:String(r.storageVersion),commitHash:r.commitHash,
+        registered:"미등록 (빈 TEST)",version:String(r.version),registrationSequence:String(r.registrationSequence),
+        rolloutStatus:"MAINNET NO-GO"})});
+  } catch(err) {
+    return Object.freeze({kind:"unavailable",message:err.message,data:null});
+  }
+}
+
+function bindPersistentObservationForm(doc) {
+  return bindLocalDataForm(doc,"persistent",persistentObservationState,{
+    storageVersion:"storage-version",commitHash:"commit-hash",registered:"registered",
+    version:"version",registrationSequence:"sequence",rolloutStatus:"rollout"});
+}
+
+// Compare only the recorded fields in two imported empty TEST DTOs.
+// Matching content is not evidence of file authenticity, keys or chain state.
+function comparePersistentObservations(leftRaw,rightRaw) {
+  const left=parsePersistentObservation(leftRaw),right=parsePersistentObservation(rightRaw);
+  const equal=PERSISTENT_OBSERVATION_FIELDS.every(k=>left[k]===right[k]);
+  return Object.freeze({kind:equal?"matched":"different",leftHash:left.commitHash,rightHash:right.commitHash,
+    message:equal?"두 파일의 기록값이 일치합니다. 파일 진위나 실제 DB 상태를 인증하지 않습니다.":
+      "두 파일의 기록값이 다릅니다. 원본 기록과 복원 결과를 다시 확인하세요."});
+}
+
+function bindPersistentComparison(doc) {
+  const get=id=>{
+    const e=doc.getElementById(id); if(!e)throw new Error("Missing comparison element: "+id); return e;
+  };
+  const fields={left:get("compare-left-file"),right:get("compare-right-file")};
+  const output=get("compare-status"), hashes={left:get("compare-left-hash"),right:get("compare-right-hash")};
+  const empty=()=>({kind:"empty",raw:null});
+  const slots={left:empty(),right:empty()},revision={left:0,right:0};
+  const encode=raw=>{
+    try {parsePersistentObservation(raw);return {kind:"ready",raw};}
+    catch {return {kind:"unavailable",raw:null};}
+  };
+  function render(){
+    let state;
+    if(Object.values(slots).some(s=>s.kind==="unavailable"))state={kind:"unavailable",message:"지원하는 TEST 관찰 파일 두 개를 선택하세요."};
+    else if(Object.values(slots).some(s=>s.kind==="loading"))state={kind:"loading",message:"TEST 파일을 읽는 중입니다."};
+    else if(slots.left.kind==="ready"&&slots.right.kind==="ready")state=comparePersistentObservations(slots.left.raw,slots.right.raw);
+    else if(Object.values(slots).some(s=>s.kind==="ready"))state={kind:"incomplete",message:"나머지 TEST 관찰 파일을 선택하세요."};
+    else state={kind:"empty",message:"원본·복원 TEST 관찰 파일을 각각 선택하세요."};
+    output.dataset.state=state.kind;output.textContent=state.message;
+    hashes.left.textContent=state.leftHash??"—";hashes.right.textContent=state.rightHash??"—";
+    return Object.freeze(state);
+  }
+  function clear(){
+    for(const side of ["left","right"]){revision[side]++;slots[side]=empty();fields[side].value="";}
+    return render();
+  }
+  function loadPair(left,right){
+    for(const side of ["left","right"]){revision[side]++;fields[side].value="";}
+    slots.left=encode(left);slots.right=encode(right);return render();
+  }
+  async function loadFile(side,file){
+    if(side!=="left"&&side!=="right")throw new Error("Unknown comparison input");
+    const ticket=++revision[side];
+    slots[side]={kind:"loading",raw:null};
+    if(!file){slots[side]=empty();return render();}
+    if(!Number.isInteger(file.size)||file.size<1||file.size>4096||typeof file.text!=="function"){
+      slots[side]={kind:"unavailable",raw:null};return render();
+    }
+    render();
+    let raw;
+    try {raw=await file.text();}
+    catch {
+      if(ticket!==revision[side])return Object.freeze({kind:"superseded"});
+      slots[side]={kind:"unavailable",raw:null};return render();
+    }
+    if(ticket!==revision[side])return Object.freeze({kind:"superseded"});
+    slots[side]=encode(raw);return render();
+  }
+  for(const side of ["left","right"])fields[side].addEventListener("change",()=>{
+    const files=fields[side].files;
+    return loadFile(side,files?.length===1?files[0]:null);
+  });
+  get("compare-clear").addEventListener("click",clear);
+  clear();
+  return Object.freeze({loadPair,loadFile,clear});
+}
+
+// Core native-asset CLI interoperability: a display value, never a balance.
+const nativeBaseMaximum = "115792089237316195423570985008687907853269984665640564039457584007913129639935";
+const nativeRootKeys = ["scope","profile","rolloutStatus","cosmosChainId","evmChainId","display"];
+const nativeDisplayKeys = ["baseUnits","baseDenom","amount","symbol","decimals"];
+function nativeExactKeys(value, keys) {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+    && Object.keys(value).length === keys.length && keys.every(k=>Object.hasOwn(value,k));
+}
+function parseNativeTestAmount(raw) {
+  if (typeof raw !== "string" || raw.length>4096 || !raw.trim())
+    throw new Error("TEST 자산 JSON을 확인하세요.");
+  const r = JSON.parse(raw);
+  // Count actual key separators, skipping JSON quoted strings. Exact keys
+  // plus this count disallow ambiguous repeated keys at either level.
+  const keyCount = (raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+  if (!nativeExactKeys(r,nativeRootKeys) || !nativeExactKeys(r.display,nativeDisplayKeys)
+      || keyCount!==nativeRootKeys.length+nativeDisplayKeys.length
+      || r.scope!=="OFFLINE_DISPLAY_ONLY" || r.profile!=="test"
+      || r.rolloutStatus!=="MAINNET_NO_GO" || r.cosmosChainId!=="lqc-devnet-test-1"
+      || r.evmChainId!==917001 || r.display.baseDenom!=="atest"
+      || r.display.symbol!=="TEST" || r.display.decimals!==18)
+    throw new Error("격리 TEST 자산 표시 형식이 아닙니다.");
+  const u=r.display.baseUnits;
+  if(typeof u!=="string" || !u.length || /[^0-9]/.test(u) ||
+     (u.length>1 && u[0]==="0") || u.length>nativeBaseMaximum.length ||
+     (u.length===nativeBaseMaximum.length && u>nativeBaseMaximum))
+    throw new Error("원시 단위가 지원되는 정수 범위를 벗어났습니다.");
+  // Match Go PresentNativeAmount exactly, using strings (no float conversion).
+  const padded=u.padStart(19,"0");
+  const whole=padded.slice(0,-18), fraction=padded.slice(-18).replace(/0+$/,"");
+  const expected=whole+(fraction?"."+fraction:"");
+  if (r.display.amount!==expected)
+    throw new Error("원시 단위와 표시 금액이 일치하지 않습니다.");
+  return Object.freeze({baseUnits:u,amount:expected,baseDenom:"atest",symbol:"TEST",
+    decimals:18,cosmosChainId:"lqc-devnet-test-1",evmChainId:917001});
+}
+function nativeTestAmountState(raw) {
+  if(typeof raw==="string" && raw.length<=4096 && !raw.trim())
+    return Object.freeze({kind:"empty",data:null,message:"Core TEST 자산 표시 JSON을 불러오세요."});
+  try {
+    const v=parseNativeTestAmount(raw);
+    return Object.freeze({kind:"ready",message:"TEST 단위와 소수 정밀도가 일치합니다. 잔액 조회나 자산 인증이 아닙니다.",
+      data:Object.freeze({amount:v.amount+" TEST",baseUnits:v.baseUnits+" atest",
+        decimals:String(v.decimals),network:v.cosmosChainId+" / "+v.evmChainId})});
+  } catch {
+    return Object.freeze({kind:"unavailable",data:null,message:"TEST 형식·단위·금액 또는 체인 식별자가 일치하지 않습니다."});
+  }
+}
+function bindNativeTestAmountForm(doc) {
+  return bindLocalDataForm(doc,"native",nativeTestAmountState,{
+    amount:"amount",baseUnits:"units",decimals:"decimals",network:"network"
+  });
+}
+
+// Read-only continuity comparison for six observations from a dedicated
+// inert temporary TEST store. Never a chain, wallet authorization or proof.
+const scope = "PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN";
+const fields = Object.freeze(["scope","rolloutStatus","storageVersion","commitHash","marker","registered","version","registrationSequence"]);
+const sequence = Object.freeze([1,1,2,2,3,3]);
+const markers = Object.freeze(["checkpoint-1","checkpoint-1","checkpoint-2","checkpoint-2","checkpoint-3","checkpoint-3"]);
+const continuityHashPattern = /^[0-9a-f]{64}$/;
+const continuityZeroHash = "0".repeat(64);
+
+// Each invocation parses and validates the current input independently.
+// Only fixed schema constants are shared; no previous observation or
+// verification result is retained or reused. The caller receives a new
+// local array, which is not evidence of file authenticity or chain state.
+function validateLocalContinuityRecords(raw) {
+  if (typeof raw !== "string" || raw.length > 12000) return null;
+  try {
+    const records = JSON.parse(raw);
+    if (!Array.isArray(records) || records.length !== sequence.length) return null;
+    for (let i=0; i<records.length; i++) {
+      const r=records[i];
+      if (r === null || typeof r !== "object" || Array.isArray(r) ||
+          Object.keys(r).length !== fields.length ||
+          r.scope!==scope || r.rolloutStatus!=="MAINNET_NO_GO" ||
+          r.storageVersion!==sequence[i] || r.marker!==markers[i] ||
+          typeof r.commitHash!=="string" || !continuityHashPattern.test(r.commitHash) ||
+          r.commitHash===continuityZeroHash || r.registered!==false ||
+          r.version!==0 || r.registrationSequence!==0) return null;
+      for (const key of fields) if (!Object.hasOwn(r,key)) return null;
+    }
+    const a=records[0].commitHash, b=records[2].commitHash, c=records[4].commitHash;
+    if (a!==records[1].commitHash || b!==records[3].commitHash || c!==records[5].commitHash ||
+        a===b || a===c || b===c) return null;
+    return records;
+  } catch { return null; }
+}
+
+function compareLocalContinuity(raw) {
+  if (validateLocalContinuityRecords(raw)===null)
+    return Object.freeze({status:"INCOMPLETE",scope,rolloutStatus:"MAINNET_NO_GO"});
+  return Object.freeze({status:"MATCHED_LOCAL_RECORDS_ONLY",scope,rolloutStatus:"MAINNET_NO_GO",
+      checkpoints:3,recoveries:3,observations:6});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// View layer for actual, local TEST fixture records only. No chain interaction.
+
+
+const CONTINUITY_LIMIT = 12000;
+const continuityMessage = "저장 버전 1·2·3의 TEST 복구 기록 JSON을 불러오세요.";
+const continuityBad = "지원하는 TEST 기록이 아니거나 저장·복구 기록이 일치하지 않습니다.";
+function continuityBlank(kind,message) {
+  return Object.freeze({kind,message,data:null});
+}
+function continuityViewState(raw) {
+  if (typeof raw === "string" && raw.length <= CONTINUITY_LIMIT && raw.trim() === "")
+    return continuityBlank("empty",continuityMessage);
+  // Parse and validate once; the records are local to this call.
+  const records = validateLocalContinuityRecords(raw);
+  if (records === null)
+    return continuityBlank("unavailable",continuityBad);
+  const checkpoints = Object.freeze([0,2,4].map(i => Object.freeze({
+    storageVersion:String(records[i].storageVersion),
+    storedHash:records[i].commitHash,
+    restoredHash:records[i+1].commitHash,
+    comparison:"기록 일치"
+  })));
+  return Object.freeze({kind:"ready",message:"세 저장·복구 기록 쌍이 일치합니다. 파일 진위나 실제 DB 상태를 인증하지 않습니다.",
+    data:Object.freeze({checkpointCount:"3",recoveryCount:"3",observationCount:"6",
+      rolloutStatus:"MAINNET NO-GO",checkpoints})});
+}
+
+function bindContinuityForm(doc) {
+  const get=id=>{const el=doc.getElementById(id);if(!el)throw new Error("Missing continuity element: "+id);return el;};
+  const fileInput=get("continuity-file"),input=get("continuity-json"),status=get("continuity-status");
+  const form=get("continuity-form"),clearButton=get("continuity-clear");
+  const metrics={checkpointCount:get("continuity-count"),recoveryCount:get("continuity-recovery"),observationCount:get("continuity-observations")};
+  const rows=[1,2,3].map(i=>({storedHash:get("continuity-stored-"+i),restoredHash:get("continuity-restored-"+i),comparison:get("continuity-match-"+i)}));
+  let revision=0;
+  function render(state) {
+    status.textContent=state.message;status.dataset.state=state.kind;
+    for(const [k,e] of Object.entries(metrics)) e.textContent=state.data?.[k]??"—";
+    rows.forEach((row,i)=>{for(const [k,e] of Object.entries(row)) e.textContent=state.data?.checkpoints[i]?.[k]??"—";});
+    return state;
+  }
+  function cancel(){revision++;fileInput.value="";return revision;}
+  function load(raw) {
+    cancel();
+    input.value=typeof raw==="string" && raw.length<=CONTINUITY_LIMIT?raw:"";
+    return render(continuityViewState(raw));
+  }
+  async function loadFile(file) {
+    const ticket=cancel();input.value="";
+    if(!file || !Number.isInteger(file.size) || file.size<1 || file.size>CONTINUITY_LIMIT || typeof file.text!=="function")
+      return render(continuityBlank("unavailable","1~12000바이트의 TEST JSON 파일을 선택하세요."));
+    render(continuityBlank("loading","TEST 기록 파일을 읽는 중입니다."));
+    let raw;
+    try {raw=await file.text();}
+    catch {
+      if(ticket!==revision)return continuityBlank("superseded","");
+      return render(continuityBlank("unavailable","TEST 기록 파일을 읽을 수 없습니다."));
+    }
+    if(ticket!==revision)return continuityBlank("superseded","");
+    if(typeof raw!=="string" || raw.trim()==="" || raw.length>CONTINUITY_LIMIT)
+      return render(continuityBlank("unavailable",continuityBad));
+    return load(raw);
+  }
+  form.addEventListener("submit",event=>{event.preventDefault();return load(input.value);});
+  clearButton.addEventListener("click",()=>load(""));
+  input.addEventListener("input",()=>{cancel();return render(continuityViewState(""));});
+  fileInput.addEventListener("change",()=>fileInput.files?.length===1?loadFile(fileInput.files[0]):load(""));
+  load("");
+  return Object.freeze({load,loadFile});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Compare recorded values from the existing independent local TEST DB
+// reopen and continuity experiments. This is not a recovery action,
+// authentication, wallet ownership or a state proof.
+
+
+const replayLimit=12000;
+const replayScope="PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN";
+const replayKeys=Object.freeze(["scope","rolloutStatus","storageVersion","commitHash","marker","registered","version","registrationSequence"]);
+const replaySteps=Object.freeze([
+ Object.freeze({name:"create",index:0,version:1,label:"저장 버전 1"}),
+ Object.freeze({name:"advance-two",index:2,version:2,label:"저장 버전 2"}),
+ Object.freeze({name:"advance-three",index:4,version:3,label:"저장 버전 3"}),
+ Object.freeze({name:"reopen-final",index:5,version:3,label:"최종 재개방"})
+]);
+const replayHash=/^[0-9a-f]{64}$/;
+const replayZero="0".repeat(64);
+function replayRecordShape(value,keys){
+ return value!==null&&typeof value==="object"&&!Array.isArray(value)&&
+   Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+}
+function replayInput(raw){
+ return typeof raw==="string"&&raw.length<=replayLimit&&raw.trim()!=="";
+}
+// JSON.parse has already provided syntax validation. Counting key
+// separators outside quoted strings excludes duplicate/ambiguous fields
+// from this new record-comparison interface.
+function replayKeyCount(raw){
+ return (raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+}
+function replayHashValid(value){
+ return typeof value==="string"&&value.length===64&&value!==replayZero&&replayHash.test(value);
+}
+function replayContinuity(raw){
+ if(!replayInput(raw))return null;
+ const records=validateLocalContinuityRecords(raw);
+ if(!records||replayKeyCount(raw)!==6*replayKeys.length||records.some(r=>!replayHashValid(r.commitHash)))return null;
+ return records;
+}
+function replayArchive(raw){
+ if(!replayInput(raw))return null;
+ try{
+  const r=JSON.parse(raw);
+  if(!replayRecordShape(r,replaySteps.map(s=>s.name))||
+     replayKeyCount(raw)!==replaySteps.length*(1+replayKeys.length))return null;
+  for(const s of replaySteps){
+   const v=r[s.name];
+   if(!replayRecordShape(v,replayKeys)||v.scope!==replayScope||
+    v.rolloutStatus!=="MAINNET_NO_GO"||v.storageVersion!==s.version||
+    v.marker!=="checkpoint-"+s.version||v.registered!==false||
+    v.version!==0||v.registrationSequence!==0||!replayHashValid(v.commitHash))return null;
+  }
+  return r;
+ }catch{return null;}
+}
+function replayBlank(kind,message){return Object.freeze({kind,message,data:null});}
+function archivedReplayState(referenceRaw,archiveRaw){
+ const reference=replayContinuity(referenceRaw),archive=replayArchive(archiveRaw);
+ if(!reference||!archive)return replayBlank("unavailable","지원하는 연속성 6개 기록과 재개방 4개 기록을 확인하세요.");
+ const rows=Object.freeze(replaySteps.map(s=>{
+   const before=reference[s.index],after=archive[s.name];
+   const equal=replayKeys.every(k=>before[k]===after[k]);
+   return Object.freeze({label:s.label,storageVersion:String(s.version),referenceHash:before.commitHash,
+    archiveHash:after.commitHash,comparison:equal?"기록 일치":"기록 불일치",matched:equal});
+ }));
+ const matched=rows.filter(r=>r.matched).length;
+ return Object.freeze({kind:matched===4?"matched":"different",
+  message:matched===4?"네 재개방 기록이 연속성 기록과 일치합니다. 파일 진위나 실제 DB 상태 또는 복구 권한을 인증하지 않습니다.":
+   "기록값이 다른 항목이 있습니다. 복구 완료로 판단하지 마세요.",
+  data:Object.freeze({matchedCount:String(matched)+" / 4",observationState:"미등록 (빈 TEST 기록)",
+   rolloutStatus:"MAINNET NO-GO",rows})});
+}
+
+function bindArchivedReplayForm(doc){
+ const get=id=>{const e=doc.getElementById(id);if(!e)throw Error("Missing replay element: "+id);return e;};
+ const sides=["reference","archive"];
+ const files={reference:get("replay-reference-file"),archive:get("replay-archive-file")};
+ const status=get("replay-status"),metrics={
+  matchedCount:get("replay-count"),observationState:get("replay-observation"),rolloutStatus:get("replay-rollout")
+ };
+ const rows=replaySteps.map((_,i)=>({referenceHash:get("replay-reference-"+i),archiveHash:get("replay-archive-"+i),comparison:get("replay-match-"+i)}));
+ const revisions={reference:0,archive:0},slots={reference:{kind:"empty"},archive:{kind:"empty"}};
+ function paint(state){
+  status.textContent=state.message;status.dataset.state=state.kind;
+  for(const [k,e] of Object.entries(metrics))e.textContent=state.data?.[k]??"—";
+  rows.forEach((row,i)=>{for(const [k,e] of Object.entries(row))e.textContent=state.data?.rows[i]?.[k]??"—";});
+  return state;
+ }
+ function render(){
+  if(sides.some(s=>slots[s].kind==="loading"))return paint(replayBlank("loading","TEST 기록 파일을 읽는 중입니다."));
+  if(sides.some(s=>slots[s].kind==="unavailable"))return paint(replayBlank("unavailable","지원하는 TEST 기록 파일을 확인하세요."));
+  if(sides.every(s=>slots[s].kind==="ready"))return paint(archivedReplayState(slots.reference.raw,slots.archive.raw));
+  if(sides.some(s=>slots[s].kind==="ready"))return paint(replayBlank("incomplete","나머지 TEST 기록을 선택하세요."));
+  return paint(replayBlank("empty","연속성 기록과 실제 재개방 관측 기록을 각각 선택하세요."));
+ }
+ function encode(side,raw){
+  const valid=side==="reference"?replayContinuity(raw):replayArchive(raw);
+  return valid?{kind:"ready",raw}:{kind:"unavailable"};
+ }
+ function clear(){
+  for(const side of sides){revisions[side]++;files[side].value="";slots[side]={kind:"empty"};}
+  return render();
+ }
+ function loadPair(referenceRaw,archiveRaw){
+  for(const side of sides){revisions[side]++;files[side].value="";}
+  slots.reference=encode("reference",referenceRaw);slots.archive=encode("archive",archiveRaw);
+  return render();
+ }
+ async function loadFile(side,file){
+  if(!sides.includes(side))throw Error("Unknown replay input");
+  const ticket=++revisions[side];
+  if(!file){slots[side]={kind:"empty"};return render();}
+  if(!Number.isInteger(file.size)||file.size<1||file.size>replayLimit||typeof file.text!=="function"){
+   slots[side]={kind:"unavailable"};return render();
+  }
+  slots[side]={kind:"loading"};render();
+  let raw;
+  try{raw=await file.text();}
+  catch{
+   if(ticket!==revisions[side])return replayBlank("superseded","");
+   slots[side]={kind:"unavailable"};return render();
+  }
+  if(ticket!==revisions[side])return replayBlank("superseded","");
+  slots[side]=encode(side,raw);return render();
+ }
+ for(const side of sides)files[side].addEventListener("change",()=>loadFile(side,files[side].files?.length===1?files[side].files[0]:null));
+ get("replay-clear").addEventListener("click",clear);
+ clear();return Object.freeze({loadPair,loadFile,clear});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Display only: actual Core+SDK output for a fresh empty in-memory TEST app.
+// No access to a wallet, database, network, account identity or chain.
+
+const LOCAL_WALLET_SCOPE="PQC06-LOCAL-EMPTY-STORE-NOT-A-CHAIN";
+const localWalletFields=Object.freeze(["scope","rolloutStatus","storageVersion","registered","disposition"]);
+function parseLocalWalletState(raw){
+ if(typeof raw!=="string"||raw.length<1||raw.length>4096)throw Error("지원하는 Core TEST 관찰 범위를 확인하세요.");
+ let r;
+ try{r=JSON.parse(raw);}catch{throw Error("Core TEST 관찰 JSON 형식을 확인하세요.");}
+ // All five values are primitives. Count delimiters outside strings.
+ const separators=(raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+ if(r!==null&&typeof r==="object"&&!Array.isArray(r)&&r.scope==="PQC06-CORE-TEST-DB-WALLET-OBSERVATION"){
+  const keys=["scope","rolloutStatus","storageVersion","registered","keyVersion","registrationSequence","publicKeySha256","disposition"];
+  if(Object.keys(r).length!==keys.length||!keys.every(k=>Object.hasOwn(r,k))||separators!==keys.length||
+   r.rolloutStatus!=="MAINNET_NO_GO"||!Number.isSafeInteger(r.storageVersion)||r.storageVersion<1||
+   typeof r.registered!=="boolean"||r.disposition!=="OBSERVATION_ONLY")throw Error("실제 TEST DB 관찰 형식을 확인하세요.");
+  if(r.registered){if(!Number.isSafeInteger(r.keyVersion)||r.keyVersion<1||!Number.isSafeInteger(r.registrationSequence)||r.registrationSequence<1||typeof r.publicKeySha256!=="string"||!/^[0-9a-f]{64}$/.test(r.publicKeySha256))throw Error("등록된 TEST 키 관찰 값이 일치하지 않습니다.");}
+  else if(r.keyVersion!==0||r.registrationSequence!==0||r.publicKeySha256!=="")throw Error("미등록 TEST 관찰에 키 정보가 포함되어 있습니다.");
+  return Object.freeze(Object.fromEntries(keys.map(k=>[k,r[k]])));
+ }
+ if(r===null||typeof r!=="object"||Array.isArray(r)||Object.keys(r).length!==localWalletFields.length||
+    !localWalletFields.every(k=>Object.hasOwn(r,k))||separators!==localWalletFields.length||
+    r.scope!==LOCAL_WALLET_SCOPE||r.rolloutStatus!=="MAINNET_NO_GO"||r.storageVersion!=="1"||
+    r.registered!==false||r.disposition!=="UNREGISTERED_OBSERVATION_ONLY")
+    throw Error("빈 메모리 TEST 관찰 형식이 아닙니다.");
+ return Object.freeze({scope:r.scope,rolloutStatus:r.rolloutStatus,storageVersion:r.storageVersion,
+   registered:r.registered,disposition:r.disposition});
+}
+function localWalletState(raw){
+ if(typeof raw==="string"&&raw.length<=4096&&raw.trim()==="")
+  return Object.freeze({kind:"empty",message:"Core와 PQC SDK의 로컬 관찰 JSON을 불러오세요.",data:null});
+ try{
+  const r=parseLocalWalletState(raw);
+  if(r.scope==="PQC06-CORE-TEST-DB-WALLET-OBSERVATION")return Object.freeze({kind:"ready",message:"Core TEST DB의 PQC SDK 읽기 전용 관찰 기록입니다. 지갑 식별·권한·복구 연결을 증명하지 않습니다.",
+   data:Object.freeze({storageVersion:String(r.storageVersion),registered:r.registered?`등록 · 키 버전 ${r.keyVersion} · 순서 ${r.registrationSequence}`:"미등록 (Core TEST DB)",disposition:r.registered?`관찰 전용 · 공개키 SHA-256 ${r.publicKeySha256}`:"관찰 전용",rolloutStatus:"MAINNET NO-GO"}),raw:r});
+  return Object.freeze({kind:"ready",message:"빈 메모리 TEST 관찰 파일 형식 확인. 실제 지갑, 현재 상태 또는 복구 권한을 인증하지 않습니다.",
+   data:Object.freeze({storageVersion:r.storageVersion,registered:"미등록 (빈 메모리 TEST)",disposition:"조회 기록만 표시",rolloutStatus:"MAINNET NO-GO"}),raw:r});
+ }catch(err){return Object.freeze({kind:"unavailable",message:err.message,data:null});}
+}
+function bindLocalWalletState(doc){
+ return bindLocalDataForm(doc,"localwallet",localWalletState,{
+  storageVersion:"storage-version",registered:"registered",disposition:"disposition",rolloutStatus:"rollout"
+ });
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// The Go TEST queue's read-only metadata, not a wallet recovery request API.
+// No approval, execution, accounts, key material or chain state.
+
+const requestFields=Object.freeze(["schema","scope","requestId","status","revision","tick","expiryTick","authority","rolloutStatus"]);
+const requestNames=Object.freeze({
+ DRAFT:"초안",SUBMITTED:"접수됨 (TEST)",IN_REVIEW:"검토 중 (TEST)",
+ CANCELLED:"취소",EXPIRED:"만료",CLOSED_NO_ACTION:"조치 없이 종료"
+});
+function isRecord(value){return value!==null&&typeof value==="object"&&!Array.isArray(value);}
+function hasExactKeys(value,keys){return isRecord(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));}
+const coreFields=Object.freeze(["scope","storageVersion","commitHash","request","authority","rolloutStatus"]);
+const envelopeFields=Object.freeze(["core","walletRegistered","walletStorageVersion","relationship"]);
+function requestFromJSON(raw){
+ let parsed;try{parsed=JSON.parse(raw);}catch{throw Error("TEST 요청 기록 JSON을 확인하세요.");}
+ if(isRecord(parsed)&&Object.hasOwn(parsed,"core")){
+  const separators=(raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+  const c=parsed.core;
+  if(separators!==19||!hasExactKeys(parsed,envelopeFields)||!hasExactKeys(c,coreFields)||
+   c.scope!=="PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN"||
+   !Number.isSafeInteger(c.storageVersion)||c.storageVersion<1||
+   !isRecord(c.request)||!Number.isInteger(c.request.revision)||c.storageVersion!==c.request.revision+1||
+   typeof c.commitHash!=="string"||!/^[0-9a-f]{64}$/.test(c.commitHash)||
+   parsed.walletRegistered!==false||parsed.walletStorageVersion!==c.storageVersion||
+   parsed.relationship!=="SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"||
+   c.authority!=="NO_AUTHORIZATION"||c.rolloutStatus!=="MAINNET_NO_GO")
+   throw Error("SDK TEST 체크포인트와 요청 상태가 일치하지 않습니다.");
+  return c.request;
+ }
+ const separators=(raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+ if(separators!==requestFields.length)throw Error("지원하지 않는 TEST 요청 상태입니다.");
+ return parsed;
+}
+function parseRecoveryRequestState(raw){
+ if(typeof raw!=="string"||raw.length<1||raw.length>4096)throw Error("TEST 요청 기록 범위를 확인하세요.");
+ const r=requestFromJSON(raw);
+ if(!hasExactKeys(r,requestFields)||
+ !requestFields.every(k=>Object.hasOwn(r,k))||
+ r.schema!=="PQC06-TEST-REQUEST-STATE-V1"||r.scope!=="PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN"||
+ r.requestId!=="fixture-request-0001"||r.authority!=="NO_AUTHORIZATION"||r.rolloutStatus!=="MAINNET_NO_GO"||
+ typeof r.status!=="string"||!Object.hasOwn(requestNames,r.status)||!Number.isInteger(r.revision)||r.revision<0||r.revision>3||
+ !Number.isInteger(r.tick)||r.tick<0||r.tick>1000||!Number.isInteger(r.expiryTick)||r.expiryTick<2||r.expiryTick>1000)
+ throw Error("지원하지 않는 TEST 요청 상태입니다.");
+ const {status,revision,tick,expiryTick}=r;
+ const before=tick<expiryTick;
+ let valid=false;
+ switch(status){
+ case "DRAFT": valid=revision===0&&tick===0;break;
+ case "SUBMITTED": valid=revision===1&&tick>=1&&before;break;
+ case "IN_REVIEW": valid=revision===2&&tick>=2&&before;break;
+ case "CANCELLED": valid=revision>=1&&tick>=revision&&before;break;
+ case "EXPIRED": valid=revision>=1&&tick>=revision&&!before;break;
+ case "CLOSED_NO_ACTION": valid=revision===3&&tick>=3&&before;break;
+ }
+ if(!valid)throw Error("TEST 요청 상태와 기록 순번이 일치하지 않습니다.");
+ return Object.freeze(Object.fromEntries(requestFields.map(k=>[k,r[k]])));
+}
+function recoveryRequestState(raw){
+ if(typeof raw==="string"&&raw.length<=4096&&raw.trim()==="")
+ return Object.freeze({kind:"empty",message:"격리 TEST 요청 상태 기록을 불러오세요.",data:null});
+ try{
+  const r=parseRecoveryRequestState(raw);
+  return Object.freeze({kind:"ready",raw:r,message:"합성 TEST 기록 표시입니다. 실제 지갑의 복구 요청·권한·승인을 나타내지 않습니다.",
+   data:Object.freeze({status:requestNames[r.status],revision:String(r.revision),tick:String(r.tick),expiryTick:String(r.expiryTick),authority:"권한 없음",rolloutStatus:"MAINNET NO-GO"})});
+ }catch(err){return Object.freeze({kind:"unavailable",message:err.message,data:null});}
+}
+function bindRecoveryRequestState(doc){
+ return bindLocalDataForm(doc,"requeststate",recoveryRequestState,{
+  status:"status-value",revision:"revision",tick:"tick",expiryTick:"expiry",authority:"authority",rolloutStatus:"rollout"
+ });
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Read-only projection of supplied local TEST SDK diagnostics. No recovery API.
+
+const diagnosticFields=Object.freeze(["schema","scope","operation","result","stage","storageVersion","commitHash","authority","rolloutStatus"]);
+const diagnosticOperations=Object.freeze({RESTORE:"백업 복원",REOPEN:"DB 재개방"});
+const diagnosticStages=Object.freeze({COMPLETE:"완료 기록",CONTEXT:"실행 문맥",TEST_HOME:"TEST 경로 검증",MANIFEST:"매니페스트 검증",RECEIPT:"영수증 검증",INTEGRITY:"무결성 검증",COPY:"복사",REOPEN:"DB 재개방",SDK_OBSERVATION:"SDK 관찰",UNKNOWN:"알 수 없는 단계"});
+const diagnosticReopenStages=Object.freeze(["CONTEXT","TEST_HOME","REOPEN","SDK_OBSERVATION","UNKNOWN"]);
+function parseRecoveryDiagnostic(raw){
+ const invalid=()=>Error("지원하지 않는 격리 TEST 복구 진단 기록입니다.");
+ if(typeof raw!=="string"||raw.length<1||raw.length>4096)throw invalid();
+ let r;try{r=JSON.parse(raw);}catch{throw invalid();}
+ // Exact flat schema and separator count reject duplicate keys (including escaped keys).
+ const separators=(raw.match(/"(?:[^"\\]|\\.)*"|:/g)??[]).filter(t=>t===":").length;
+ if(r===null||typeof r!=="object"||Array.isArray(r)||separators!==diagnosticFields.length||Object.keys(r).length!==diagnosticFields.length||!diagnosticFields.every(k=>Object.hasOwn(r,k))||
+    r.schema!=="PQC06-TEST-RECOVERY-DIAGNOSTIC-V1"||r.scope!=="PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN"||
+    typeof r.operation!=="string"||!Object.hasOwn(diagnosticOperations,r.operation)||typeof r.stage!=="string"||!Object.hasOwn(diagnosticStages,r.stage)||
+    r.authority!=="NO_AUTHORIZATION"||r.rolloutStatus!=="MAINNET_NO_GO")throw invalid();
+ if(r.result==="COMPLETE"){
+  if(r.stage!=="COMPLETE"||!Number.isSafeInteger(r.storageVersion)||r.storageVersion<1||r.storageVersion>4||typeof r.commitHash!=="string"||!/^[0-9a-f]{64}$/.test(r.commitHash))throw invalid();
+ }else if(r.result==="FAILED"){
+  if(r.stage==="COMPLETE"||r.storageVersion!==0||r.commitHash!==""||(r.operation==="REOPEN"&&!diagnosticReopenStages.includes(r.stage)))throw invalid();
+ }else throw invalid();
+ return Object.freeze(Object.fromEntries(diagnosticFields.map(k=>[k,r[k]])));
+}
+function recoveryDiagnostic(raw){
+ if(typeof raw==="string"&&raw.length<=4096&&raw.trim()==="")return Object.freeze({kind:"empty",message:"격리 TEST 복구 진단 기록을 불러오세요.",data:null});
+ try{
+  const r=parseRecoveryDiagnostic(raw), complete=r.result==="COMPLETE";
+  return Object.freeze({kind:complete?"ready":"failed",raw:r,message:complete?"제공된 TEST 완료 기록입니다. 실제 DB 검증, 복구 승인 또는 권한의 증거가 아닙니다.":"제공된 TEST 실패 기록입니다. 사용 가능한 체크포인트가 없습니다.",data:Object.freeze({operation:diagnosticOperations[r.operation],result:complete?"완료 기록":"실패 기록",stage:diagnosticStages[r.stage],version:complete?String(r.storageVersion):"—",hash:complete?r.commitHash:"—",authority:"권한 없음",rollout:"MAINNET NO-GO"})});
+ }catch(err){return Object.freeze({kind:"unavailable",message:err.message,data:null});}
+}
+function bindRecoveryDiagnostic(doc){
+ return bindLocalDataForm(doc,"recoverydiag",recoveryDiagnostic,{operation:"operation",result:"result",stage:"stage",version:"version",hash:"hash",authority:"authority",rollout:"rollout"});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Compare supplied local TEST records only. No DB access, authentication or approval.
+
+
+const recoveryConsistencySlots=Object.freeze(["restore","reopen","sdk","sourceBefore","reopenedSDK","sourceAfter"]);
+const recoveryConsistencyFields=Object.freeze(["versionCheck","hashCheck","sourceCheck","status","revision","version","hash"]);
+const recoveryConsistencyStatus=Object.freeze({DRAFT:"초안",SUBMITTED:"접수됨 (TEST)",IN_REVIEW:"검토 중 (TEST)",CLOSED_NO_ACTION:"조치 없이 종료",CANCELLED:"취소",EXPIRED:"만료"});
+function recoveryConsistencyResult(kind,message,data=null){return Object.freeze({kind,message,data:data===null?null:Object.freeze(data)});}
+function compareRecoveryConsistency(restoreRaw,reopenRaw,sdkRaw){
+ const sources=[restoreRaw,reopenRaw,sdkRaw];
+ if(sources.some(raw=>typeof raw!=="string"||raw.length>4096))return recoveryConsistencyResult("unavailable","TEST JSON은 각각 4096자 이내여야 합니다.");
+ if(sources.every(raw=>raw.trim()===""))return recoveryConsistencyResult("empty","복원·재개방·Core SDK 조회 기록을 각각 불러오세요.");
+ if(sources.some(raw=>raw.trim()===""))return recoveryConsistencyResult("incomplete","세 가지 TEST 기록이 모두 필요합니다.");
+ let restore,reopen,request,sdk;
+ try{
+  restore=parseRecoveryDiagnostic(restoreRaw);
+  if(restore.operation!=="RESTORE")throw Error();
+ }catch{return recoveryConsistencyResult("unavailable","백업 복원 진단 기록을 확인하세요.");}
+ try{
+  reopen=parseRecoveryDiagnostic(reopenRaw);
+  if(reopen.operation!=="REOPEN")throw Error();
+ }catch{return recoveryConsistencyResult("unavailable","복원 DB 재개방 진단 기록을 확인하세요.");}
+ try{
+  // This parser validates all envelope and nested request fields, including duplicate keys.
+  // A standalone request state is valid elsewhere but cannot supply a checkpoint here.
+  request=parseRecoveryRequestState(sdkRaw);sdk=JSON.parse(sdkRaw);
+  if(!Object.hasOwn(sdk,"core"))throw Error();
+ }catch{return recoveryConsistencyResult("unavailable","전체 Core·SDK TEST 조회 JSON이 필요합니다.");}
+ if(restore.result!=="COMPLETE"||reopen.result!=="COMPLETE"){
+  const failures=[restore.result!=="COMPLETE"?"복원":null,reopen.result!=="COMPLETE"?"재개방":null].filter(Boolean).join("·");
+  return recoveryConsistencyResult("failed",`${failures} 실패 기록입니다. 일치하는 체크포인트를 판정할 수 없습니다.`);
+ }
+ const sameVersion=restore.storageVersion===reopen.storageVersion&&restore.storageVersion===sdk.core.storageVersion;
+ const sameHash=restore.commitHash===reopen.commitHash&&restore.commitHash===sdk.core.commitHash;
+ const versionCheck=sameVersion?"일치":"불일치",hashCheck=sameHash?"일치":"불일치";
+ if(!sameVersion||!sameHash)return recoveryConsistencyResult("different","제공된 TEST 기록의 체크포인트가 일치하지 않습니다.",{versionCheck,hashCheck,status:"—",revision:"—",version:"—",hash:"—"});
+ return recoveryConsistencyResult("matched","제공된 세 TEST 기록의 저장 버전과 커밋 해시가 일치합니다. 기록의 진위나 실제 DB 상태, 복구 권한의 검증은 아닙니다.",{versionCheck,hashCheck,status:recoveryConsistencyStatus[request.status],revision:String(request.revision),version:String(sdk.core.storageVersion),hash:sdk.core.commitHash});
+}
+// All additional records are optional as a group, never as partial evidence.
+// Do not infer that equal bytes attest to their origin or actual DB state.
+function compareRecoverySourceContinuity(restoreRaw,reopenRaw,sdkRaw,sourceBeforeRaw,reopenedSDKRaw,sourceAfterRaw){
+ const extra=[sourceBeforeRaw,reopenedSDKRaw,sourceAfterRaw];
+ if(extra.some(raw=>typeof raw!=="string"||raw.length>4096))return recoveryConsistencyResult("unavailable","추가 TEST 관찰 기록 범위를 확인하세요.");
+ const base=compareRecoveryConsistency(restoreRaw,reopenRaw,sdkRaw);
+ if(extra.every(raw=>raw.trim()==="")){
+  if(base.kind!=="matched")return base;
+  return recoveryConsistencyResult("matched",base.message+" 원본 연속성 기록은 제공되지 않았습니다.",{...base.data,sourceCheck:"미제공"});
+ }
+ if(extra.some(raw=>raw.trim()===""))return recoveryConsistencyResult("incomplete","원본 사전·복원 DB 재개방·원본 사후 관찰 기록을 모두 입력하세요.");
+ if(base.kind!=="matched")return base;
+ function validatedObservation(raw){
+  const request=parseRecoveryRequestState(raw),envelope=JSON.parse(raw);
+  if(!Object.hasOwn(envelope,"core"))throw Error();
+  return {request,version:envelope.core.storageVersion,hash:envelope.core.commitHash};
+ }
+ let views;
+ try{views=[sdkRaw,...extra].map(validatedObservation);}catch{return recoveryConsistencyResult("unavailable","원본·재개방의 전체 Core·SDK TEST 조회 JSON을 확인하세요.");}
+ const [restored,...others]=views;
+ const sameVersion=others.every(v=>v.version===restored.version);
+ const sameHash=others.every(v=>v.hash===restored.hash);
+ const sameRequest=others.every(v=>JSON.stringify(v.request)===JSON.stringify(restored.request));
+ if(!sameVersion||!sameHash||!sameRequest)return recoveryConsistencyResult("different","원본·복원·재개방 SDK 관찰 기록이 일치하지 않습니다. 공통 원본 연속성 판정이 없습니다.",{versionCheck:sameVersion?"일치":"불일치",hashCheck:sameHash?"일치":"불일치",sourceCheck:"불일치",status:"—",revision:"—",version:"—",hash:"—"});
+ return recoveryConsistencyResult("matched","제공된 원본 사전·복원·재개방·원본 사후 SDK 관찰과 두 진단 기록이 일치합니다. 기록의 진위나 실제 DB 상태, 복구 권한의 검증은 아닙니다.",{...base.data,sourceCheck:"일치"});
+}
+function bindRecoveryConsistency(doc){
+ const byId=id=>{const el=doc.getElementById("recoverycompare-"+id);if(!el)throw Error("Missing recovery comparison element: "+id);return el;};
+ const inputs=Object.fromEntries(recoveryConsistencySlots.map(k=>[k,byId(k+"-json")]));
+ const files=Object.fromEntries(recoveryConsistencySlots.map(k=>[k,byId(k+"-file")]));
+ const targets=Object.fromEntries(recoveryConsistencyFields.map(k=>[k,byId(k==="status"?"status-value":k)]));
+ const status=byId("status"),form=byId("form"),clear=byId("clear");
+ const generation=Object.fromEntries(recoveryConsistencySlots.map(k=>[k,0]));
+ const pending=new Set(),errors=new Set();
+ function render(result){status.textContent=result.message;status.dataset.state=result.kind;for(const k of recoveryConsistencyFields)targets[k].textContent=result.data?.[k]??"—";return result;}
+ function invalidate(slot){generation[slot]++;pending.delete(slot);errors.delete(slot);files[slot].value="";return generation[slot];}
+ function waiting(){
+  if(pending.size)return render(recoveryConsistencyResult("loading","TEST 기록을 읽는 중입니다."));
+  if(errors.size)return render(recoveryConsistencyResult("unavailable","읽을 수 없는 TEST 기록이 있습니다. 해당 파일 또는 JSON을 다시 입력하세요."));
+  return render(recoveryConsistencyResult("empty","기록을 입력하고 대조 버튼을 누르세요."));
+ }
+ function compare(){
+  if(pending.size||errors.size)return waiting();
+  return render(compareRecoverySourceContinuity(...recoveryConsistencySlots.map(slot=>inputs[slot].value)));
+ }
+ async function loadFile(slot,file){
+  const ticket=invalidate(slot);inputs[slot].value="";
+  if(!file||!Number.isInteger(file.size)||file.size<1||file.size>4096||typeof file.text!=="function"){
+   errors.add(slot);return waiting();
+  }
+  pending.add(slot);waiting();
+  let raw;try{raw=await file.text();}catch{if(ticket!==generation[slot])return;pending.delete(slot);errors.add(slot);return waiting();}
+  if(ticket!==generation[slot])return;
+  pending.delete(slot);
+  if(typeof raw!=="string"||raw.length>4096||raw.trim()===""){errors.add(slot);return waiting();}
+  inputs[slot].value=raw;return waiting();
+ }
+ for(const slot of recoveryConsistencySlots){
+  inputs[slot].addEventListener("input",()=>{invalidate(slot);waiting();});
+  files[slot].addEventListener("change",()=>{const chosen=files[slot].files;return loadFile(slot,chosen&&chosen.length===1?chosen[0]:null);});
+ }
+ form.addEventListener("submit",event=>{event.preventDefault();return compare();});
+ clear.addEventListener("click",()=>{for(const slot of recoveryConsistencySlots){invalidate(slot);inputs[slot].value="";}return render(compareRecoveryConsistency("","",""));});
+ render(compareRecoveryConsistency("","",""));
+ return Object.freeze({compare});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Read-only single-file report. Never authenticates supplied records or accesses a DB.
+
+
+const recoveryReportMax=16384;
+const recoveryReportFields=Object.freeze(["schema","scope","sourceBefore","restored","reopened","sourceAfter","restoreDiagnostic","reopenDiagnostic","consistency","authority","rolloutStatus"]);
+// Both the single and pair readers apply the same UTF-8 byte boundary to
+// supplied text. Reject unpaired UTF-16 surrogates before interpreting JSON.
+function recoveryReportTextInRange(raw,max){
+ if(!Number.isSafeInteger(max)||max<1||typeof raw!=="string"||raw.length>max)return false;
+ let bytes=0;
+ for(const ch of raw){
+  const code=ch.codePointAt(0);
+  if(code>=0xd800&&code<=0xdfff)return false;
+  bytes+=code<=0x7f?1:code<=0x7ff?2:code<=0xffff?3:4;
+  if(bytes>max)return false;
+ }
+ return true;
+}
+function recoveryReportInRange(raw){return recoveryReportTextInRange(raw,recoveryReportMax);}
+// Read the supplied File bytes directly; text() can silently normalize invalid
+// UTF-8 or remove a BOM. Share this decoder between single and pair views.
+async function readRecoveryReportTextFile(file,max){
+ if(!Number.isSafeInteger(max)||max<1||!file||!Number.isInteger(file.size)||file.size<1||file.size>max||typeof file.arrayBuffer!=="function")
+  throw new Error("Invalid TEST report file size or reader");
+ const raw=await file.arrayBuffer();
+ if(Object.prototype.toString.call(raw)!=="[object ArrayBuffer]"||raw.byteLength!==file.size||raw.byteLength>max)
+  throw new Error("Invalid TEST report byte length");
+ const bytes=new Uint8Array(raw);
+ if(bytes[0]===0xef&&bytes[1]===0xbb&&bytes[2]===0xbf)
+  throw new Error("Unexpected UTF-8 BOM");
+ const decoded=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes);
+ if(!recoveryReportTextInRange(decoded,max))throw new Error("Invalid TEST report text");
+ return decoded;
+}
+async function readRecoveryReportFile(file){return readRecoveryReportTextFile(file,recoveryReportMax);}
+// Called only after JSON.parse establishes JSON grammar. All numeric fields
+// in the TEST report are bounded non-negative integers. Check their original
+// tokens before reserializing nested observations, to preserve SDK semantics.
+function recoveryReportSeparators(raw){
+ let separators=0;
+ for(const match of raw.matchAll(/"(?:[^"\\]|\\.)*"|:|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/g)){
+  const token=match[0];
+  if(token[0]==='"')continue;
+  if(token===":"){separators++;continue;}
+  if(!/^(?:0|[1-9][0-9]*)$/.test(token))return -1;
+ }
+ return separators;
+}
+function recoveryContinuityReport(raw){
+ const unavailable=()=>Object.freeze({kind:"unavailable",message:"지원하지 않거나 일치하지 않는 TEST 연속성 보고서입니다.",data:null});
+ if(!recoveryReportInRange(raw))return unavailable();
+ if(raw.trim()==="")return Object.freeze({kind:"empty",message:"격리 TEST 연속성 보고서를 불러오세요.",data:null});
+ let r;try{r=JSON.parse(raw);}catch{return unavailable();}
+ // 11 report fields + 4 exact SDK envelopes (19 separators each) + 2 diagnostics (9 each).
+ // Count separators outside string literals before reserializing child records, so duplicate
+ // keys at any depth cannot silently disappear during JSON.parse.
+ const separators=recoveryReportSeparators(raw);
+ if(r===null||typeof r!=="object"||Array.isArray(r)||Object.keys(r).length!==recoveryReportFields.length||!recoveryReportFields.every(k=>Object.hasOwn(r,k))||separators!==105||
+ r.schema!=="PQC06-TEST-SOURCE-CONTINUITY-REPORT-V1"||r.scope!=="PQC06-SUPPLIED-LOCAL-TEST-OBSERVATIONS-NOT-A-CHAIN"||r.consistency!=="MATCHING_SUPPLIED_TEST_RECORDS"||r.authority!=="NO_AUTHORIZATION"||r.rolloutStatus!=="MAINNET_NO_GO")return unavailable();
+ const values=[r.restoreDiagnostic,r.reopenDiagnostic,r.restored,r.sourceBefore,r.reopened,r.sourceAfter];
+ if(values.some(v=>v===null||typeof v!=="object"||Array.isArray(v)))return unavailable();
+ const match=compareRecoverySourceContinuity(...values.map(v=>JSON.stringify(v)));
+ if(match.kind!=="matched"||match.data.sourceCheck!=="일치")return unavailable();
+ return Object.freeze({kind:"ready",message:"제공된 4개 SDK 관찰 및 2개 진단 기록의 일치만 표시합니다. 기록의 진위·실제 DB 상태·복구 승인 또는 권한의 증거가 아닙니다.",data:Object.freeze({status:match.data.status,revision:match.data.revision,version:match.data.version,hash:match.data.hash,sourceCheck:"일치",authority:"권한 없음",rollout:"MAINNET NO-GO"})});
+}
+function bindRecoveryContinuityReport(doc){
+ return bindLocalDataForm(doc,"recoveryreport",recoveryContinuityReport,{status:"status-value",revision:"revision",version:"version",hash:"hash",sourceCheck:"source-check",authority:"authority",rollout:"rollout"},recoveryReportMax,readRecoveryReportFile);
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Compare two supplied TEST observations. No history, provenance or authorization assertion.
+
+
+const reportPairMax = 16384;
+const reportPairSlots = Object.freeze(["left","right"]);
+const reportPairFields = Object.freeze([
+  "leftStatus","rightStatus","leftVersion","rightVersion","leftHash","rightHash",
+  "leftTick","rightTick","leftExpiry","rightExpiry","versionCheck","hashCheck","requestCheck",
+]);
+function reportPairResult(kind,message,data=null,record=null){
+  return Object.freeze({kind,message,data:data===null?null:Object.freeze(data),record});
+}
+function calculateRecoveryReportComparison(leftRaw,rightRaw){
+  const inputs=[leftRaw,rightRaw];
+  if(!inputs.every(recoveryReportInRange))return reportPairResult("unavailable","각 TEST 보고서는 UTF-8 16,384바이트 이내여야 합니다.");
+  if(inputs.every(raw=>raw.trim()===""))return reportPairResult("empty","두 TEST 보고서를 입력하세요.");
+  if(inputs.some(raw=>raw.trim()===""))return reportPairResult("incomplete","두 TEST 보고서가 모두 필요합니다.");
+  // Only use fields from both fully validated reports. Never retain one-sided data.
+  if(inputs.some(raw=>recoveryContinuityReport(raw).kind!=="ready"))
+    return reportPairResult("unavailable","일치 조건을 충족하는 TEST 보고서 두 개가 필요합니다.");
+  const [left,right]=inputs.map(raw=>JSON.parse(raw).restored.core);
+  const a=left.request,b=right.request;
+  const sameVersion=left.storageVersion===right.storageVersion;
+  const sameHash=left.commitHash===right.commitHash;
+  // All remaining envelope and diagnostic fields are fixed or
+  // already tied to these values by the single report validator.
+  const sameRequest=["schema","scope","requestId","status","revision","tick","expiryTick","authority","rolloutStatus"].every(k=>a[k]===b[k]);
+  const data={
+    leftStatus:a.status,rightStatus:b.status,leftVersion:String(left.storageVersion),rightVersion:String(right.storageVersion),
+    leftHash:left.commitHash,rightHash:right.commitHash,leftTick:String(a.tick),rightTick:String(b.tick),
+    leftExpiry:String(a.expiryTick),rightExpiry:String(b.expiryTick),
+    versionCheck:sameVersion?"일치":left.storageVersion<right.storageVersion?"왼쪽 < 오른쪽":"왼쪽 > 오른쪽",
+    hashCheck:sameHash?"일치":"다름",requestCheck:sameRequest?"일치":"다름",
+  };
+  const boundary=" 제공된 기록의 비교이며, 실제 시간 순서·DB 진위·변경 승인 또는 권한의 증거가 아닙니다.";
+  const kind=sameVersion?(sameHash&&sameRequest?"matched":"same-version-different"):"different-version";
+  const side=core=>Object.freeze({status:core.request.status,version:core.storageVersion,
+    revision:core.request.revision,tick:core.request.tick,expiryTick:core.request.expiryTick,hash:core.commitHash});
+  const record=Object.freeze({
+    schema:"PQC06-TEST-REPORT-COMPARISON-V1",
+    scope:"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+    kind,left:side(left),right:side(right),
+    versionOrder:sameVersion?"EQUAL":left.storageVersion<right.storageVersion?"LEFT_LOWER":"LEFT_HIGHER",
+    hashEqual:sameHash,requestEqual:sameRequest,authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO",
+  });
+  const messages={matched:"두 TEST 보고서의 기록이 일치합니다.","same-version-different":"같은 저장 버전에서 기록이 다릅니다. 별도 TEST 분기일 수 있습니다.","different-version":"서로 다른 저장 버전의 기록입니다."};
+  return reportPairResult(kind,messages[kind]+boundary,data,record);
+}
+// Keep the existing presentation API shape. Machine-readable records use the
+// SDK comparison schema, calculated only from fully validated source reports.
+function compareRecoveryReports(leftRaw,rightRaw){
+  const {kind,message,data}=calculateRecoveryReportComparison(leftRaw,rightRaw);
+  return Object.freeze({kind,message,data});
+}
+function exportRecoveryReportComparison(leftRaw,rightRaw){
+  const record=calculateRecoveryReportComparison(leftRaw,rightRaw).record;
+  return record?JSON.stringify(record):null;
+}
+function comparisonRecordEqual(expected,actual){
+  if(expected===null||typeof expected!=="object")return Object.is(expected,actual);
+  if(actual===null||typeof actual!=="object"||Array.isArray(actual))return false;
+  const keys=Object.keys(expected);
+  return Object.keys(actual).length===keys.length&&keys.every(key=>Object.hasOwn(actual,key)&&comparisonRecordEqual(expected[key],actual[key]));
+}
+// This is a correspondence check, not independent proof of authenticity.
+function verifyRecoveryReportComparison(leftRaw,rightRaw,claimedRaw){
+  const {record}=calculateRecoveryReportComparison(leftRaw,rightRaw);
+  if(!record||!recoveryReportInRange(claimedRaw)||claimedRaw.trim()==="")return "unavailable";
+  let claimed;try{claimed=JSON.parse(claimedRaw);}catch{return "unavailable";}
+  // Exact 10 root members plus two 6-member observations. Original lexical
+  // integer notation and member count also exclude normalized duplicate keys.
+  if(recoveryReportSeparators(claimedRaw)!==22)return "unavailable";
+  return comparisonRecordEqual(record,claimed)?"matched":"different";
+}
+// Keep the original input text in the bundle, rather than accepting a
+// reserialized object that could mask unsupported number syntax.
+const comparisonBundleMax=73728;
+const bundleFields=Object.freeze(["schema","scope","leftReportJSON","rightReportJSON","comparisonJSON","authority","rolloutStatus"]);
+const bundleSchema="PQC06-TEST-REPORT-COMPARISON-BUNDLE-V1";
+const bundleScope="PQC06-SUPPLIED-LOCAL-TEST-BUNDLE-NOT-A-CHAIN";
+function encodeComparisonBundle(leftRaw,rightRaw,record){
+  if(!record)return null;
+  const text=JSON.stringify({schema:bundleSchema,scope:bundleScope,leftReportJSON:leftRaw,rightReportJSON:rightRaw,
+    comparisonJSON:JSON.stringify(record),authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO"});
+  return recoveryReportTextInRange(text,comparisonBundleMax)?text:null;
+}
+function exportRecoveryReportBundle(leftRaw,rightRaw){
+  const {record}=calculateRecoveryReportComparison(leftRaw,rightRaw);
+  return encodeComparisonBundle(leftRaw,rightRaw,record);
+}
+function recoveryReportBundleState(raw){
+  const result=(kind,message,data=null)=>Object.freeze({kind,message,data:data===null?null:Object.freeze(data)});
+  const invalid=()=>result("unavailable","완전하고 서로 대응하는 TEST 보고서 묶음이 필요합니다.");
+  if(!recoveryReportTextInRange(raw,comparisonBundleMax))return invalid();
+  if(raw.trim()==="")return result("empty","TEST 비교 묶음을 불러오세요.");
+  let b;try{b=JSON.parse(raw);}catch{return invalid();}
+  if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(b).length!==bundleFields.length||
+     !bundleFields.every(k=>Object.hasOwn(b,k)&&typeof b[k]==="string")||
+     recoveryReportSeparators(raw)!==bundleFields.length||b.schema!==bundleSchema||b.scope!==bundleScope||
+     b.authority!=="NO_AUTHORIZATION"||b.rolloutStatus!=="MAINNET_NO_GO")return invalid();
+  if(verifyRecoveryReportComparison(b.leftReportJSON,b.rightReportJSON,b.comparisonJSON)!=="matched")return invalid();
+  const r=JSON.parse(b.comparisonJSON);
+  return result("ready","묶음 내부의 두 TEST 보고서와 재계산 결과가 대응합니다. 기록 진위·실제 DB 상태·권한을 증명하지 않습니다.",
+    {kind:r.kind,leftStatus:r.left.status,rightStatus:r.right.status,leftVersion:String(r.left.version),rightVersion:String(r.right.version),
+    leftHash:r.left.hash,rightHash:r.right.hash,authority:"권한 없음",rollout:"MAINNET NO-GO"});
+}
+function bindRecoveryReportBundle(doc){
+  return bindLocalDataForm(doc,"reportbundle",recoveryReportBundleState,
+    {kind:"kind",leftStatus:"left-status",rightStatus:"right-status",leftVersion:"left-version",rightVersion:"right-version",
+      leftHash:"left-hash",rightHash:"right-hash",authority:"authority",rollout:"rollout"},
+    comparisonBundleMax,file=>readRecoveryReportTextFile(file,comparisonBundleMax));
+}
+function bindRecoveryReportComparison(doc){
+  const byId=id=>{const element=doc.getElementById("reportpair-"+id);if(!element)throw Error("Missing report comparison element");return element;};
+  const inputs=Object.fromEntries(reportPairSlots.map(slot=>[slot,byId(slot+"-json")]));
+  const files=Object.fromEntries(reportPairSlots.map(slot=>[slot,byId(slot+"-file")]));
+  const targets=Object.fromEntries(reportPairFields.map(key=>[key,byId(key)]));
+  const output=byId("export-json"),claimed=byId("verify-json"),verification=byId("verify-status");
+  const download=byId("export-download"),claimedFile=byId("verify-file"),bundleDownload=byId("bundle-download");
+  let claimedGeneration=0,claimedPending=false,claimedError=false;
+  const status=byId("status"),generation={left:0,right:0},pending=new Set(),errors=new Set();
+  function renderVerification(kind,message){
+    verification.dataset.state=kind;verification.textContent=message;
+  }
+  function resetVerificationDisplay(){
+    if(claimedPending)return renderVerification("loading","비교 결과 파일을 읽는 중입니다.");
+    if(claimedError)return renderVerification("unavailable","비교 결과 파일을 읽을 수 없습니다.");
+    return renderVerification("empty","공급된 비교 결과 JSON을 확인할 수 있습니다.");
+  }
+  function render(state){
+    output.value=state.record?JSON.stringify(state.record):"";
+    // A local data URL is generated only after two valid TEST records have
+    // been compared. The browser saves it only on a user's explicit click.
+    download.hidden=!state.record;
+    download.href=state.record?"data:application/json;charset=utf-8,"+encodeURIComponent(output.value):"";
+    const bundle=state.record?encodeComparisonBundle(inputs.left.value,inputs.right.value,state.record):null;
+    bundleDownload.hidden=!bundle;
+    bundleDownload.href=bundle?"data:application/json;charset=utf-8,"+encodeURIComponent(bundle):"";
+    resetVerificationDisplay();
+    status.textContent=state.message;status.dataset.state=state.kind;
+    for(const key of reportPairFields)targets[key].textContent=state.data?.[key]??"—";
+    return state;
+  }
+  function invalidate(slot){generation[slot]++;pending.delete(slot);errors.delete(slot);files[slot].value="";return generation[slot];}
+  function waiting(){
+    if(pending.size)return render(reportPairResult("loading","TEST 보고서를 읽는 중입니다."));
+    if(errors.size)return render(reportPairResult("unavailable","읽을 수 없는 TEST 보고서가 있습니다. 해당 입력을 확인하세요."));
+    return render(reportPairResult("empty","보고서를 입력하고 대조 버튼을 누르세요."));
+  }
+  function compare(){
+    if(pending.size||errors.size)return waiting();
+    return render(calculateRecoveryReportComparison(...reportPairSlots.map(slot=>inputs[slot].value)));
+  }
+  async function loadFile(slot,file){
+    const ticket=invalidate(slot);inputs[slot].value="";
+    if(!file||!Number.isInteger(file.size)||file.size<1||file.size>reportPairMax||typeof file.arrayBuffer!=="function"){
+      errors.add(slot);return waiting();
+    }
+    pending.add(slot);waiting();
+    let raw;
+    try{raw=await readRecoveryReportFile(file);}
+    catch{
+      if(ticket!==generation[slot])return;
+      pending.delete(slot);errors.add(slot);return waiting();
+    }
+    if(ticket!==generation[slot])return;
+    pending.delete(slot);
+    if(!recoveryReportInRange(raw)||raw.trim()===""){errors.add(slot);return waiting();}
+    inputs[slot].value=raw;return waiting();
+  }
+  for(const slot of reportPairSlots){
+    inputs[slot].addEventListener("input",()=>{invalidate(slot);waiting();});
+    files[slot].addEventListener("change",()=>{const chosen=files[slot].files;return loadFile(slot,chosen&&chosen.length===1?chosen[0]:null);});
+  }
+  byId("form").addEventListener("submit",e=>{e.preventDefault();return compare();});
+  function invalidateClaim(){
+    claimedGeneration++;
+    claimedPending=false;
+    claimedError=false;
+    claimedFile.value="";
+    return claimedGeneration;
+  }
+  async function loadClaimFile(file){
+    const ticket=invalidateClaim();
+    claimed.value="";
+    claimedPending=true;resetVerificationDisplay();
+    let raw;
+    try{raw=await readRecoveryReportFile(file);}
+    catch{
+      if(ticket!==claimedGeneration)return;
+      claimedPending=false;claimedError=true;resetVerificationDisplay();return;
+    }
+    if(ticket!==claimedGeneration)return;
+    claimedPending=false;
+    if(raw.trim()===""){claimedError=true;resetVerificationDisplay();return;}
+    claimed.value=raw;
+    resetVerificationDisplay(); // no implicit verification
+  }
+  claimedFile.addEventListener("change",()=>{
+    const chosen=claimedFile.files;
+    return loadClaimFile(chosen&&chosen.length===1?chosen[0]:null);
+  });
+  claimed.addEventListener("input",()=>{invalidateClaim();resetVerificationDisplay();});
+  byId("verify").addEventListener("click",()=>{
+    if(claimedPending||claimedError)return resetVerificationDisplay();
+    const kind=pending.size||errors.size?"unavailable":verifyRecoveryReportComparison(...reportPairSlots.map(slot=>inputs[slot].value),claimed.value);
+    const messages={matched:"두 공급 보고서의 재계산 결과와 일치합니다. 기록 진위·권한을 증명하지 않습니다.",different:"두 공급 보고서의 재계산 결과와 일치하지 않습니다.",unavailable:"완전한 두 TEST 보고서와 비교 결과 JSON이 필요합니다."};
+    renderVerification(kind,messages[kind]);
+  });
+  byId("clear").addEventListener("click",()=>{
+    invalidateClaim();
+    claimed.value="";
+    for(const slot of reportPairSlots){invalidate(slot);inputs[slot].value="";}
+    return render(compareRecoveryReports("",""));
+  });
+  render(compareRecoveryReports("",""));
+  return Object.freeze({compare});
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Read-only local TEST File receipt check; no network, wallet or DB.
+
+
+
+function receiptViewExact(expected,actual){
+  if(expected===null||typeof expected!=="object")return Object.is(expected,actual);
+  if(actual===null||typeof actual!=="object"||Array.isArray(actual))return false;
+  const keys=Object.keys(expected);
+  return Object.keys(actual).length===keys.length&&keys.every(k=>Object.hasOwn(actual,k)&&receiptViewExact(expected[k],actual[k]));
+}
+const requestStatusLabels=Object.freeze({DRAFT:"초안",SUBMITTED:"제출됨",IN_REVIEW:"검토 중",
+  CLOSED_NO_ACTION:"조치 없이 종료",CANCELLED:"취소됨",EXPIRED:"만료됨"});
+const comparisonKindLabels=Object.freeze({matched:"기록 일치", "same-version-different":"같은 저장 버전·다른 상태",
+  "different-version":"저장 버전 다름"});
+function recoveryReportStatusLabel(status){return requestStatusLabels[status]??"상태 확인 불가";}
+function recoveryReportComparisonLabel(kind){return comparisonKindLabels[kind]??"비교 결과 확인 불가";}
+const receiptErrorMessages=Object.freeze({
+  CRYPTO_UNAVAILABLE:"브라우저에서 로컬 SHA-256을 사용할 수 없습니다. 승인된 브라우저 환경에서 다시 열어 주세요.",
+  REPORT_FILE_INVALID:"보고서 파일을 읽을 수 없습니다. 73,728바이트 이하의 UTF-8 JSON 파일을 선택해 주세요.",
+  REPORT_CONTENT_INVALID:"TEST 보고서 묶음 형식이 맞지 않습니다. 로컬 TEST 보고서 CLI에서 생성한 묶음인지 확인해 주세요.",
+  RECEIPT_FILE_INVALID:"별도 receipt 파일을 읽을 수 없습니다. 16,384바이트 이하의 UTF-8 JSON 파일을 선택해 주세요.",
+  RECEIPT_FORMAT_INVALID:"receipt 형식이 지원되지 않습니다. 생성 당시 별도로 보관한 원본 receipt를 선택해 주세요.",
+  DIGEST_FAILED:"이 브라우저에서 SHA-256 계산에 실패했습니다. 파일을 바꾸지 말고 승인된 환경에서 다시 확인해 주세요.",
+  INTEGRITY_MISMATCH:"보고서와 별도 receipt가 일치하지 않습니다. 파일 변경 여부와 원본 receipt 짝을 확인해 주세요. 불일치 상태를 PASS로 처리하지 마세요.",
+});
+function recoveryReportReceiptErrorMessage(error){return receiptErrorMessages[error?.code]??"보고서 검증을 완료하지 못했습니다. 입력 파일과 로컬 검증 환경을 확인해 주세요.";}
+class RecoveryReportReceiptError extends Error {constructor(code){super(code);this.name="RecoveryReportReceiptError";this.code=code;}}
+async function checkRecoveryReportReceiptFiles(bundleFile,referenceFile,subtle=globalThis.crypto?.subtle){
+  if(!subtle||typeof subtle.digest!=="function")throw new RecoveryReportReceiptError("CRYPTO_UNAVAILABLE");
+  let raw;
+  try{raw=await readRecoveryReportTextFile(bundleFile,73728);}catch{throw new RecoveryReportReceiptError("REPORT_FILE_INVALID");}
+  if(recoveryReportBundleState(raw).kind!=="ready")throw new RecoveryReportReceiptError("REPORT_CONTENT_INVALID");
+  const b=JSON.parse(raw),comparison=exportRecoveryReportComparison(b.leftReportJSON,b.rightReportJSON);
+  if(comparison===null)throw new RecoveryReportReceiptError("REPORT_CONTENT_INVALID");
+  // The strict file decoder rejects BOM and malformed UTF-8. Re-encoding
+  // its text without normalization gives the exact supplied file bytes.
+  const bytes=new TextEncoder().encode(raw);
+  if(bytes.byteLength!==bundleFile.size)throw new RecoveryReportReceiptError("REPORT_FILE_INVALID");
+  let hash;
+  try{hash=new Uint8Array(await subtle.digest("SHA-256",bytes));}catch{throw new RecoveryReportReceiptError("DIGEST_FAILED");}
+  if(hash.byteLength!==32)throw new RecoveryReportReceiptError("DIGEST_FAILED");
+  const calculated={
+    schema:"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1",scope:"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN",
+    sha256:Array.from(hash,n=>n.toString(16).padStart(2,"0")).join(""),bytes:bytes.byteLength,
+    comparison:JSON.parse(comparison),authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO",
+  };
+  let reference;
+  try{reference=await readRecoveryReportTextFile(referenceFile,16384);}catch{throw new RecoveryReportReceiptError("RECEIPT_FILE_INVALID");}
+  let parsed;
+  try{parsed=JSON.parse(reference);}catch{throw new RecoveryReportReceiptError("RECEIPT_FORMAT_INVALID");}
+  if(recoveryReportSeparators(reference)!==29)throw new RecoveryReportReceiptError("RECEIPT_FORMAT_INVALID");
+  if(!receiptViewExact(calculated,parsed))throw new RecoveryReportReceiptError("INTEGRITY_MISMATCH");
+  return calculated;
+}
+
+function bindRecoveryReportReceiptView(doc){
+  const get=id=>doc.getElementById("reportreceipt-"+id);
+  const bundle=get("bundle-file"),reference=get("reference-file"),status=get("status");
+  const fields=["sha","bytes","kind","left-status","right-status","authority","rollout"];
+  let generation=0;
+  function render(kind,message,values={}){
+    status.dataset.state=kind;status.textContent=message;
+    for(const field of fields)get(field).textContent=values[field]??"—";
+  }
+  function reset(){generation++;render("empty","TEST 묶음과 별도 기준 영수증을 선택하세요.");}
+  bundle.addEventListener("change",reset);reference.addEventListener("change",reset);
+  get("clear").addEventListener("click",()=>{bundle.value="";reference.value="";reset();});
+  get("form").addEventListener("submit",async event=>{
+    event.preventDefault();const current=++generation;
+    const left=bundle.files?.[0],right=reference.files?.[0];
+    if(!left||!right){render("unavailable","두 TEST 파일을 모두 선택하세요.");return;}
+    render("loading","파일 바이트와 비교 결과를 재계산 중입니다.");
+    try{
+      const checked=await checkRecoveryReportReceiptFiles(left,right);
+      if(current!==generation)return;
+      render("ready","기준 TEST 영수증과 파일이 일치합니다. 작성자·실제 DB·복구 권한을 증명하지 않습니다.",
+        {sha:checked.sha256,bytes:String(checked.bytes),kind:recoveryReportComparisonLabel(checked.comparison.kind),
+          "left-status":recoveryReportStatusLabel(checked.comparison.left.status),"right-status":recoveryReportStatusLabel(checked.comparison.right.status),
+          authority:"권한 없음",rollout:"MAINNET NO-GO"});
+    }catch(error){
+      if(current===generation)render("unavailable",recoveryReportReceiptErrorMessage(error));
+    }
+  });
+  reset();
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Read-only local TEST batch record verification; no network or DB access.
+
+
+const batchViewMaxPairs=64,batchViewRecordMax=64*16384+4096;
+// Only fixed diagnostic categories and one-based local input positions are
+// exposed. Never propagate raw inputs, filenames, or partial receipts.
+class BatchViewFailure extends Error {
+  constructor(code,message,pair=null){super(message);this.code=code;this.pair=pair;}
+}
+function batchViewValidatePairs(bundles,references){
+  if(!Array.isArray(bundles)||!Array.isArray(references)||bundles.length<1||bundles.length>batchViewMaxPairs||bundles.length!==references.length)
+    throw new BatchViewFailure("selection","Select 1 to 64 ordered TEST pairs");
+}
+function batchViewEnsureCurrent(isCurrent){if(!isCurrent())throw new BatchViewFailure("retired","TEST batch verification retired");}
+async function calculateRecoveryReportBatch(bundles,references,subtle,isCurrent){
+  batchViewValidatePairs(bundles,references);
+  batchViewEnsureCurrent(isCurrent);
+  if(!subtle||typeof subtle.digest!=="function")throw new BatchViewFailure("crypto","Local SHA-256 unavailable");
+  const counts={matched:0,"same-version-different":0,"different-version":0},rows=[];
+  let totalBytes=0;
+  // Each pair is independently recalculated; display no partial successes.
+  for(let i=0;i<bundles.length;i++){
+    batchViewEnsureCurrent(isCurrent);
+    let receipt;
+    try{receipt=await checkRecoveryReportReceiptFiles(bundles[i],references[i],subtle);}
+    catch{batchViewEnsureCurrent(isCurrent);throw new BatchViewFailure("pair","TEST file pair verification incomplete",i+1);}
+    batchViewEnsureCurrent(isCurrent);
+    counts[receipt.comparison.kind]++;totalBytes+=receipt.bytes;rows.push({index:i+1,receipt});
+  }
+  return {schema:"PQC06-TEST-BUNDLE-BATCH-V1",scope:"PQC06-SUPPLIED-LOCAL-TEST-FILE-PAIRS-NOT-A-CHAIN",pairs:rows.length,totalBytes,counts,rows,authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO"};
+}
+async function exportRecoveryReportBatchFiles(bundles,references,subtle=globalThis.crypto?.subtle,isCurrent=()=>true){
+  const result=await calculateRecoveryReportBatch(bundles,references,subtle,isCurrent);
+  batchViewEnsureCurrent(isCurrent);
+  const raw=JSON.stringify(result);
+  if(new TextEncoder().encode(raw).byteLength>batchViewRecordMax)throw new BatchViewFailure("record-size","TEST batch record too large");
+  return raw;
+}
+async function verifyRecoveryReportBatchFiles(bundles,references,record,subtle=globalThis.crypto?.subtle,isCurrent=()=>true){
+  batchViewValidatePairs(bundles,references);
+  if(!record)throw new BatchViewFailure("selection","Select a stored TEST batch record");
+  batchViewEnsureCurrent(isCurrent);
+  let supplied;
+  try{supplied=await readRecoveryReportTextFile(record,batchViewRecordMax);}
+  catch{batchViewEnsureCurrent(isCurrent);throw new BatchViewFailure("record-read","Stored TEST batch record unavailable");}
+  batchViewEnsureCurrent(isCurrent);
+  const canonical=await exportRecoveryReportBatchFiles(bundles,references,subtle,isCurrent);
+  batchViewEnsureCurrent(isCurrent);
+  if(supplied!==canonical&&supplied!==canonical+"\n")throw new BatchViewFailure("record-mismatch","TEST batch record mismatch");
+  return JSON.parse(canonical);
+}
+function bindRecoveryReportBatchView(doc){
+  const get=id=>doc.getElementById("reportbatch-"+id);
+  const bundles=get("bundles"),references=get("references"),record=get("record"),status=get("status");
+  const download=get("download");
+  const fields=["pairs","bytes","matched","same-version-different","different-version","authority","rollout"];
+  let generation=0;
+  function render(kind,message,values={},raw=""){
+    status.dataset.state=kind;status.dataset.failure="";status.dataset.pair="";status.textContent=message;
+    for(const field of fields)get(field).textContent=values[field]??"—";
+    download.hidden=!raw;download.href=raw?"data:application/json;charset=utf-8,"+encodeURIComponent(raw):"";
+  }
+  function renderFailure(error){
+    let message="로컬 TEST 검증을 완료할 수 없습니다.",code="unavailable",pair="";
+    if(error instanceof BatchViewFailure){
+      code=error.code;
+      if(code==="pair"&&Number.isInteger(error.pair)&&error.pair>=1&&error.pair<=batchViewMaxPairs){
+        pair=String(error.pair);message=`${pair}번 쌍의 묶음과 영수증을 확인하세요. 해당 쌍의 검증을 완료하지 못했습니다.`;
+      }else if(code==="selection")message="검증할 1~64개 파일 쌍과 필요한 저장 기록을 선택하세요.";
+      else if(code==="crypto")message="이 환경에서 로컬 SHA-256을 사용할 수 없습니다.";
+      else if(code==="record-read")message="저장된 일괄 기록 파일을 읽을 수 없습니다. 파일과 형식을 확인하세요.";
+      else if(code==="record-mismatch")message="저장된 일괄 기록과 재계산한 결과가 일치하지 않습니다. 순서와 기록을 확인하세요.";
+      else if(code==="record-size")message="생성한 TEST 기록이 크기 한계를 초과했습니다.";
+    }
+    render("unavailable",message);status.dataset.failure=code;status.dataset.pair=pair;
+  }
+  // Maintain explicit ordered snapshots. Reordering changes only these local
+  // arrays; the selected File objects and underlying files are never written.
+  const selected=input=>input.files&&input.files.length<=batchViewMaxPairs?Array.from(input.files):[];
+  let bundleOrder=selected(bundles),referenceOrder=selected(references);
+  const position=get("position"),orderStatus=get("order-status");
+  function reset(message="—"){
+    generation++;render("empty","TEST 묶음과 영수증을 선택하세요. 재검증에는 저장 기록도 필요합니다.");
+    const a=bundleOrder,b=referenceOrder;
+    const length=Math.max(a.length,b.length);
+    get("order").textContent=length?Array.from({length},(_,i)=>`${i+1}. ${a[i]?.name??"—"} ↔ ${b[i]?.name??"—"}`).join("\n"):"—";
+    orderStatus.textContent=message;
+  }
+  bundles.addEventListener("change",()=>{bundleOrder=selected(bundles);position.value="1";reset();});
+  references.addEventListener("change",()=>{referenceOrder=selected(references);position.value="1";reset();});
+  record.addEventListener("change",()=>reset());
+  function move(which,delta){
+    const list=which==="bundles"?bundleOrder:referenceOrder;
+    const i=/^[1-9][0-9]*$/.test(position.value)?Number(position.value)-1:-1,next=i+delta;
+    if(!Number.isSafeInteger(i)||i<0||i>=list.length||next<0||next>=list.length){orderStatus.textContent="이동 가능한 위치를 선택하세요.";return;}
+    [list[i],list[next]]=[list[next],list[i]];
+    position.value=String(next+1);reset(`${which==="bundles"?"묶음":"영수증"} 순서를 ${i+1}번에서 ${next+1}번으로 변경했습니다.`);
+  }
+  for(const [which,prefix] of [["bundles","bundle"],["references","reference"]]){
+    get(prefix+"-up").addEventListener("click",()=>move(which,-1));
+    get(prefix+"-down").addEventListener("click",()=>move(which,1));
+  }
+  get("reset-order").addEventListener("click",()=>{bundleOrder=selected(bundles);referenceOrder=selected(references);position.value="1";reset("원래 파일 선택 순서로 되돌렸습니다.");});
+  get("clear").addEventListener("click",()=>{bundles.value="";references.value="";record.value="";bundleOrder=[];referenceOrder=[];position.value="1";reset();});
+  function summaryValues(r){return {pairs:String(r.pairs),bytes:String(r.totalBytes),matched:String(r.counts.matched),"same-version-different":String(r.counts["same-version-different"]),"different-version":String(r.counts["different-version"]),authority:"권한 없음",rollout:"MAINNET NO-GO"};}
+  async function execute(mode){
+    const current=++generation;
+    const a=bundleOrder,b=referenceOrder;
+    if(!a||!b||a.length<1||a.length>batchViewMaxPairs||a.length!==b.length||(mode==="verify"&&record.files?.length!==1)){
+      renderFailure(new BatchViewFailure("selection","Invalid TEST selection"));return;
+    }
+    const isCurrent=()=>current===generation;
+    render("loading","모든 파일 쌍을 대조하는 중입니다.");
+    try{
+      if(mode==="generate"){
+        const raw=await exportRecoveryReportBatchFiles(Array.from(a),Array.from(b),undefined,isCurrent);
+        if(!isCurrent())return;
+        render("generated","모든 파일 쌍을 대조해 새 TEST 기록을 생성했습니다. 별도 저장 기록과의 대조는 수행하지 않았습니다.",summaryValues(JSON.parse(raw)),raw);
+      }else{
+        const r=await verifyRecoveryReportBatchFiles(Array.from(a),Array.from(b),record.files[0],undefined,isCurrent);
+        if(!isCurrent())return;
+        render("ready","저장 기록과 모든 TEST 파일 쌍이 일치합니다. 실제 DB·작성자·복구 권한을 확인한 것은 아닙니다.",summaryValues(r));
+      }
+    }catch(error){if(isCurrent())renderFailure(error);}
+  }
+  get("generate").addEventListener("click",()=>execute("generate"));
+  get("form").addEventListener("submit",event=>{event.preventDefault();return execute("verify");});
+  position.value="1";reset();
+}
+
+// Copyright 2026 MMXlabs & LQC LLC
+// SPDX-License-Identifier: Apache-2.0
+// Read-only local TEST handoff verification: no network, signing or DB access.
+
+
+
+
+const restoreSetViewStates=Object.freeze(["DRAFT","SUBMITTED","IN_REVIEW","CLOSED_NO_ACTION","CANCELLED","EXPIRED"]);
+const restoreSetViewMax=2*1024*1024;
+const restoreSetReferenceMax=64*16384+4096;
+const restoreSetSummaryMax=4096;
+function restoreSetCurrent(isCurrent){
+  if(!isCurrent())throw Error("TEST restore set verification retired");
+}
+function restoreSetTextFile(text){
+  const bytes=new TextEncoder().encode(text);
+  return {size:bytes.byteLength,arrayBuffer:async()=>bytes.buffer};
+}
+async function restoreSetDigest(raw,subtle,isCurrent){
+  restoreSetCurrent(isCurrent);
+  const digest=new Uint8Array(await subtle.digest("SHA-256",new TextEncoder().encode(raw)));
+  restoreSetCurrent(isCurrent);
+  if(digest.byteLength!==32)throw Error("Invalid local digest");
+  return Array.from(digest,n=>n.toString(16).padStart(2,"0")).join("");
+}
+function restoreSetRequireCrypto(subtle,isCurrent){
+  restoreSetCurrent(isCurrent);
+  if(!subtle||typeof subtle.digest!=="function")throw Error("Local SHA-256 unavailable");
+}
+function restoreSetReportStatus(raw){
+  if(recoveryContinuityReport(raw).kind!=="ready")throw Error("Invalid TEST restore report");
+  const status=JSON.parse(raw).restored.core.request.status;
+  if(!restoreSetViewStates.includes(status))throw Error("Unknown TEST restore state");
+  return status;
+}
+async function assembleRestoreSetView(ordered,reference,subtle,isCurrent){
+  restoreSetRequireCrypto(subtle,isCurrent);
+  const ref=JSON.parse(reference);
+  if(ordered.length!==restoreSetViewStates.length||!ref||!Array.isArray(ref.rows)||ref.rows.length!==36)
+    throw Error("Invalid TEST restore set or independent reference");
+  for(const [i,raw] of ordered.entries()){
+    if(restoreSetReportStatus(raw)!==restoreSetViewStates[i])throw Error("Invalid TEST restore state");
+  }
+  const bundles=[],receipts=[];
+  for(const left of ordered)for(const right of ordered){
+    const bundle=exportRecoveryReportBundle(left,right),row=ref.rows[bundles.length];
+    if(bundle===null||!row||!row.receipt)throw Error("Invalid TEST pair");
+    const receipt=JSON.stringify(row.receipt);
+    bundles.push(restoreSetTextFile(bundle));receipts.push(restoreSetTextFile(receipt));
+  }
+  // Recalculate all file receipts using the separately supplied reference, not
+  // the embedded batch. The exact canonical comparison rejects normalized extras.
+  const batch=await exportRecoveryReportBatchFiles(bundles,receipts,subtle,isCurrent);
+  restoreSetCurrent(isCurrent);
+  if(reference!==batch&&reference!==batch+"\n")throw Error("Independent TEST batch reference mismatch");
+  const exact=JSON.stringify({schema:"PQC06-TEST-RESTORE-SET-V1",scope:"PQC06-SUPPLIED-LOCAL-TEST-RESTORE-SET-NOT-A-CHAIN",
+    reports:ordered.map((reportJSON,i)=>({status:restoreSetViewStates[i],reportJSON})),
+    batchRecordJSON:batch,authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO"});
+  const raw=exact;
+  if(new TextEncoder().encode(raw).byteLength>restoreSetViewMax)throw Error("TEST restore set too large");
+  const checked=JSON.parse(batch),sha256=await restoreSetDigest(raw,subtle,isCurrent),batchSHA256=await restoreSetDigest(batch,subtle,isCurrent);
+  restoreSetCurrent(isCurrent);
+  const summary=Object.freeze({schema:"PQC06-TEST-RESTORE-SET-CHECK-V1",scope:"PQC06-SUPPLIED-LOCAL-TEST-RESTORE-SET-NOT-A-CHAIN",
+    reports:ordered.length,pairs:checked.pairs,counts:Object.freeze(checked.counts),bytes:new TextEncoder().encode(raw).byteLength,
+    sha256,batchSHA256,authority:"NO_AUTHORIZATION",rolloutStatus:"MAINNET_NO_GO"});
+  return Object.freeze({raw,summary});
+}
+async function verifyRecoveryRestoreSetFiles(setFile,referenceFile,subtle=globalThis.crypto?.subtle,isCurrent=()=>true){
+  restoreSetRequireCrypto(subtle,isCurrent);
+  const raw=await readRecoveryReportTextFile(setFile,restoreSetViewMax);
+  restoreSetCurrent(isCurrent);
+  const reference=await readRecoveryReportTextFile(referenceFile,restoreSetReferenceMax);
+  restoreSetCurrent(isCurrent);
+  const pkg=JSON.parse(raw);
+  if(!pkg||!Array.isArray(pkg.reports)||pkg.reports.length!==restoreSetViewStates.length)
+    throw Error("Invalid TEST restore set");
+  const ordered=pkg.reports.map((item,i)=>{
+    if(!item||item.status!==restoreSetViewStates[i])throw Error("Invalid TEST restore state");
+    return item.reportJSON;
+  });
+  const result=await assembleRestoreSetView(ordered,reference,subtle,isCurrent);
+  restoreSetCurrent(isCurrent);
+  if(raw!==result.raw)throw Error("Noncanonical TEST restore set");
+  return result.summary;
+}
+async function exportRecoveryRestoreSetFiles(reportFiles,referenceFile,subtle=globalThis.crypto?.subtle,isCurrent=()=>true){
+  restoreSetRequireCrypto(subtle,isCurrent);
+  if(!Array.isArray(reportFiles)||reportFiles.length!==restoreSetViewStates.length)
+    throw Error("Select exactly six TEST reports");
+  const selected=Array.from(reportFiles),byState=new Map();
+  const reference=await readRecoveryReportTextFile(referenceFile,restoreSetReferenceMax);
+  restoreSetCurrent(isCurrent);
+  for(const file of selected){
+    restoreSetCurrent(isCurrent);
+    const raw=await readRecoveryReportTextFile(file,16384);
+    restoreSetCurrent(isCurrent);
+    const state=restoreSetReportStatus(raw);
+    if(byState.has(state))throw Error("Duplicate TEST restore state");
+    byState.set(state,raw);
+  }
+  const ordered=restoreSetViewStates.map(state=>byState.get(state));
+  return assembleRestoreSetView(ordered,reference,subtle,isCurrent);
+}
+// Compare only against a newly recomputed summary. The stored summary is not
+// evidence of DB origin or authority, and never replaces the batch reference.
+async function checkStoredRestoreSetSummary(summary,summaryFile,isCurrent){
+  restoreSetCurrent(isCurrent);
+  const stored=await readRecoveryReportTextFile(summaryFile,restoreSetSummaryMax);
+  restoreSetCurrent(isCurrent);
+  const canonical=JSON.stringify(summary);
+  if(stored!==canonical&&stored!==canonical+"\n")throw Error("Stored TEST verification summary mismatch");
+  return summary;
+}
+async function verifyRecoveryRestoreSetSummaryFiles(setFile,referenceFile,summaryFile,subtle=globalThis.crypto?.subtle,isCurrent=()=>true){
+  restoreSetRequireCrypto(subtle,isCurrent);
+  if(!summaryFile)throw Error("Stored TEST verification summary required");
+  const summary=await verifyRecoveryRestoreSetFiles(setFile,referenceFile,subtle,isCurrent);
+  return checkStoredRestoreSetSummary(summary,summaryFile,isCurrent);
+}
+function bindRecoveryRestoreSetView(doc){
+  const get=id=>doc.getElementById("restoreset-"+id);
+  const input=get("file"),reference=get("reference"),status=get("status");
+  const reports=get("report-files"),download=get("download"),stored=get("stored-summary"),summaryDownload=get("summary-download");
+  const fields=["reports","pairs","bytes","matched","same-version-different","different-version","sha","batch-sha","authority","rollout","summary-match"];
+  let generation=0;
+  function render(kind,message,values={},raw="",summaryRaw=""){
+    status.dataset.state=kind;status.textContent=message;
+    for(const key of fields)get(key).textContent=values[key]??"—";
+    download.hidden=!raw;download.href=raw?"data:application/json;charset=utf-8,"+encodeURIComponent(raw):"";
+    summaryDownload.hidden=!summaryRaw;summaryDownload.href=summaryRaw?"data:application/json;charset=utf-8,"+encodeURIComponent(summaryRaw):"";
+  }
+  function reset(){generation++;render("empty","별도 배치 기준과 인계 파일 또는 복원 보고서 6개를 선택하세요.");}
+  for(const el of [input,reference,reports,stored])el.addEventListener("change",reset);
+  get("clear").addEventListener("click",()=>{input.value="";reference.value="";reports.value="";stored.value="";reset();});
+  function values(result,compared){
+    return {reports:String(result.reports),pairs:String(result.pairs),bytes:String(result.bytes),
+      matched:String(result.counts.matched),"same-version-different":String(result.counts["same-version-different"]),
+      "different-version":String(result.counts["different-version"]),sha:result.sha256,"batch-sha":result.batchSHA256,
+      authority:"권한 없음",rollout:"MAINNET NO-GO","summary-match":compared?"일치":"미선택"};
+  }
+  async function execute(mode){
+    const current=++generation,isCurrent=()=>current===generation;
+    if(reference.files?.length!==1||(mode==="generate"?reports.files?.length!==6:input.files?.length!==1)){
+      render("unavailable","별도 기준과 필요한 TEST 파일을 선택하세요.");return;
+    }
+    const summaryFile=stored.files?.length===1?stored.files[0]:null;
+    if((stored.files?.length??0)>1){render("unavailable","저장 기록은 한 개만 선택하세요.");return;}
+    render("loading","6개 복원 기록과 36개 비교를 다시 계산하는 중입니다.");
+    try{
+      if(mode==="generate"){
+        const result=await exportRecoveryRestoreSetFiles(Array.from(reports.files),reference.files[0],undefined,isCurrent);
+        if(summaryFile)await checkStoredRestoreSetSummary(result.summary,summaryFile,isCurrent);
+        if(!isCurrent())return;
+        render("generated","별도 기준과 일치하는 TEST 인계 파일을 생성했습니다. 실제 DB의 진위·작성자·복구 권한을 증명하지 않습니다.",values(result.summary,!!summaryFile),result.raw,JSON.stringify(result.summary)+"\n");
+      }else{
+        const result=summaryFile?await verifyRecoveryRestoreSetSummaryFiles(input.files[0],reference.files[0],summaryFile,undefined,isCurrent):await verifyRecoveryRestoreSetFiles(input.files[0],reference.files[0],undefined,isCurrent);
+        if(!isCurrent())return;
+        render("ready","별도 기준과 모든 TEST 기록이 일치합니다. 실제 DB의 진위·작성자·복구 권한을 증명하지 않습니다.",values(result,!!summaryFile),"",JSON.stringify(result)+"\n");
+      }
+    }catch{if(isCurrent())render("unavailable","TEST 인계 파일과 별도 기준을 검증할 수 없습니다. 파일 및 형식을 확인하세요.");}
+  }
+  get("generate").addEventListener("click",()=>execute("generate"));
+  get("form").addEventListener("submit",event=>{event.preventDefault();return execute("verify");});
+  reset();
+}
+
+const samples = {"normal":{"schema":"PQC06-TEST-PREVIEW-DISPLAY-V1","scope":"PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN","height":"23","version":"1","registrationSequence":"1","disposition":"PREVIEW_ONLY"},"large":{"schema":"PQC06-TEST-PREVIEW-DISPLAY-V1","scope":"PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN","height":"9223372036854775807","version":"18446744073709551614","registrationSequence":"18446744073709551613","disposition":"PREVIEW_ONLY"}};
+const controller = bindPreviewForm(document);
+document.getElementById('sample-normal').addEventListener('click',()=>controller.load(JSON.stringify(samples.normal,null,2)));
+document.getElementById('sample-large').addEventListener('click',()=>controller.load(JSON.stringify(samples.large,null,2)));
+const observationSamples = {"registered":{"schema":"PQC06-SYNTHETIC-WALLET-OBSERVATION-V1","scope":"PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN","fixtureHeight":"9007199254740993","registered":true,"version":"9007199254740995","registrationSequence":"9007199254740997","consistency":"MATCHED_READS_ONLY","rolloutStatus":"MAINNET_NO_GO"},"unregistered":{"schema":"PQC06-SYNTHETIC-WALLET-OBSERVATION-V1","scope":"PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN","fixtureHeight":"9007199254740993","registered":false,"version":"0","registrationSequence":"0","consistency":"MATCHED_READS_ONLY","rolloutStatus":"MAINNET_NO_GO"}};
+const observationController = bindWalletObservationForm(document);
+document.getElementById('sample-registered').addEventListener('click',()=>observationController.load(JSON.stringify(observationSamples.registered,null,2)));
+document.getElementById('sample-unregistered').addEventListener('click',()=>observationController.load(JSON.stringify(observationSamples.unregistered,null,2)));
+const persistentController = bindPersistentObservationForm(document);
+const persistentSample = "{\n  \"scope\": \"PQC06-EMPTY-PERSISTENT-TEST-FIXTURE-NOT-A-CHAIN\",\n  \"rolloutStatus\": \"MAINNET_NO_GO\",\n  \"storageVersion\": 1,\n  \"commitHash\": \"f9a5c389207247e83162c19f1670cd9faab1c99608d421c19f0c078ebbd238e0\",\n  \"registered\": false,\n  \"version\": 0,\n  \"registrationSequence\": 0\n}\n";
+document.getElementById('sample-persistent').addEventListener('click',()=>persistentController.load(persistentSample));
+const compareController = bindPersistentComparison(document);
+const persistentOriginal = "{\n  \"scope\": \"PQC06-EMPTY-PERSISTENT-TEST-FIXTURE-NOT-A-CHAIN\",\n  \"rolloutStatus\": \"MAINNET_NO_GO\",\n  \"storageVersion\": 1,\n  \"commitHash\": \"f9a5c389207247e83162c19f1670cd9faab1c99608d421c19f0c078ebbd238e0\",\n  \"registered\": false,\n  \"version\": 0,\n  \"registrationSequence\": 0\n}\n";
+document.getElementById('sample-compare').addEventListener('click',()=>compareController.loadPair(persistentOriginal,persistentSample));
+const nativeController = bindNativeTestAmountForm(document);
+const nativeSample = "{\"scope\":\"OFFLINE_DISPLAY_ONLY\",\"profile\":\"test\",\"rolloutStatus\":\"MAINNET_NO_GO\",\"cosmosChainId\":\"lqc-devnet-test-1\",\"evmChainId\":917001,\"display\":{\"baseUnits\":\"1234567890123456789\",\"baseDenom\":\"atest\",\"amount\":\"1.234567890123456789\",\"symbol\":\"TEST\",\"decimals\":18}}\n";
+document.getElementById('sample-native').addEventListener('click',()=>nativeController.load(nativeSample));
+const continuityController = bindContinuityForm(document);
+const continuityRecords = "[\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 1,\n    \"commitHash\": \"b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a\",\n    \"marker\": \"checkpoint-1\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 1,\n    \"commitHash\": \"b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a\",\n    \"marker\": \"checkpoint-1\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 2,\n    \"commitHash\": \"529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47\",\n    \"marker\": \"checkpoint-2\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 2,\n    \"commitHash\": \"529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47\",\n    \"marker\": \"checkpoint-2\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 3,\n    \"commitHash\": \"e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35\",\n    \"marker\": \"checkpoint-3\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 3,\n    \"commitHash\": \"e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35\",\n    \"marker\": \"checkpoint-3\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  }\n]\n";
+document.getElementById('sample-continuity').addEventListener('click',()=>continuityController.load(continuityRecords));
+const replayController = bindArchivedReplayForm(document);
+const archivedReplayRecords = "{\n  \"create\": {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 1,\n    \"commitHash\": \"b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a\",\n    \"marker\": \"checkpoint-1\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  \"advance-two\": {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 2,\n    \"commitHash\": \"529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47\",\n    \"marker\": \"checkpoint-2\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  \"advance-three\": {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 3,\n    \"commitHash\": \"e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35\",\n    \"marker\": \"checkpoint-3\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  },\n  \"reopen-final\": {\n    \"scope\": \"PQC06-INERT-PERSISTENT-CONTINUITY-TEST-NOT-A-CHAIN\",\n    \"rolloutStatus\": \"MAINNET_NO_GO\",\n    \"storageVersion\": 3,\n    \"commitHash\": \"e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35\",\n    \"marker\": \"checkpoint-3\",\n    \"registered\": false,\n    \"version\": 0,\n    \"registrationSequence\": 0\n  }\n}\n";
+document.getElementById('sample-replay').addEventListener('click',()=>replayController.loadPair(continuityRecords,archivedReplayRecords));
+const localWalletController = bindLocalWalletState(document);
+const localWalletSample = "{\"scope\":\"PQC06-LOCAL-EMPTY-STORE-NOT-A-CHAIN\",\"rolloutStatus\":\"MAINNET_NO_GO\",\"storageVersion\":\"1\",\"registered\":false,\"disposition\":\"UNREGISTERED_OBSERVATION_ONLY\"}\n";
+document.getElementById('sample-localwallet').addEventListener('click',()=>localWalletController.load(localWalletSample));
+const requestStateController = bindRecoveryRequestState(document);
+const requestStateSamples = [{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"DRAFT","revision":0,"tick":0,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"SUBMITTED","revision":1,"tick":1,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"IN_REVIEW","revision":2,"tick":2,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"CLOSED_NO_ACTION","revision":3,"tick":3,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"CANCELLED","revision":2,"tick":2,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"EXPIRED","revision":3,"tick":5,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"}];
+const requestStateSDKOutputs = [{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":1,"commitHash":"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"DRAFT","revision":0,"tick":0,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":1,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"},{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":2,"commitHash":"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"SUBMITTED","revision":1,"tick":1,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":2,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"},{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":3,"commitHash":"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"IN_REVIEW","revision":2,"tick":2,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":3,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"},{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":4,"commitHash":"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"CLOSED_NO_ACTION","revision":3,"tick":3,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":4,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"},{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":4,"commitHash":"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"CANCELLED","revision":3,"tick":3,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":4,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"},{"core":{"scope":"PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN","storageVersion":4,"commitHash":"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6","request":{"schema":"PQC06-TEST-REQUEST-STATE-V1","scope":"PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN","requestId":"fixture-request-0001","status":"EXPIRED","revision":3,"tick":5,"expiryTick":5,"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"authority":"NO_AUTHORIZATION","rolloutStatus":"MAINNET_NO_GO"},"walletRegistered":false,"walletStorageVersion":4,"relationship":"SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"}];
+document.getElementById('sample-requeststate').addEventListener('click',()=>requestStateController.load(JSON.stringify(requestStateSDKOutputs[2])));
+bindRecoveryDiagnostic(document);
+bindRecoveryConsistency(document);
+bindRecoveryContinuityReport(document);
+bindRecoveryReportComparison(document);
+bindRecoveryReportBundle(document);
+bindRecoveryReportReceiptView(document);
+bindRecoveryReportBatchView(document);
+bindRecoveryRestoreSetView(document);
+</script></body></html>

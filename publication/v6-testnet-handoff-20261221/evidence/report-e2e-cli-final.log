@@ -1,0 +1,4 @@
+=== RUN   TestPQCContinuityReportCLIValidatesAndPrintsCoreExport
+--- PASS: TestPQCContinuityReportCLIValidatesAndPrintsCoreExport (0.01s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	0.100s

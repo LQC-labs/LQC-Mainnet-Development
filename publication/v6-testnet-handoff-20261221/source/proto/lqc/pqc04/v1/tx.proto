@@ -1,0 +1,25 @@
+syntax = "proto3";
+package lqc.pqc04.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc04lab;pqc04";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+  rpc RegisterReadiness(MsgRegisterReadiness) returns (MsgRegisterReadinessResponse);
+}
+
+message ReadinessProof {
+  bytes validator = 1;
+  bytes ed25519_signature = 2;
+  bytes ml_dsa_signature = 3;
+}
+
+message MsgRegisterReadiness {
+  option (cosmos.msg.v1.signer) = "submitter";
+  string submitter = 1;
+  repeated ReadinessProof proofs = 2;
+}
+
+message MsgRegisterReadinessResponse {}

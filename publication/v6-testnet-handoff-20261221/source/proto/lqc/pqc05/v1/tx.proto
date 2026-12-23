@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package lqc.pqc05.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc05lab;pqc05";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+  rpc RegisterWalletKey(MsgRegisterWalletKey) returns (MsgRegisterWalletKeyResponse);
+  rpc RotateWalletKey(MsgRotateWalletKey) returns (MsgRotateWalletKeyResponse);
+}
+
+message MsgRegisterWalletKey {
+  option (cosmos.msg.v1.signer) = "submitter";
+  string submitter = 1;
+  uint64 sequence = 2;
+  uint64 expiry_height = 3;
+  bytes new_quantum_key = 4;
+  bytes classical_public_key = 5;
+  bytes classical_signature = 6;
+  bytes quantum_signature = 7;
+}
+
+message MsgRegisterWalletKeyResponse {}
+
+message MsgRotateWalletKey {
+  option (cosmos.msg.v1.signer) = "submitter";
+  string submitter = 1;
+  uint64 sequence = 2;
+  uint64 expiry_height = 3;
+  bytes new_quantum_key = 4;
+  uint64 current_key_version = 5;
+  bytes current_quantum_signature = 6;
+  bytes new_quantum_signature = 7;
+}
+
+message MsgRotateWalletKeyResponse {}

@@ -1,0 +1,39 @@
+{
+  "scope": "local TEST only; Node client parser consuming live Core/PQC SDK envelope",
+  "node": "v22.16.0",
+  "input_bytes": 606,
+  "results": [
+    {
+      "count": 1,
+      "mean_ms": 0.5784599999999998,
+      "max_ms": 0.5784599999999998,
+      "p95_ms": 0.5784599999999998,
+      "heap_used_delta_bytes": 35504,
+      "rss_bytes": 47124480
+    },
+    {
+      "count": 100,
+      "mean_ms": 0.04608402999999989,
+      "max_ms": 0.6906099999999995,
+      "p95_ms": 0.07402599999999637,
+      "heap_used_delta_bytes": 421376,
+      "rss_bytes": 54464512
+    },
+    {
+      "count": 1000,
+      "mean_ms": 0.025201520999999852,
+      "max_ms": 0.5416689999999988,
+      "p95_ms": 0.030683999999993716,
+      "heap_used_delta_bytes": -653872,
+      "rss_bytes": 55513088
+    },
+    {
+      "count": 10000,
+      "mean_ms": 0.022335490799999906,
+      "max_ms": 0.34213099999999486,
+      "p95_ms": 0.028949000000011438,
+      "heap_used_delta_bytes": 90208,
+      "rss_bytes": 58806272
+    }
+  ]
+}

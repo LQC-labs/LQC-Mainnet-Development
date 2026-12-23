@@ -1,0 +1,14 @@
+=== RUN   TestSyntheticMultiValidatorBlockHashRestoreContinuity
+    multi_validator_block_continuity_test.go:105: four independent TEST DBs match across heights 2-4; mid-height 2 backup+restore replay matches; blocks=3 final_app_hash=aec37ccb1af16baae08f6bf12dc0539ece6ad360ecb0e503af050dfb1b84b010 final_version=4 validators=4 no_network_consensus=true
+--- PASS: TestSyntheticMultiValidatorBlockHashRestoreContinuity (8.01s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	8.306s
+=== RUN   TestPQC06CommittedBlockRestorePreviewContinuity
+    pqc06_core_native_integration_test.go:165: create persistent Core/PQC TEST state: exit status 1
+        --- FAIL: TestPQC06CommittedBlockRestorePreviewContinuityChild (0.64s)
+            pqc06_core_native_integration_test.go:282: PQC SDK committed-state preview: err=wallet key query response does not match the expected TEST scope calls=1
+        FAIL
+--- FAIL: TestPQC06CommittedBlockRestorePreviewContinuity (0.91s)
+FAIL
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	1.187s
+FAIL

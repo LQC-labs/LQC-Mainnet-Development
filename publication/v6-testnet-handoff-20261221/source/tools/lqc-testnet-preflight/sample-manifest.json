@@ -1,0 +1,103 @@
+{
+  "schema": "LQC-LOCAL-TESTNET-PREFLIGHT-V1",
+  "scope": "LOCAL_TEST_NO_NODE_START_NO_STORAGE_WRITE",
+  "chain_id": "lqc-devnet-test-1",
+  "network": {
+    "cosmos_chain_id": "lqc-devnet-test-1",
+    "evm_chain_id": 917001,
+    "bech32_prefix": "lqctest",
+    "base_denom": "atest"
+  },
+  "storage": {
+    "primary": {
+      "mount_point": "/mnt/r2-primary",
+      "expected_source": null,
+      "min_free_bytes": 107374182400,
+      "data_root": "lqc/test/data"
+    },
+    "recovery": {
+      "mount_point": "/mnt/r2-recovery",
+      "expected_source": null,
+      "min_free_bytes": 107374182400,
+      "backup_root": "lqc/test/backup"
+    }
+  },
+  "nodes": [
+    {
+      "moniker": "validator-a",
+      "node_id": "1111111111111111111111111111111111111111",
+      "p2p_listen": "tcp://127.0.0.1:27656",
+      "rpc_listen": "tcp://127.0.0.1:27657",
+      "data_relpath": "node-a",
+      "persistent_peers": [
+        "2222222222222222222222222222222222222222@127.0.0.1:27666",
+        "3333333333333333333333333333333333333333@127.0.0.1:27676",
+        "4444444444444444444444444444444444444444@127.0.0.1:27686"
+      ],
+      "validator_index": 0,
+      "validator_id": "synthetic-test-validator-00",
+      "validator_operator_address": "lqctestvaloper1qslfms3vug8ycrvqfzte9rghpd6e56873zmnhg",
+      "consensus_public_key_sha256": "043e9dc22ce20e4c0d804897928d170b759a68fef8ec87104b20b4d3841b0a50",
+      "voting_power": 1,
+      "genesis_sha256": "a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57"
+    },
+    {
+      "moniker": "validator-b",
+      "node_id": "2222222222222222222222222222222222222222",
+      "p2p_listen": "tcp://127.0.0.1:27666",
+      "rpc_listen": "tcp://127.0.0.1:27667",
+      "data_relpath": "node-b",
+      "persistent_peers": [
+        "1111111111111111111111111111111111111111@127.0.0.1:27656",
+        "3333333333333333333333333333333333333333@127.0.0.1:27676",
+        "4444444444444444444444444444444444444444@127.0.0.1:27686"
+      ],
+      "validator_index": 1,
+      "validator_id": "synthetic-test-validator-01",
+      "validator_operator_address": "lqctestvaloper1zv4w009a8f3hqnvn3ynu9htalklr0suvyefjf3",
+      "consensus_public_key_sha256": "132ae7bcbd3a63704d938927c2dd7dfdbe37c38cb2579a63d15d6261aea2dbc3",
+      "voting_power": 1,
+      "genesis_sha256": "a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57"
+    },
+    {
+      "moniker": "validator-c",
+      "node_id": "3333333333333333333333333333333333333333",
+      "p2p_listen": "tcp://127.0.0.1:27676",
+      "rpc_listen": "tcp://127.0.0.1:27677",
+      "data_relpath": "node-c",
+      "persistent_peers": [
+        "1111111111111111111111111111111111111111@127.0.0.1:27656",
+        "2222222222222222222222222222222222222222@127.0.0.1:27666",
+        "4444444444444444444444444444444444444444@127.0.0.1:27686"
+      ],
+      "validator_index": 2,
+      "validator_id": "synthetic-test-validator-02",
+      "validator_operator_address": "lqctestvaloper19fwuk2jt6854lwehfvd93e0wlsj3xdr5ftp8kt",
+      "consensus_public_key_sha256": "2a5dcb2a4bd1e95fbb374b1a58e5eefc2513347458e7949f29446ea870f63c39",
+      "voting_power": 1,
+      "genesis_sha256": "a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57"
+    },
+    {
+      "moniker": "validator-d",
+      "node_id": "4444444444444444444444444444444444444444",
+      "p2p_listen": "tcp://127.0.0.1:27686",
+      "rpc_listen": "tcp://127.0.0.1:27687",
+      "data_relpath": "node-d",
+      "persistent_peers": [
+        "1111111111111111111111111111111111111111@127.0.0.1:27656",
+        "2222222222222222222222222222222222222222@127.0.0.1:27666",
+        "3333333333333333333333333333333333333333@127.0.0.1:27676"
+      ],
+      "validator_index": 3,
+      "validator_id": "synthetic-test-validator-03",
+      "validator_operator_address": "lqctestvaloper1seeyztmaqz54p2q47rgr824t0r84hta5weupun",
+      "consensus_public_key_sha256": "8672412f7d00a950a815f0d033aaab78cf5bafb4e55ad07630c9519f48f794fb",
+      "voting_power": 1,
+      "genesis_sha256": "a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57"
+    }
+  ],
+  "genesis_binding": {
+    "sha256": "a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57",
+    "validator_count": 4
+  }
+}

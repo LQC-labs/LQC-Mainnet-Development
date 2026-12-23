@@ -1,0 +1,8 @@
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+=== RUN   TestWalletRotationPairProposalInternalNoListener
+--- PASS: TestWalletRotationPairProposalInternalNoListener (0.00s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app	0.091s

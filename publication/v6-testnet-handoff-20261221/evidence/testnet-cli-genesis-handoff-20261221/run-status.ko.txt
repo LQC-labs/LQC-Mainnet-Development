@@ -1,0 +1,12 @@
+Go 1.25.9 change-package suite: PASS (genesis and cmd/lqcd; exit 0)
+go vet changed packages: PASS (genesis and cmd/lqcd; exit 0)
+Built TEST CLI: PASS
+lqcd genesis multi-validator-test create: PASS
+lqcd genesis multi-validator-test validate: PASS
+CLI output SHA-256: a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57
+Fixed preflight Genesis SHA-256: a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57
+Unified four-validator preflight: TESTNET_GENESIS_BOUND_STATIC
+Handoff readiness: READY_FOR_APPROVED_SERVER_VALIDATION
+No node start, storage write, operational signature, or real R2 evidence.
+Two independent offline cold-cache Core CLI builds: PASS, byte-identical
+Reproducible CLI SHA-256: 796df4350525ca1c0002fdd43946c3692f74a1c3afd22db9cc3fa81931c81db9

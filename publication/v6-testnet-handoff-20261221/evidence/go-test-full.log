@@ -1,0 +1,63 @@
+--- FAIL: TestPQC05WalletSDKCometIndexedRotation (0.75s)
+    --- FAIL: TestPQC05WalletSDKCometIndexedRotation/comet-index-rotation (0.46s)
+        qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+                qshield_wallet_enrollment_test.go:291: 
+                    	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_comet_index_test.go:175
+                    	            				/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:291
+                    	Error:      	Received unexpected error:
+                    	            	listen tcp 127.0.0.1:0: socket: operation not permitted
+                    	Test:       	TestPQC05SDKEnrollmentWorker
+            --- FAIL: TestPQC05SDKEnrollmentWorker (0.29s)
+            FAIL
+        qshield_wallet_enrollment_test.go:224: 
+            	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:224
+            	Error:      	Received unexpected error:
+            	            	exit status 1
+            	Test:       	TestPQC05WalletSDKCometIndexedRotation/comet-index-rotation
+--- FAIL: TestPQC05WalletSDKCometIndexedCompetingRotations (1.40s)
+    --- FAIL: TestPQC05WalletSDKCometIndexedCompetingRotations/alternate-first (0.72s)
+        --- FAIL: TestPQC05WalletSDKCometIndexedCompetingRotations/alternate-first/comet-index-rotation (0.41s)
+            qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+                    qshield_wallet_enrollment_test.go:291: 
+                        	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_comet_index_test.go:175
+                        	            				/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:291
+                        	Error:      	Received unexpected error:
+                        	            	listen tcp 127.0.0.1:0: socket: operation not permitted
+                        	Test:       	TestPQC05SDKEnrollmentWorker
+                --- FAIL: TestPQC05SDKEnrollmentWorker (0.29s)
+                FAIL
+            qshield_wallet_enrollment_test.go:224: 
+                	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:224
+                	Error:      	Received unexpected error:
+                	            	exit status 1
+                	Test:       	TestPQC05WalletSDKCometIndexedCompetingRotations/alternate-first/comet-index-rotation
+    --- FAIL: TestPQC05WalletSDKCometIndexedCompetingRotations/third-first (0.68s)
+        --- FAIL: TestPQC05WalletSDKCometIndexedCompetingRotations/third-first/comet-index-rotation (0.38s)
+            qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+                    qshield_wallet_enrollment_test.go:291: 
+                        	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_comet_index_test.go:175
+                        	            				/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:291
+                        	Error:      	Received unexpected error:
+                        	            	listen tcp 127.0.0.1:0: socket: operation not permitted
+                        	Test:       	TestPQC05SDKEnrollmentWorker
+                --- FAIL: TestPQC05SDKEnrollmentWorker (0.26s)
+                FAIL
+            qshield_wallet_enrollment_test.go:224: 
+                	Error Trace:	/home/user/lqc-work/active-mainnet-pqc-integration-20261220/v6-perf-candidate-20261220/source/app/qshield_wallet_enrollment_test.go:224
+                	Error:      	Received unexpected error:
+                	            	exit status 1
+                	Test:       	TestPQC05WalletSDKCometIndexedCompetingRotations/third-first/comet-index-rotation
+FAIL
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/app	42.292s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc05lab	(cached)
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc06fixture	(cached)
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	(cached)
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/chain/config	(cached)
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	(cached)
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	(cached)
+--- FAIL: TestRPCTransportLimitsAndCancellation (0.00s)
+    evmrpc_expansion_test.go:87: listen tcp4 127.0.0.1:0: socket: operation not permitted
+FAIL
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/node	12.905s
+?   	github.com/LQC-labs/LQC-Mainnet-Development/qshield	[no test files]
+FAIL

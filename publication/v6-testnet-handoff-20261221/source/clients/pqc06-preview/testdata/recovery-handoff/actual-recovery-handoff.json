@@ -1,0 +1,50 @@
+{
+  "schema": "PQC06-LOCAL-RECOVERY-HANDOFF-V1",
+  "scope": "PQC06-ARCHIVED-REPLAY-RECORD-HANDOFF-NOT-A-CHAIN",
+  "rolloutStatus": "MAINNET_NO_GO",
+  "recordStatus": "MATCHED_RECORD_VALUES_ONLY",
+  "authority": "NO_AUTHORIZATION",
+  "source": {
+    "continuity": {
+      "sha256": "3c99cb2c86805a826e518bb64e82e7e637d464afdd6beed77edfb7324ac64dc7",
+      "bytes": 1971,
+      "records": 6
+    },
+    "archivedReplay": {
+      "sha256": "039636d56f72fef3a57eb8000e9a85d05b0f4870e6420051a4b84e64055ee4b3",
+      "bytes": 1373,
+      "records": 4
+    }
+  },
+  "recordedWalletState": {
+    "registered": false,
+    "keyVersion": "0",
+    "registrationSequence": "0"
+  },
+  "rows": [
+    {
+      "step": "create",
+      "storageVersion": 1,
+      "continuityHash": "b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a",
+      "reopenHash": "b855a2667b4b4cfa60cd126a4e22b8edb09fb9f24e32cee1f7689ebca813743a"
+    },
+    {
+      "step": "advance-two",
+      "storageVersion": 2,
+      "continuityHash": "529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47",
+      "reopenHash": "529f11e604d571cfb6cb749462ed9231a7d349a0e6a726b584d55b643431db47"
+    },
+    {
+      "step": "advance-three",
+      "storageVersion": 3,
+      "continuityHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35",
+      "reopenHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35"
+    },
+    {
+      "step": "reopen-final",
+      "storageVersion": 3,
+      "continuityHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35",
+      "reopenHash": "e17645a9d4c8305a8590c365e63fe98049997ebc2fb6c3385af276e399f10a35"
+    }
+  ]
+}

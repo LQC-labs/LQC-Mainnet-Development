@@ -1,0 +1,63 @@
+[개발 마스터계획] (xl/worksheets/sheet1.xml)
+A1=고정 ID | B1=단계 | C1=작업명 | D1=상태 | E1=PASS 인정(1/0) | F1=증거·차단 사유 | G1=PR/커밋/CI 링크 | H1=담당·검토자 | I1=적용 범위
+A2=01.01 | B2=기획·기준 | C2=기존 백서·Flow 요구사항 기준 고정 | D2=REVIEW | E2=0 | I2=정식망/공통
+A3=01.02 | B3=기획·기준 | C3=메인넷 아키텍처·모듈 경계 정의 | D3=REVIEW | E3=0 | I3=정식망/공통
+A4=01.03 | B4=기획·기준 | C4=정식 메인넷 체인 ID·denom·토큰 정책 승인 | D4=NOT STARTED | E4=0 | I4=정식망/공통
+A5=01.04 | B5=기획·기준 | C5=토큰 배분·거버넌스·운영 정책 검토 | D5=NOT STARTED | E5=0 | I5=정식망/공통
+A6=02.01 | B6=코어·설정 | C6=Cosmos EVM/SDK/CometBFT 버전 고정 | D6=EVIDENCE REPORTED | E6=0 | F6=Codex 보고/저장소 증거 재대조 필요 | I6=개발망
+A7=02.02 | B7=코어·설정 | C7=개발망 chain config·잘못된 설정 거부 | D7=EVIDENCE REPORTED | E7=0 | F7=Codex 보고/저장소 증거 재대조 필요 | I7=개발망
+A8=02.03 | B8=코어·설정 | C8=앱·CLI 빌드·도움말 검증 | D8=EVIDENCE REPORTED | E8=0 | F8=Codex 보고/저장소 증거 재대조 필요 | I8=개발망
+A9=02.04 | B9=코어·설정 | C9=Flow 체인·주소·단위 호환 기준 | D9=REVIEW | E9=0 | I9=개발망
+A10=03.01 | B10=Genesis·검증자 | C10=개발망 Genesis 생성·검증 | D10=EVIDENCE REPORTED | E10=0 | F10=Codex 보고/저장소 증거 재대조 필요 | I10=개발망
+A11=03.02 | B11=Genesis·검증자 | C11=개발망 단일 검증자·gentx | D11=EVIDENCE REPORTED | E11=0 | F11=Codex 보고/저장소 증거 재대조 필요 | I11=개발망
+A12=03.03 | B12=Genesis·검증자 | C12=개발망 블록 10+·재시작·상태 보존 | D12=EVIDENCE REPORTED | E12=0 | F12=Codex 보고/저장소 증거 재대조 필요 | I12=개발망
+A13=03.04 | B13=Genesis·검증자 | C13=정식 메인넷 Genesis 파일·해시 확정 | D13=NOT STARTED | E13=0 | I13=정식망/공통
+A14=03.05 | B14=Genesis·검증자 | C14=정식 검증자 키·권한·초기 voting power | D14=NOT STARTED | E14=0 | I14=정식망/공통
+A15=04.01 | B15=EVM·노드 | C15=eth_chainId·블록·잔액·nonce 조회 | D15=EVIDENCE REPORTED | E15=0 | F15=Codex 보고/저장소 증거 재대조 필요 | I15=개발망
+A16=04.02 | B16=EVM·노드 | C16=EVM 전송·배포·호출·영수증 | D16=REVIEW | E16=0 | I16=개발망
+A17=04.03 | B17=EVM·노드 | C17=RPC 재시작 연속성·timeout 방어 | D17=EVIDENCE REPORTED | E17=0 | F17=Codex 보고/저장소 증거 재대조 필요 | I17=개발망
+A18=04.04 | B18=EVM·노드 | C18=Linux CI·전체 회귀·go vet | D18=EVIDENCE REPORTED | E18=0 | F18=Codex 보고/저장소 증거 재대조 필요 | I18=개발망
+A19=05.01 | B19=Flow·Stage 7 | C19=MetaMask·Flow 연결·해제 | D19=EVIDENCE REPORTED | E19=0 | F19=Codex 보고/저장소 증거 재대조 필요 | I19=개발망
+A20=05.02 | B20=Flow·Stage 7 | C20=Vault 과거 배포 증거 보존 | D20=EVIDENCE REPORTED | E20=0 | F20=Codex 보고/저장소 증거 재대조 필요 | I20=개발망
+A21=05.03 | B21=Flow·Stage 7 | C21=917001 배포 하네스·manifest 오프라인 테스트 | D21=EVIDENCE REPORTED | E21=0 | F21=Codex 보고/저장소 증거 재대조 필요 | I21=개발망
+A22=05.04 | B22=Flow·Stage 7 | C22=Lending·Oracle ABI·artifact 검증 | D22=EVIDENCE REPORTED | E22=0 | F22=Codex 보고/저장소 증거 재대조 필요 | I22=개발망
+A23=05.05 | B23=Flow·Stage 7 | C23=역할 분리·입력 프로필·오프라인 backend | D23=EVIDENCE REPORTED | E23=0 | F23=Codex 보고/저장소 증거 재대조 필요 | I23=개발망
+A24=05.06 | B24=Flow·Stage 7 | C24=home 경로 수정·오프라인 안전 테스트 | D24=EVIDENCE REPORTED | E24=0 | F24=Codex 보고/저장소 증거 재대조 필요 | I24=개발망
+A25=05.07 | B25=Flow·Stage 7 | C25=격리 bootstrap·실제 RPC 관측·정리 | D25=BLOCKED | E25=0 | I25=개발망
+A26=05.08 | B26=Flow·Stage 7 | C26=917001 Vault·Lending·Oracle 실제 배포 증빙 | D26=NOT STARTED | E26=0 | I26=개발망
+A27=05.09 | B27=Flow·Stage 7 | C27=실제 장부·Oracle 신선도·평가액 검증 | D27=NOT STARTED | E27=0 | I27=개발망
+A28=05.10 | B28=Flow·Stage 7 | C28=Flow 종단간 E2E·회귀·17 SKIP 해소 | D28=NOT STARTED | E28=0 | I28=개발망
+A29=06.01 | B29=정식 메인넷 출시 | C29=정식 Genesis·검증자 독립 재현 | D29=NOT STARTED | E29=0 | I29=정식망/공통
+A30=06.02 | B30=정식 메인넷 출시 | C30=정식망 네트워크·RPC·방화벽·백업·복구 | D30=NOT STARTED | E30=0 | I30=정식망/공통
+A31=06.03 | B31=정식 메인넷 출시 | C31=보안·경제·운영 위험·독립 감사 판정 | D31=NOT STARTED | E31=0 | I31=정식망/공통
+A32=06.04 | B32=정식 메인넷 출시 | C32=릴리스 SHA·아티팩트·승인·GO/NO-GO | D32=NOT STARTED | E32=0 | I32=정식망/공통
+A33=06.05 | B33=정식 메인넷 출시 | C33=정식 첫 블록 생성·블록/검증자 확인 | D33=NOT STARTED | E33=0 | I33=정식망/공통
+A34=07.01 | B34=출시 후 안정화 | C34=블록 생산·합의·RPC 관측·사고 대응 | D34=NOT STARTED | E34=0 | I34=정식망/공통
+A35=07.02 | B35=출시 후 안정화 | C35=Flow 기능 단계별 활성화·시장 격리 | D35=NOT STARTED | E35=0 | I35=정식망/공통
+A36=07.03 | B36=출시 후 안정화 | C36=회귀·보안·운영 보고 및 개선 | D36=NOT STARTED | E36=0 | I36=정식망/공통
+[진척도 대시보드] (xl/worksheets/sheet2.xml)
+A1=LQC 자체 메인넷 — 고정 번호 기반 관리판
+A3=기준일 | B3=2026-11-10
+A4=정식 첫 블록 목표 | B4=2026-11-16
+A5=총 작업 수 | B5=35
+A6=검증된 PASS | B6=0
+A7=증거 보고·재대조 필요 | B7=15
+A8=BLOCKED | B8=1
+A9=NOT STARTED | B9=15
+A10=공식 검증 진척도 | B10=0
+A11=정식망 출시 판정 | B11=NO-GO
+A13=관리 기준 | B13=설명
+A14=진척도 | B14=PASS 수 / 전체 작업 수. 증거 보고는 자동 PASS 금지
+A15=고정 번호 | B15=추가 작업은 신규 ID 부여, 기존 ID 재사용·변경 금지
+A16=출시 조건 | B16=06.01~06.04 전부 PASS 및 명시적 GO 전 06.05 실행 금지
+[판정 기준] (xl/worksheets/sheet3.xml)
+A1=상태 | B1=판정 의미 | C1=필수 증거
+A2=NOT STARTED | B2=작업 착수 전 | C2=없음
+A3=IMPLEMENTING | B3=코드 작업 진행 | C3=변경 파일·커밋
+A4=PR-ONLY | B4=PR만 존재, 검증 부족 | C4=PR/HEAD SHA
+A5=TESTING | B5=검증 중 | C5=실행 로그
+A6=PASS | B6=현재 HEAD와 연결된 필수 검증 통과 | C6=코드·테스트·CI·해시·검토 승인
+A7=BLOCKED | B7=안전·환경·의존성 차단 | C7=원인·재개 조건
+A8=UNKNOWN | B8=검증 불가능·증거 부재 | C8=누락 증거 명시
+A9=REVIEW | B9=기존 기록 재확인 필요 | C9=소스 대조
+A10=EVIDENCE REPORTED | B10=Codex 보고상 PASS, 직접 검증 전 | C10=로컬 보고서·현재 HEAD 대조

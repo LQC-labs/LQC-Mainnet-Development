@@ -1,0 +1,1144 @@
+TAP version 13
+PERSISTENT_FIXTURE_SHA256 7754856154b3a015a073c9e8d12061a46357331aa18ab7670dd1b87175e3c90d
+FIXTURE_SHA256 {"normal.json":"9dce342ad9d0a6f0f4468d50f3cbf67f3d74827f87f97e3e0667ddbd5427bb78","large.json":"5c4160702b127f32a723f4149ed74c4681864f847202d10f4f8dc0c926c1cb48","combined.json":"c15aa9d4ae757ed593b9f7883c87de32fbf47d7ae31facf89575b18b15b3429c","observation-registered-metadata.json":"8cc6443680d9be7bdf872e52b9e467aeb35d5f67ea54c5619d0bf9d5c62ef7c4","observation-unregistered.json":"5867302ea9c68a2df18f5bcc0f9618243d8b7235bd5b3e00197a190bf7e0ef85"}
+REPLAY_RESULT {"initial":{"preview":["—","—","—"],"observation":["—","—","—","—","—"]},"normal":["23","1","1"],"large":["9,223,372,036,854,775,807","18,446,744,073,709,551,614","18,446,744,073,709,551,613"],"combined":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"registered":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"],"unregistered":["미등록 (합성)","9,007,199,254,740,993","0","0","두 조회 일치 (파일 표시)"],"previewAfterRegistered":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"previewAfterUnregistered":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"afterClear":{"preview":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"observation":["—","—","—","—","—"]},"registeredAgain":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"],"afterPreviewClear":{"preview":["—","—","—"],"observation":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"]}}
+# Subtest: actual independent reopen four observations match six continuity records
+ok 1 - actual independent reopen four observations match six continuity records
+  ---
+  duration_ms: 4.090831
+  type: 'test'
+  ...
+# Subtest: different record hash clearly separates matching and different rows
+ok 2 - different record hash clearly separates matching and different rows
+  ---
+  duration_ms: 1.166231
+  type: 'test'
+  ...
+# Subtest: each archive step is required; unknown keys are not accepted
+ok 3 - each archive step is required; unknown keys are not accepted
+  ---
+  duration_ms: 2.663733
+  type: 'test'
+  ...
+# Subtest: each archive field remains required and typed
+ok 4 - each archive field remains required and typed
+  ---
+  duration_ms: 4.563421
+  type: 'test'
+  ...
+# Subtest: scope, storage version, marker, and immutable empty wallet state are enforced
+ok 5 - scope, storage version, marker, and immutable empty wallet state are enforced
+  ---
+  duration_ms: 2.031021
+  type: 'test'
+  ...
+# Subtest: zero or noncanonical hash cannot produce a comparison
+ok 6 - zero or noncanonical hash cannot produce a comparison
+  ---
+  duration_ms: 0.549337
+  type: 'test'
+  ...
+# Subtest: duplicate record fields and duplicate step labels are rejected
+ok 7 - duplicate record fields and duplicate step labels are rejected
+  ---
+  duration_ms: 0.468705
+  type: 'test'
+  ...
+# Subtest: reference records must be complete and internally paired
+ok 8 - reference records must be complete and internally paired
+  ---
+  duration_ms: 0.25088
+  type: 'test'
+  ...
+# Subtest: malformed, unsupported and oversized files are unavailable
+ok 9 - malformed, unsupported and oversized files are unavailable
+  ---
+  duration_ms: 0.784753
+  type: 'test'
+  ...
+# Subtest: two local JSON files display matching rows in either selection order
+ok 10 - two local JSON files display matching rows in either selection order
+  ---
+  duration_ms: 2.880744
+  type: 'test'
+  ...
+# Subtest: replacing a valid file with invalid data removes previous result
+ok 11 - replacing a valid file with invalid data removes previous result
+  ---
+  duration_ms: 0.74237
+  type: 'test'
+  ...
+# Subtest: file read failure and clearing never retain results
+ok 12 - file read failure and clearing never retain results
+  ---
+  duration_ms: 0.581591
+  type: 'test'
+  ...
+# Subtest: stale file read cannot override cleared or newly selected pair
+ok 13 - stale file read cannot override cleared or newly selected pair
+  ---
+  duration_ms: 0.711408
+  type: 'test'
+  ...
+# Subtest: exact generated program binds actual sample without changing other panels
+ok 14 - exact generated program binds actual sample without changing other panels
+  ---
+  duration_ms: 7.163169
+  type: 'test'
+  ...
+# Subtest: four independently reopened DB observations match the historical records
+ok 15 - four independently reopened DB observations match the historical records
+  ---
+  duration_ms: 0.217927
+  type: 'test'
+  ...
+# Subtest: new SDK replay records reconcile with original checkpoint records in client
+ok 16 - new SDK replay records reconcile with original checkpoint records in client
+  ---
+  duration_ms: 0.401065
+  type: 'test'
+  ...
+# Subtest: two independently reopened version three DB copies agree
+ok 17 - two independently reopened version three DB copies agree
+  ---
+  duration_ms: 0.100478
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/fixture
+ok 18 - actual Go display TestPQC06DisplayDecimalPrecision/fixture
+  ---
+  duration_ms: 0.676743
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/javascript_limit
+ok 19 - actual Go display TestPQC06DisplayDecimalPrecision/javascript_limit
+  ---
+  duration_ms: 0.136852
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/above_javascript_limit
+ok 20 - actual Go display TestPQC06DisplayDecimalPrecision/above_javascript_limit
+  ---
+  duration_ms: 0.212336
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/largest_supported
+ok 21 - actual Go display TestPQC06DisplayDecimalPrecision/largest_supported
+  ---
+  duration_ms: 0.138346
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayFromSyntheticQuery/fixture
+ok 22 - actual Go display TestPQC06DisplayFromSyntheticQuery/fixture
+  ---
+  duration_ms: 0.194948
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayFromSyntheticQuery/large_counters
+ok 23 - actual Go display TestPQC06DisplayFromSyntheticQuery/large_counters
+  ---
+  duration_ms: 0.187849
+  type: 'test'
+  ...
+# Subtest: client unavailable: empty
+ok 24 - client unavailable: empty
+  ---
+  duration_ms: 0.180251
+  type: 'test'
+  ...
+# Subtest: client unavailable: invalid JSON
+ok 25 - client unavailable: invalid JSON
+  ---
+  duration_ms: 0.126456
+  type: 'test'
+  ...
+# Subtest: client unavailable: non-object
+ok 26 - client unavailable: non-object
+  ---
+  duration_ms: 0.07436
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown schema
+ok 27 - client unavailable: unknown schema
+  ---
+  duration_ms: 0.138542
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown scope
+ok 28 - client unavailable: unknown scope
+  ---
+  duration_ms: 0.081233
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown disposition
+ok 29 - client unavailable: unknown disposition
+  ---
+  duration_ms: 0.073607
+  type: 'test'
+  ...
+# Subtest: client unavailable: missing field
+ok 30 - client unavailable: missing field
+  ---
+  duration_ms: 0.075856
+  type: 'test'
+  ...
+# Subtest: client unavailable: extra field
+ok 31 - client unavailable: extra field
+  ---
+  duration_ms: 0.07654
+  type: 'test'
+  ...
+# Subtest: client unavailable: unformatted numerical field
+ok 32 - client unavailable: unformatted numerical field
+  ---
+  duration_ms: 0.079101
+  type: 'test'
+  ...
+# Subtest: client unavailable: zero sequence
+ok 33 - client unavailable: zero sequence
+  ---
+  duration_ms: 0.068988
+  type: 'test'
+  ...
+# Subtest: client unavailable: leading zero
+ok 34 - client unavailable: leading zero
+  ---
+  duration_ms: 0.069634
+  type: 'test'
+  ...
+# Subtest: client unavailable: height exceeds supported range
+ok 35 - client unavailable: height exceeds supported range
+  ---
+  duration_ms: 1.371224
+  type: 'test'
+  ...
+# Subtest: client unavailable: version exceeds supported range
+ok 36 - client unavailable: version exceeds supported range
+  ---
+  duration_ms: 0.105204
+  type: 'test'
+  ...
+# Subtest: client unavailable: sequence exceeds supported range
+ok 37 - client unavailable: sequence exceeds supported range
+  ---
+  duration_ms: 0.083672
+  type: 'test'
+  ...
+# Subtest: client unavailable: oversized input
+ok 38 - client unavailable: oversized input
+  ---
+  duration_ms: 0.091623
+  type: 'test'
+  ...
+# Subtest: view controller actual fixture -> edit -> large -> invalid -> recover -> clear
+ok 39 - view controller actual fixture -> edit -> large -> invalid -> recover -> clear
+  ---
+  duration_ms: 1.154288
+  type: 'test'
+  ...
+# Subtest: generated browser document embeds module and restricts outgoing connections
+ok 40 - generated browser document embeds module and restricts outgoing connections
+  ---
+  duration_ms: 0.932516
+  type: 'test'
+  ...
+# Subtest: validated local records are fresh and display every paired hash
+ok 41 - validated local records are fresh and display every paired hash
+  ---
+  duration_ms: 0.429011
+  type: 'test'
+  ...
+# Subtest: every required field in every record cannot be missing
+ok 42 - every required field in every record cannot be missing
+  ---
+  duration_ms: 2.883657
+  type: 'test'
+  ...
+# Subtest: every required field in every record has an enforced value or type
+ok 43 - every required field in every record has an enforced value or type
+  ---
+  duration_ms: 2.421692
+  type: 'test'
+  ...
+# Subtest: extra own fields and non-record values remain unavailable
+ok 44 - extra own fields and non-record values remain unavailable
+  ---
+  duration_ms: 1.78039
+  type: 'test'
+  ...
+# Subtest: all three hash pairs must agree and have distinct nonzero hashes
+ok 45 - all three hash pairs must agree and have distinct nonzero hashes
+  ---
+  duration_ms: 0.851026
+  type: 'test'
+  ...
+# Subtest: key order and exact record input remain consistent
+ok 46 - key order and exact record input remain consistent
+  ---
+  duration_ms: 0.454166
+  type: 'test'
+  ...
+# Subtest: invalid input never reuses previous successful validation
+ok 47 - invalid input never reuses previous successful validation
+  ---
+  duration_ms: 0.279825
+  type: 'test'
+  ...
+# Subtest: successful view makes one JSON parse not two
+ok 48 - successful view makes one JSON parse not two
+  ---
+  duration_ms: 0.195122
+  type: 'test'
+  ...
+# Subtest: actual fixture maps to exact three stored and restored hash pairs
+ok 49 - actual fixture maps to exact three stored and restored hash pairs
+  ---
+  duration_ms: 0.308721
+  type: 'test'
+  ...
+# Subtest: blank and incomplete records have no data
+ok 50 - blank and incomplete records have no data
+  ---
+  duration_ms: 0.320127
+  type: 'test'
+  ...
+# Subtest: different recorded pair and incorrect scope not shown
+ok 51 - different recorded pair and incorrect scope not shown
+  ---
+  duration_ms: 0.185683
+  type: 'test'
+  ...
+# Subtest: real archived JSON file loads and renders all observations
+ok 52 - real archived JSON file loads and renders all observations
+  ---
+  duration_ms: 1.409541
+  type: 'test'
+  ...
+# Subtest: paste submit and edit clear stale values
+ok 53 - paste submit and edit clear stale values
+  ---
+  duration_ms: 0.409828
+  type: 'test'
+  ...
+# Subtest: invalid and oversized file clear previous output
+ok 54 - invalid and oversized file clear previous output
+  ---
+  duration_ms: 0.71268
+  type: 'test'
+  ...
+# Subtest: read failure clears previous output
+ok 55 - read failure clears previous output
+  ---
+  duration_ms: 0.419344
+  type: 'test'
+  ...
+# Subtest: clear while file reading suppresses late result
+ok 56 - clear while file reading suppresses late result
+  ---
+  duration_ms: 0.382132
+  type: 'test'
+  ...
+# Subtest: newer sample wins a pending unavailable file
+ok 57 - newer sample wins a pending unavailable file
+  ---
+  duration_ms: 0.281734
+  type: 'test'
+  ...
+# Subtest: generated standalone HTML actual sample and prior panel isolation
+ok 58 - generated standalone HTML actual sample and prior panel isolation
+  ---
+  duration_ms: 4.104005
+  type: 'test'
+  ...
+# Subtest: generated inline hashes match offline CSP
+ok 59 - generated inline hashes match offline CSP
+  ---
+  duration_ms: 1.261228
+  type: 'test'
+  ...
+# Subtest: actual record bytes remain unchanged
+ok 60 - actual record bytes remain unchanged
+  ---
+  duration_ms: 0.660769
+  type: 'test'
+  ...
+# Subtest: actual Core SDK records reconcile
+ok 61 - actual Core SDK records reconcile
+  ---
+  duration_ms: 0.149605
+  type: 'test'
+  ...
+# Subtest: missing observation
+ok 62 - missing observation
+  ---
+  duration_ms: 0.252158
+  type: 'test'
+  ...
+# Subtest: version differs
+ok 63 - version differs
+  ---
+  duration_ms: 0.214146
+  type: 'test'
+  ...
+# Subtest: reopened checkpoint differs
+ok 64 - reopened checkpoint differs
+  ---
+  duration_ms: 0.166439
+  type: 'test'
+  ...
+# Subtest: successive checkpoint unchanged
+ok 65 - successive checkpoint unchanged
+  ---
+  duration_ms: 0.208803
+  type: 'test'
+  ...
+# Subtest: inert marker differs
+ok 66 - inert marker differs
+  ---
+  duration_ms: 0.145218
+  type: 'test'
+  ...
+# Subtest: not an empty wallet observation
+ok 67 - not an empty wallet observation
+  ---
+  duration_ms: 0.133402
+  type: 'test'
+  ...
+# Subtest: rollout label differs
+ok 68 - rollout label differs
+  ---
+  duration_ms: 0.126971
+  type: 'test'
+  ...
+# Subtest: incomplete JSON representation
+ok 69 - incomplete JSON representation
+  ---
+  duration_ms: 0.111509
+  type: 'test'
+  ...
+# Subtest: deterministic read-only repeated comparison
+ok 70 - deterministic read-only repeated comparison
+  ---
+  duration_ms: 0.181142
+  type: 'test'
+  ...
+# Subtest: direct Go file via local client input: normal
+ok 71 - direct Go file via local client input: normal
+  ---
+  duration_ms: 1.199272
+  type: 'test'
+  ...
+# Subtest: direct Go file via local client input: large
+ok 72 - direct Go file via local client input: large
+  ---
+  duration_ms: 0.978784
+  type: 'test'
+  ...
+# Subtest: empty or oversized file does not retain previous values
+ok 73 - empty or oversized file does not retain previous values
+  ---
+  duration_ms: 0.535169
+  type: 'test'
+  ...
+# Subtest: unreadable or malformed file clears current display
+ok 74 - unreadable or malformed file clears current display
+  ---
+  duration_ms: 0.521518
+  type: 'test'
+  ...
+# Subtest: clear discards pending local read
+ok 75 - clear discards pending local read
+  ---
+  duration_ms: 0.594221
+  type: 'test'
+  ...
+# Subtest: typing and manual submission supersede pending local read
+ok 76 - typing and manual submission supersede pending local read
+  ---
+  duration_ms: 0.444342
+  type: 'test'
+  ...
+# Subtest: latest file selection wins even if the prior read finishes later
+ok 77 - latest file selection wins even if the prior read finishes later
+  ---
+  duration_ms: 0.310812
+  type: 'test'
+  ...
+# Subtest: older file read error does not remove newer selection
+ok 78 - older file read error does not remove newer selection
+  ---
+  duration_ms: 2.03583
+  type: 'test'
+  ...
+# Subtest: exact generated HTML program loads actual Go file through local input
+ok 79 - exact generated HTML program loads actual Go file through local input
+  ---
+  duration_ms: 6.314215
+  type: 'test'
+  ...
+# Subtest: built HTML exact content hashes match declared offline policy
+ok 80 - built HTML exact content hashes match declared offline policy
+  ---
+  duration_ms: 0.259222
+  type: 'test'
+  ...
+# Subtest: exact built HTML program binds correctly and displays both SDK samples
+ok 81 - exact built HTML program binds correctly and displays both SDK samples
+  ---
+  duration_ms: 2.954822
+  type: 'test'
+  ...
+# Subtest: real fixed Core SDK output parses unchanged
+ok 82 - real fixed Core SDK output parses unchanged
+  ---
+  duration_ms: 0.395067
+  type: 'test'
+  ...
+# Subtest: local memory observation is not a synthetic or persistent wallet record
+ok 83 - local memory observation is not a synthetic or persistent wallet record
+  ---
+  duration_ms: 0.910689
+  type: 'test'
+  ...
+# Subtest: strict five fields, every missing and extra field rejected
+ok 84 - strict five fields, every missing and extra field rejected
+  ---
+  duration_ms: 0.54418
+  type: 'test'
+  ...
+# Subtest: fixed empty-state values and rollout boundary enforced
+ok 85 - fixed empty-state values and rollout boundary enforced
+  ---
+  duration_ms: 0.345157
+  type: 'test'
+  ...
+# Subtest: duplicate members including escaped key spelling rejected
+ok 86 - duplicate members including escaped key spelling rejected
+  ---
+  duration_ms: 0.209329
+  type: 'test'
+  ...
+# Subtest: reordered valid fields and ordinary whitespace accepted
+ok 87 - reordered valid fields and ordinary whitespace accepted
+  ---
+  duration_ms: 0.132876
+  type: 'test'
+  ...
+# Subtest: malformed, non-object, oversized and non-string rejected
+ok 88 - malformed, non-object, oversized and non-string rejected
+  ---
+  duration_ms: 0.314404
+  type: 'test'
+  ...
+# Subtest: pasting valid record and editing invalidates visible state
+ok 89 - pasting valid record and editing invalidates visible state
+  ---
+  duration_ms: 0.589943
+  type: 'test'
+  ...
+# Subtest: one actual local file shows recorded metadata only
+ok 90 - one actual local file shows recorded metadata only
+  ---
+  duration_ms: 0.371993
+  type: 'test'
+  ...
+# Subtest: invalid and unreadable local files clear prior values
+ok 91 - invalid and unreadable local files clear prior values
+  ---
+  duration_ms: 0.515964
+  type: 'test'
+  ...
+# Subtest: clearing pending asynchronous read never restores outdated state
+ok 92 - clearing pending asynchronous read never restores outdated state
+  ---
+  duration_ms: 0.241603
+  type: 'test'
+  ...
+# Subtest: new invalid input supersedes older asynchronous valid file
+ok 93 - new invalid input supersedes older asynchronous valid file
+  ---
+  duration_ms: 0.2668
+  type: 'test'
+  ...
+# Subtest: exact generated HTML binds actual output and preserves adjacent wallet display independently
+ok 94 - exact generated HTML binds actual output and preserves adjacent wallet display independently
+  ---
+  duration_ms: 3.29789
+  type: 'test'
+  ...
+# Subtest: actual normal and dual Go CLI exports identical and precise
+ok 95 - actual normal and dual Go CLI exports identical and precise
+  ---
+  duration_ms: 0.575642
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: zero
+ok 96 - exact synthetic amount: zero
+  ---
+  duration_ms: 0.31431
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: minimum unit
+ok 97 - exact synthetic amount: minimum unit
+  ---
+  duration_ms: 0.159067
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: whole
+ok 98 - exact synthetic amount: whole
+  ---
+  duration_ms: 0.085189
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: trailing zero
+ok 99 - exact synthetic amount: trailing zero
+  ---
+  duration_ms: 0.069412
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: 256-bit maximum
+ok 100 - exact synthetic amount: 256-bit maximum
+  ---
+  duration_ms: 0.070481
+  type: 'test'
+  ...
+# Subtest: reject mainnet draft actual export
+ok 101 - reject mainnet draft actual export
+  ---
+  duration_ms: 0.339327
+  type: 'test'
+  ...
+# Subtest: reject non-TEST Cosmos ID
+ok 102 - reject non-TEST Cosmos ID
+  ---
+  duration_ms: 0.146911
+  type: 'test'
+  ...
+# Subtest: reject non-TEST EVM ID
+ok 103 - reject non-TEST EVM ID
+  ---
+  duration_ms: 0.12911
+  type: 'test'
+  ...
+# Subtest: reject wrong scope or approval
+ok 104 - reject wrong scope or approval
+  ---
+  duration_ms: 0.129009
+  type: 'test'
+  ...
+# Subtest: reject wrong denom
+ok 105 - reject wrong denom
+  ---
+  duration_ms: 0.127902
+  type: 'test'
+  ...
+# Subtest: reject wrong precision
+ok 106 - reject wrong precision
+  ---
+  duration_ms: 0.128473
+  type: 'test'
+  ...
+# Subtest: reject wrong symbol
+ok 107 - reject wrong symbol
+  ---
+  duration_ms: 0.128023
+  type: 'test'
+  ...
+# Subtest: reject mismatched amount
+ok 108 - reject mismatched amount
+  ---
+  duration_ms: 0.153821
+  type: 'test'
+  ...
+# Subtest: reject exponent notation and numeric amount
+ok 109 - reject exponent notation and numeric amount
+  ---
+  duration_ms: 0.311976
+  type: 'test'
+  ...
+# Subtest: reject leading zero
+ok 110 - reject leading zero
+  ---
+  duration_ms: 0.171149
+  type: 'test'
+  ...
+# Subtest: reject negative
+ok 111 - reject negative
+  ---
+  duration_ms: 0.130164
+  type: 'test'
+  ...
+# Subtest: reject trailing line break
+ok 112 - reject trailing line break
+  ---
+  duration_ms: 0.119294
+  type: 'test'
+  ...
+# Subtest: reject out of range
+ok 113 - reject out of range
+  ---
+  duration_ms: 0.179236
+  type: 'test'
+  ...
+# Subtest: reject extra root key
+ok 114 - reject extra root key
+  ---
+  duration_ms: 0.134166
+  type: 'test'
+  ...
+# Subtest: reject missing nested key
+ok 115 - reject missing nested key
+  ---
+  duration_ms: 0.269088
+  type: 'test'
+  ...
+# Subtest: reject duplicate root key
+ok 116 - reject duplicate root key
+  ---
+  duration_ms: 0.153062
+  type: 'test'
+  ...
+# Subtest: reject duplicate nested key
+ok 117 - reject duplicate nested key
+  ---
+  duration_ms: 0.122879
+  type: 'test'
+  ...
+# Subtest: reject malformed and oversized
+ok 118 - reject malformed and oversized
+  ---
+  duration_ms: 0.096435
+  type: 'test'
+  ...
+# Subtest: read actual local file then reject actual draft and clear all values
+ok 119 - read actual local file then reject actual draft and clear all values
+  ---
+  duration_ms: 0.800696
+  type: 'test'
+  ...
+# Subtest: pending TEST file cannot overwrite newer invalid edited input
+ok 120 - pending TEST file cannot overwrite newer invalid edited input
+  ---
+  duration_ms: 0.38472
+  type: 'test'
+  ...
+# Subtest: oversized and failed local file never retains amount
+ok 121 - oversized and failed local file never retains amount
+  ---
+  duration_ms: 0.29816
+  type: 'test'
+  ...
+# Subtest: exact built HTML Core sample, invalidation and clear run together with existing client
+ok 122 - exact built HTML Core sample, invalidation and clear run together with existing client
+  ---
+  duration_ms: 3.59368
+  type: 'test'
+  ...
+# Subtest: actual archived creation and restore observations match recorded values
+ok 123 - actual archived creation and restore observations match recorded values
+  ---
+  duration_ms: 0.262896
+  type: 'test'
+  ...
+# Subtest: semantically equal JSON formatting does not change comparison
+ok 124 - semantically equal JSON formatting does not change comparison
+  ---
+  duration_ms: 0.137903
+  type: 'test'
+  ...
+# Subtest: different synthetic recorded hash is reported as different
+ok 125 - different synthetic recorded hash is reported as different
+  ---
+  duration_ms: 0.108646
+  type: 'test'
+  ...
+# Subtest: other supported preview layouts cannot enter this comparison
+ok 126 - other supported preview layouts cannot enter this comparison
+  ---
+  duration_ms: 0.346305
+  type: 'test'
+  ...
+# Subtest: compare on actual file selections requires both valid inputs
+ok 127 - compare on actual file selections requires both valid inputs
+  ---
+  duration_ms: 1.153316
+  type: 'test'
+  ...
+# Subtest: unavailable file or invalid format clears an earlier comparison
+ok 128 - unavailable file or invalid format clears an earlier comparison
+  ---
+  duration_ms: 0.541581
+  type: 'test'
+  ...
+# Subtest: clearing during a pending file read prevents stale result
+ok 129 - clearing during a pending file read prevents stale result
+  ---
+  duration_ms: 0.403808
+  type: 'test'
+  ...
+# Subtest: latest selected file wins a same-slot read race
+ok 130 - latest selected file wins a same-slot read race
+  ---
+  duration_ms: 0.400703
+  type: 'test'
+  ...
+# Subtest: exact generated HTML sample button and independent panels
+ok 131 - exact generated HTML sample button and independent panels
+  ---
+  duration_ms: 3.270126
+  type: 'test'
+  ...
+# Subtest: actual two input files remain byte-identical after comparison
+ok 132 - actual two input files remain byte-identical after comparison
+  ---
+  duration_ms: 0.676281
+  type: 'test'
+  ...
+# Subtest: actual prior Go checkpoint creation and restored JSON are identical
+ok 133 - actual prior Go checkpoint creation and restored JSON are identical
+  ---
+  duration_ms: 0.620733
+  type: 'test'
+  ...
+# Subtest: persistent storage observation has a distinct presentation schema
+ok 134 - persistent storage observation has a distinct presentation schema
+  ---
+  duration_ms: 0.610936
+  type: 'test'
+  ...
+# Subtest: actual creation and restore files render identically via file input
+ok 135 - actual creation and restore files render identically via file input
+  ---
+  duration_ms: 0.931277
+  type: 'test'
+  ...
+# Subtest: unsupported storage fixture format clears earlier displayed values
+ok 136 - unsupported storage fixture format clears earlier displayed values
+  ---
+  duration_ms: 0.582348
+  type: 'test'
+  ...
+# Subtest: unreadable local fixture clears previous display
+ok 137 - unreadable local fixture clears previous display
+  ---
+  duration_ms: 0.257023
+  type: 'test'
+  ...
+# Subtest: clear supersedes pending persistent fixture file read
+ok 138 - clear supersedes pending persistent fixture file read
+  ---
+  duration_ms: 0.220446
+  type: 'test'
+  ...
+# Subtest: exact generated viewer retains three independent TEST panels
+ok 139 - exact generated viewer retains three independent TEST panels
+  ---
+  duration_ms: 3.703097
+  type: 'test'
+  ...
+# Subtest: generated sample import preserves the exact prior restored JSON bytes
+ok 140 - generated sample import preserves the exact prior restored JSON bytes
+  ---
+  duration_ms: 3.640831
+  type: 'test'
+  ...
+# Subtest: handoff matches independently verified canonical actual record
+ok 141 - handoff matches independently verified canonical actual record
+  ---
+  duration_ms: 0.97539
+  type: 'test'
+  ...
+# Subtest: handoff records exact original bytes and digest for both inputs
+ok 142 - handoff records exact original bytes and digest for both inputs
+  ---
+  duration_ms: 0.556705
+  type: 'test'
+  ...
+# Subtest: handoff lists every recorded version and matching hash
+ok 143 - handoff lists every recorded version and matching hash
+  ---
+  duration_ms: 0.51358
+  type: 'test'
+  ...
+# Subtest: byte limit, input type and empty values enforced
+ok 144 - byte limit, input type and empty values enforced
+  ---
+  duration_ms: 0.429846
+  type: 'test'
+  ...
+# Subtest: invalid UTF8 and BOM rejected
+ok 145 - invalid UTF8 and BOM rejected
+  ---
+  duration_ms: 0.499714
+  type: 'test'
+  ...
+# Subtest: each differing recorded hash prevents handoff
+ok 146 - each differing recorded hash prevents handoff
+  ---
+  duration_ms: 2.490397
+  type: 'test'
+  ...
+# Subtest: wrong scope or wallet metadata prevents handoff
+ok 147 - wrong scope or wallet metadata prevents handoff
+  ---
+  duration_ms: 0.758348
+  type: 'test'
+  ...
+# Subtest: duplicate archive property and incomplete records rejected
+ok 148 - duplicate archive property and incomplete records rejected
+  ---
+  duration_ms: 0.392724
+  type: 'test'
+  ...
+# Subtest: whitespace changes only byte fingerprint, not observations
+ok 149 - whitespace changes only byte fingerprint, not observations
+  ---
+  duration_ms: 0.548111
+  type: 'test'
+  ...
+# Subtest: CLI writes immutable new output and refuses existing path
+ok 150 - CLI writes immutable new output and refuses existing path
+  ---
+  duration_ms: 2.205875
+  type: 'test'
+  ...
+# Subtest: CLI never creates report for invalid evidence
+ok 151 - CLI never creates report for invalid evidence
+  ---
+  duration_ms: 1.165991
+  type: 'test'
+  ...
+# Subtest: all six actual Go output states parse without value changes
+ok 152 - all six actual Go output states parse without value changes
+  ---
+  duration_ms: 0.95046
+  type: 'test'
+  ...
+# Subtest: actual states preserve fixed no-authority and NO-GO metadata
+ok 153 - actual states preserve fixed no-authority and NO-GO metadata
+  ---
+  duration_ms: 0.244004
+  type: 'test'
+  ...
+# Subtest: required fields and even additional fields rejected
+ok 154 - required fields and even additional fields rejected
+  ---
+  duration_ms: 0.518546
+  type: 'test'
+  ...
+# Subtest: different request identity, scope, schema and authority rejected
+ok 155 - different request identity, scope, schema and authority rejected
+  ---
+  duration_ms: 0.2352
+  type: 'test'
+  ...
+# Subtest: no approving, executing or real-wallet status
+ok 156 - no approving, executing or real-wallet status
+  ---
+  duration_ms: 0.243125
+  type: 'test'
+  ...
+# Subtest: revision, tick and expiry bounds require correct number types
+ok 157 - revision, tick and expiry bounds require correct number types
+  ---
+  duration_ms: 0.325286
+  type: 'test'
+  ...
+# Subtest: numeric state constraints reject inconsistent revision or synthetic time
+ok 158 - numeric state constraints reject inconsistent revision or synthetic time
+  ---
+  duration_ms: 0.371913
+  type: 'test'
+  ...
+# Subtest: duplicate JSON member, including escaped spelling rejected
+ok 159 - duplicate JSON member, including escaped spelling rejected
+  ---
+  duration_ms: 0.195186
+  type: 'test'
+  ...
+# Subtest: invalid different-record schema and malformed input never give a view
+ok 160 - invalid different-record schema and malformed input never give a view
+  ---
+  duration_ms: 0.581345
+  type: 'test'
+  ...
+# Subtest: all valid fixture displays use separate state labels
+ok 161 - all valid fixture displays use separate state labels
+  ---
+  duration_ms: 0.299291
+  type: 'test'
+  ...
+# Subtest: actual Go record file displayed and invalid input clears prior record
+ok 162 - actual Go record file displayed and invalid input clears prior record
+  ---
+  duration_ms: 0.633807
+  type: 'test'
+  ...
+# Subtest: clear pending input and retain no stale display
+ok 163 - clear pending input and retain no stale display
+  ---
+  duration_ms: 0.218693
+  type: 'test'
+  ...
+# Subtest: latest valid record wins over older asynchronous file
+ok 164 - latest valid record wins over older asynchronous file
+  ---
+  duration_ms: 0.34245
+  type: 'test'
+  ...
+# Subtest: exact generated HTML displays the new sample and keeps local wallet state independent
+ok 165 - exact generated HTML displays the new sample and keeps local wallet state independent
+  ---
+  duration_ms: 3.554165
+  type: 'test'
+  ...
+# Subtest: six preserved Core SDK outputs parse directly into TEST state
+ok 166 - six preserved Core SDK outputs parse directly into TEST state
+  ---
+  duration_ms: 0.467556
+  type: 'test'
+  ...
+# Subtest: SDK checkpoint mismatch, identity, authorization and hash tampering are rejected
+ok 167 - SDK checkpoint mismatch, identity, authorization and hash tampering are rejected
+  ---
+  duration_ms: 0.360718
+  type: 'test'
+  ...
+# Subtest: generated isolated client displays the complete SDK envelope without granting authority
+ok 168 - generated isolated client displays the complete SDK envelope without granting authority
+  ---
+  duration_ms: 3.080064
+  type: 'test'
+  ...
+# Subtest: all five archived Go export files restored byte-for-byte
+ok 169 - all five archived Go export files restored byte-for-byte
+  ---
+  duration_ms: 0.789547
+  type: 'test'
+  ...
+# Subtest: fresh isolated client processes replay the same restored file data
+ok 170 - fresh isolated client processes replay the same restored file data
+  ---
+  duration_ms: 0.290728
+  type: 'test'
+  ...
+# Subtest: restored preview keeps normal and maximum precision values
+ok 171 - restored preview keeps normal and maximum precision values
+  ---
+  duration_ms: 0.199277
+  type: 'test'
+  ...
+# Subtest: paired SDK preview and registered observation preserve exact metadata
+ok 172 - paired SDK preview and registered observation preserve exact metadata
+  ---
+  duration_ms: 0.29363
+  type: 'test'
+  ...
+# Subtest: unregistered observation and both independent panels retain correct display
+ok 173 - unregistered observation and both independent panels retain correct display
+  ---
+  duration_ms: 0.200982
+  type: 'test'
+  ...
+# Subtest: source and restored file hashes stay unchanged after replay
+ok 174 - source and restored file hashes stay unchanged after replay
+  ---
+  duration_ms: 0.300292
+  type: 'test'
+  ...
+# Subtest: actual Go observation parser: registered-metadata
+ok 175 - actual Go observation parser: registered-metadata
+  ---
+  duration_ms: 0.451143
+  type: 'test'
+  ...
+# Subtest: actual Go observation local file: registered-metadata
+ok 176 - actual Go observation local file: registered-metadata
+  ---
+  duration_ms: 0.62265
+  type: 'test'
+  ...
+# Subtest: actual Go observation parser: unregistered
+ok 177 - actual Go observation parser: unregistered
+  ---
+  duration_ms: 0.196099
+  type: 'test'
+  ...
+# Subtest: actual Go observation local file: unregistered
+ok 178 - actual Go observation local file: unregistered
+  ---
+  duration_ms: 0.271627
+  type: 'test'
+  ...
+# Subtest: Go uint64 maximum remains a decimal string
+ok 179 - Go uint64 maximum remains a decimal string
+  ---
+  duration_ms: 0.241701
+  type: 'test'
+  ...
+# Subtest: unsupported display schema and incompatible registration values clear prior display
+ok 180 - unsupported display schema and incompatible registration values clear prior display
+  ---
+  duration_ms: 0.823959
+  type: 'test'
+  ...
+# Subtest: old preview and new observation remain separate
+ok 181 - old preview and new observation remain separate
+  ---
+  duration_ms: 0.163365
+  type: 'test'
+  ...
+# Subtest: unreadable observation file clears previous result
+ok 182 - unreadable observation file clears previous result
+  ---
+  duration_ms: 0.37358
+  type: 'test'
+  ...
+# Subtest: clear supersedes pending observation read
+ok 183 - clear supersedes pending observation read
+  ---
+  duration_ms: 0.267833
+  type: 'test'
+  ...
+# Subtest: latest observation wins
+ok 184 - latest observation wins
+  ---
+  duration_ms: 0.378121
+  type: 'test'
+  ...
+# Subtest: exact generated offline HTML program displays both new Go samples independently
+ok 185 - exact generated offline HTML program displays both new Go samples independently
+  ---
+  duration_ms: 2.945859
+  type: 'test'
+  ...
+1..185
+# tests 185
+# suites 0
+# pass 185
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 299.970765
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+CLIENT_FULL_RESULT {"fail": 0, "pass": 185, "skipped": 0, "tests": 185}

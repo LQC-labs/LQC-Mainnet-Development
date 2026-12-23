@@ -1,0 +1,438 @@
+{
+  "scope": "LOCAL_TEST_ONLY; fresh isolated Core TEST process per database; no network",
+  "go_version": "go1.25.9",
+  "samples_per_scale": 7,
+  "scales": [
+    1,
+    4,
+    16
+  ],
+  "metric_definitions": {
+    "backup": "closed TEST database verified copy plus SHA-256 receipt",
+    "p95": "nearest-rank 95th percentile",
+    "persist_commit": "initial DB commit plus two request checkpoint commits",
+    "request_process": "SUBMIT plus MARK_REVIEW transitions",
+    "restore_and_sdk": "receipt-pinned restore and typed SDK observation",
+    "scale": "independent Core TEST request databases in one batch; each isolated in a fresh process",
+    "sdk_query": "typed PQC SDK observation of Core checkpoint"
+  },
+  "phase_stats": {
+    "backup": {
+      "count": 21,
+      "mean_ms": 26.56992478571429,
+      "max_ms": 45.285121,
+      "p95_ms": 41.944788
+    },
+    "batch": {
+      "count": 21,
+      "mean_ms": 4121.6554518095245,
+      "max_ms": 11708.610022,
+      "p95_ms": 10302.025631
+    },
+    "client_envelope_encode": {
+      "count": 21,
+      "mean_ms": 0.07856732142857142,
+      "max_ms": 0.147905,
+      "p95_ms": 0.129565
+    },
+    "persist_commit": {
+      "count": 21,
+      "mean_ms": 194.25810144345238,
+      "max_ms": 322.74612899999994,
+      "p95_ms": 269.160478375
+    },
+    "request_process": {
+      "count": 21,
+      "mean_ms": 15.732152139880956,
+      "max_ms": 74.32715893749999,
+      "p95_ms": 51.531771
+    },
+    "restore_and_sdk": {
+      "count": 21,
+      "mean_ms": 175.738850875,
+      "max_ms": 276.07444,
+      "p95_ms": 258.197833
+    },
+    "sdk_query": {
+      "count": 21,
+      "mean_ms": 0.8132204136904759,
+      "max_ms": 1.637352,
+      "p95_ms": 1.231485
+    }
+  },
+  "scale_stats": {
+    "1": {
+      "backup": {
+        "count": 7,
+        "mean_ms": 34.86701757142857,
+        "max_ms": 45.285121,
+        "p95_ms": 45.285121
+      },
+      "batch": {
+        "count": 7,
+        "mean_ms": 760.2751194285714,
+        "max_ms": 975.744901,
+        "p95_ms": 975.744901
+      },
+      "client_envelope_encode": {
+        "count": 7,
+        "mean_ms": 0.09657714285714285,
+        "max_ms": 0.147905,
+        "p95_ms": 0.147905
+      },
+      "persist_commit": {
+        "count": 7,
+        "mean_ms": 199.66812000000002,
+        "max_ms": 268.137987,
+        "p95_ms": 268.137987
+      },
+      "request_process": {
+        "count": 7,
+        "mean_ms": 18.124460428571428,
+        "max_ms": 51.531771,
+        "p95_ms": 51.531771
+      },
+      "restore_and_sdk": {
+        "count": 7,
+        "mean_ms": 207.20127742857144,
+        "max_ms": 276.07444,
+        "p95_ms": 276.07444
+      },
+      "sdk_query": {
+        "count": 7,
+        "mean_ms": 1.0012444285714286,
+        "max_ms": 1.637352,
+        "p95_ms": 1.637352
+      }
+    },
+    "16": {
+      "backup": {
+        "count": 7,
+        "mean_ms": 17.685660285714285,
+        "max_ms": 21.731852062500003,
+        "p95_ms": 21.731852062500003
+      },
+      "batch": {
+        "count": 7,
+        "mean_ms": 8781.752055571427,
+        "max_ms": 11708.610022,
+        "p95_ms": 11708.610022
+      },
+      "client_envelope_encode": {
+        "count": 7,
+        "mean_ms": 0.05876828571428572,
+        "max_ms": 0.067096625,
+        "p95_ms": 0.067096625
+      },
+      "persist_commit": {
+        "count": 7,
+        "mean_ms": 172.36770550892857,
+        "max_ms": 269.160478375,
+        "p95_ms": 269.160478375
+      },
+      "request_process": {
+        "count": 7,
+        "mean_ms": 17.210320919642857,
+        "max_ms": 74.32715893749999,
+        "p95_ms": 74.32715893749999
+      },
+      "restore_and_sdk": {
+        "count": 7,
+        "mean_ms": 140.5517011607143,
+        "max_ms": 173.66353625,
+        "p95_ms": 173.66353625
+      },
+      "sdk_query": {
+        "count": 7,
+        "mean_ms": 0.6265947767857142,
+        "max_ms": 0.7244969374999999,
+        "p95_ms": 0.7244969374999999
+      }
+    },
+    "4": {
+      "backup": {
+        "count": 7,
+        "mean_ms": 27.1570965,
+        "max_ms": 33.85321425,
+        "p95_ms": 33.85321425
+      },
+      "batch": {
+        "count": 7,
+        "mean_ms": 2822.939180428572,
+        "max_ms": 3220.470396,
+        "p95_ms": 3220.470396
+      },
+      "client_envelope_encode": {
+        "count": 7,
+        "mean_ms": 0.0803565357142857,
+        "max_ms": 0.097261,
+        "p95_ms": 0.097261
+      },
+      "persist_commit": {
+        "count": 7,
+        "mean_ms": 210.73847882142857,
+        "max_ms": 322.74612899999994,
+        "p95_ms": 322.74612899999994
+      },
+      "request_process": {
+        "count": 7,
+        "mean_ms": 11.861675071428573,
+        "max_ms": 24.87180975,
+        "p95_ms": 24.87180975
+      },
+      "restore_and_sdk": {
+        "count": 7,
+        "mean_ms": 179.4635740357143,
+        "max_ms": 199.38062975,
+        "p95_ms": 199.38062975
+      },
+      "sdk_query": {
+        "count": 7,
+        "mean_ms": 0.8118220357142857,
+        "max_ms": 0.926779,
+        "p95_ms": 0.926779
+      }
+    }
+  },
+  "samples": [
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 1,
+      "batch_ms": 643.01004,
+      "request_process_ms": 25.478528,
+      "persist_commit_ms": 169.777949,
+      "sdk_query_ms": 1.231485,
+      "backup_ms": 27.188073,
+      "restore_and_sdk_ms": 182.153033,
+      "client_envelope_encode_ms": 0.129565
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 2,
+      "batch_ms": 642.635217,
+      "request_process_ms": 8.063585,
+      "persist_commit_ms": 167.64230099999997,
+      "sdk_query_ms": 0.712992,
+      "backup_ms": 30.06207,
+      "restore_and_sdk_ms": 173.406264,
+      "client_envelope_encode_ms": 0.067638
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 3,
+      "batch_ms": 675.068662,
+      "request_process_ms": 8.425429,
+      "persist_commit_ms": 181.542632,
+      "sdk_query_ms": 0.695602,
+      "backup_ms": 27.37737,
+      "restore_and_sdk_ms": 177.283839,
+      "client_envelope_encode_ms": 0.065055
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 4,
+      "batch_ms": 658.817025,
+      "request_process_ms": 9.923139,
+      "persist_commit_ms": 157.58746200000002,
+      "sdk_query_ms": 0.696242,
+      "backup_ms": 32.657906,
+      "restore_and_sdk_ms": 172.816457,
+      "client_envelope_encode_ms": 0.067075
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 5,
+      "batch_ms": 814.014288,
+      "request_process_ms": 51.531771,
+      "persist_commit_ms": 251.796608,
+      "sdk_query_ms": 0.806018,
+      "backup_ms": 45.285121,
+      "restore_and_sdk_ms": 210.477076,
+      "client_envelope_encode_ms": 0.072263
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 6,
+      "batch_ms": 912.635703,
+      "request_process_ms": 9.497247,
+      "persist_commit_ms": 201.191901,
+      "sdk_query_ms": 1.22902,
+      "backup_ms": 39.553795,
+      "restore_and_sdk_ms": 276.07444,
+      "client_envelope_encode_ms": 0.147905
+    },
+    {
+      "independent_request_databases_per_batch": 1,
+      "repeat": 7,
+      "batch_ms": 975.744901,
+      "request_process_ms": 13.951524,
+      "persist_commit_ms": 268.137987,
+      "sdk_query_ms": 1.637352,
+      "backup_ms": 41.944788,
+      "restore_and_sdk_ms": 258.197833,
+      "client_envelope_encode_ms": 0.126539
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 1,
+      "batch_ms": 3220.470396,
+      "request_process_ms": 99.487239,
+      "persist_commit_ms": 892.418136,
+      "sdk_query_ms": 3.707116,
+      "backup_ms": 135.412857,
+      "restore_and_sdk_ms": 797.522519,
+      "client_envelope_encode_ms": 0.37740599999999996
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 2,
+      "batch_ms": 2674.883396,
+      "request_process_ms": 46.292807,
+      "persist_commit_ms": 724.804619,
+      "sdk_query_ms": 2.6553579999999997,
+      "backup_ms": 115.94807300000001,
+      "restore_and_sdk_ms": 712.704586,
+      "client_envelope_encode_ms": 0.271815
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 3,
+      "batch_ms": 2669.308777,
+      "request_process_ms": 30.343488,
+      "persist_commit_ms": 691.5676480000001,
+      "sdk_query_ms": 2.776334,
+      "backup_ms": 124.242897,
+      "restore_and_sdk_ms": 692.155536,
+      "client_envelope_encode_ms": 0.2874
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 4,
+      "batch_ms": 2679.190813,
+      "request_process_ms": 33.950449000000006,
+      "persist_commit_ms": 778.28415,
+      "sdk_query_ms": 3.546895,
+      "backup_ms": 98.52884900000001,
+      "restore_and_sdk_ms": 721.6200550000001,
+      "client_envelope_encode_ms": 0.34126100000000004
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 5,
+      "batch_ms": 3058.591358,
+      "request_process_ms": 43.640561,
+      "persist_commit_ms": 1290.9845159999998,
+      "sdk_query_ms": 3.533024,
+      "backup_ms": 70.97616000000001,
+      "restore_and_sdk_ms": 649.114259,
+      "client_envelope_encode_ms": 0.318204
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 6,
+      "batch_ms": 2779.489662,
+      "request_process_ms": 36.670963,
+      "persist_commit_ms": 789.826237,
+      "sdk_query_ms": 3.417147,
+      "backup_ms": 112.50647699999999,
+      "restore_and_sdk_ms": 720.959198,
+      "client_envelope_encode_ms": 0.389044
+    },
+    {
+      "independent_request_databases_per_batch": 4,
+      "repeat": 7,
+      "batch_ms": 2678.639861,
+      "request_process_ms": 41.741395,
+      "persist_commit_ms": 732.7921009999999,
+      "sdk_query_ms": 3.0951429999999998,
+      "backup_ms": 102.783389,
+      "restore_and_sdk_ms": 730.90392,
+      "client_envelope_encode_ms": 0.264853
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 1,
+      "batch_ms": 11708.610022,
+      "request_process_ms": 1189.2345429999998,
+      "persist_commit_ms": 4306.567654,
+      "sdk_query_ms": 11.591950999999998,
+      "backup_ms": 347.70963300000005,
+      "restore_and_sdk_ms": 2719.042237,
+      "client_envelope_encode_ms": 1.073546
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 2,
+      "batch_ms": 10302.025631,
+      "request_process_ms": 215.663803,
+      "persist_commit_ms": 3025.128384,
+      "sdk_query_ms": 10.856311000000005,
+      "backup_ms": 347.667806,
+      "restore_and_sdk_ms": 2778.61658,
+      "client_envelope_encode_ms": 0.983457
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 3,
+      "batch_ms": 8169.428449,
+      "request_process_ms": 146.68873100000002,
+      "persist_commit_ms": 2507.9149899999998,
+      "sdk_query_ms": 9.352166,
+      "backup_ms": 256.719979,
+      "restore_and_sdk_ms": 2176.322598,
+      "client_envelope_encode_ms": 0.9002139999999998
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 4,
+      "batch_ms": 7809.309219,
+      "request_process_ms": 101.167027,
+      "persist_commit_ms": 2341.9620139999997,
+      "sdk_query_ms": 9.843481999999998,
+      "backup_ms": 248.524806,
+      "restore_and_sdk_ms": 2016.8328439999996,
+      "client_envelope_encode_ms": 0.931315
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 5,
+      "batch_ms": 7625.57172,
+      "request_process_ms": 89.87250600000002,
+      "persist_commit_ms": 2235.5517919999998,
+      "sdk_query_ms": 9.489759999999999,
+      "backup_ms": 241.15106400000002,
+      "restore_and_sdk_ms": 1969.4467390000004,
+      "client_envelope_encode_ms": 0.9437420000000001
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 6,
+      "batch_ms": 7713.376299,
+      "request_process_ms": 90.54784599999999,
+      "persist_commit_ms": 2256.893789,
+      "sdk_query_ms": 9.622684,
+      "backup_ms": 281.34503900000004,
+      "restore_and_sdk_ms": 2009.1271300000003,
+      "client_envelope_encode_ms": 0.8959079999999999
+    },
+    {
+      "independent_request_databases_per_batch": 16,
+      "repeat": 7,
+      "batch_ms": 8143.943049,
+      "request_process_ms": 94.381487,
+      "persist_commit_ms": 2631.164394,
+      "sdk_query_ms": 9.422261,
+      "backup_ms": 257.675625,
+      "restore_and_sdk_ms": 2072.4024019999997,
+      "client_envelope_encode_ms": 0.853866
+    }
+  ],
+  "memory": {
+    "max_heap_inuse_after_gc_bytes": 43794432,
+    "mean_heap_alloc_after_gc_bytes": 28812072,
+    "total_allocated_sum_bytes": 10502329336,
+    "request_database_count": 147,
+    "process_count_including_restore": 294
+  },
+  "client_note": "Actual Core/PQC SDK view JSON envelope from the isolated worker is passed to clients/pqc06-preview/perf-test.mjs for JavaScript parser timing."
+}

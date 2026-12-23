@@ -1,0 +1,30 @@
+{
+  "schema": "LQC-INFRA-TEST-EVIDENCE-V1",
+  "scope": "TEST_ONLY_NO_AUTHORITY_NO_MAINNET",
+  "chain_id": "lqc-replace-with-test-chain-id",
+  "test_run_complete": false,
+  "network_binding": {
+    "cosmos_chain_id": "lqc-replace-with-test-chain-id",
+    "evm_chain_id": 0,
+    "bech32_prefix": "REPLACE",
+    "base_denom": "REPLACE"
+  },
+  "pqc_compatibility": {
+    "core_profile": "REPLACE_WITH_OBSERVED_PROFILE",
+    "sdk_profile": "REPLACE_WITH_OBSERVED_PROFILE",
+    "client_profile": "REPLACE_WITH_OBSERVED_PROFILE",
+    "config_check_passed": false,
+    "mainnet_authority": false
+  },
+  "storage_trial": {
+    "primary_device_id": "REPLACE_WITH_OBSERVED_DEVICE_ID",
+    "recovery_device_id": "REPLACE_WITH_DIFFERENT_DEVICE_ID",
+    "written_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "readback_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "restored_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "backup_completed": false,
+    "restore_completed": false
+  },
+  "nodes": [],
+  "evidence_files": []
+}

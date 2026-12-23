@@ -1,0 +1,50 @@
+{
+  "TestPQC06DisplayDecimalPrecision/fixture": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "23",
+    "version": "1",
+    "registrationSequence": "1",
+    "disposition": "PREVIEW_ONLY"
+  },
+  "TestPQC06DisplayDecimalPrecision/javascript_limit": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "9007199254740991",
+    "version": "9007199254740991",
+    "registrationSequence": "9007199254740991",
+    "disposition": "PREVIEW_ONLY"
+  },
+  "TestPQC06DisplayDecimalPrecision/above_javascript_limit": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "9007199254740993",
+    "version": "9007199254740995",
+    "registrationSequence": "9007199254740997",
+    "disposition": "PREVIEW_ONLY"
+  },
+  "TestPQC06DisplayDecimalPrecision/largest_supported": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "9223372036854775807",
+    "version": "18446744073709551614",
+    "registrationSequence": "18446744073709551613",
+    "disposition": "PREVIEW_ONLY"
+  },
+  "TestPQC06DisplayFromSyntheticQuery/fixture": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "23",
+    "version": "1",
+    "registrationSequence": "1",
+    "disposition": "PREVIEW_ONLY"
+  },
+  "TestPQC06DisplayFromSyntheticQuery/large_counters": {
+    "schema": "PQC06-TEST-PREVIEW-DISPLAY-V1",
+    "scope": "PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN",
+    "height": "9007199254740993",
+    "version": "9007199254740995",
+    "registrationSequence": "9007199254740997",
+    "disposition": "PREVIEW_ONLY"
+  }
+}

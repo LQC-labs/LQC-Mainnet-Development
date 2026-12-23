@@ -1,0 +1,1082 @@
+[
+  {
+    "leftCase": "draft",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "draft",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "draft",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "draft",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "draft",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "draft",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "submitted",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "review",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "LEFT_LOWER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "closed",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "cancelled",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "draft",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "DRAFT",
+        "version": 1,
+        "revision": 0,
+        "tick": 0,
+        "expiryTick": 5,
+        "hash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "submitted",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "SUBMITTED",
+        "version": 2,
+        "revision": 1,
+        "tick": 1,
+        "expiryTick": 5,
+        "hash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "review",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "different-version",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "IN_REVIEW",
+        "version": 3,
+        "revision": 2,
+        "tick": 2,
+        "expiryTick": 5,
+        "hash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d"
+      },
+      "versionOrder": "LEFT_HIGHER",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "closed",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "CLOSED_NO_ACTION",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "cancelled",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "same-version-different",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "CANCELLED",
+        "version": 4,
+        "revision": 3,
+        "tick": 3,
+        "expiryTick": 5,
+        "hash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": false,
+      "requestEqual": false,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "leftCase": "expired",
+    "rightCase": "expired",
+    "result": {
+      "schema": "PQC06-TEST-REPORT-COMPARISON-V1",
+      "scope": "PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN",
+      "kind": "matched",
+      "left": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "right": {
+        "status": "EXPIRED",
+        "version": 4,
+        "revision": 3,
+        "tick": 5,
+        "expiryTick": 5,
+        "hash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6"
+      },
+      "versionOrder": "EQUAL",
+      "hashEqual": true,
+      "requestEqual": true,
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  }
+]

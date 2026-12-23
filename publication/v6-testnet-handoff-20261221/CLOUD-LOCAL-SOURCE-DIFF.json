@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "local": 274,
+    "cloud": 265,
+    "integrated": 274
+  },
+  "cloud_only": [],
+  "local_only": [
+    "app/pqc05wallet/pqc06_integrated_performance_test.go",
+    "app/pqc05wallet/pqc06_test_request_batch.go",
+    "app/pqc06_test_request_batch.go",
+    "app/pqc06batchtest/concurrency_test.go",
+    "app/pqc06batchtest/cumulative_test.go",
+    "clients/pqc06-preview/batch-perf.mjs",
+    "clients/pqc06-preview/batch-state.mjs",
+    "clients/pqc06-preview/batch-state.test.mjs",
+    "clients/pqc06-preview/perf-test.mjs"
+  ],
+  "cloud_different_common": [
+    "app/pqc06_test_request_service.go"
+  ],
+  "integrated_added_vs_local": [],
+  "integrated_removed_vs_local": [],
+  "integrated_changed_vs_local": [
+    "cmd/lqcd/main_test.go"
+  ],
+  "node_evmrpc_sha256": "7f791e1a0bd48ad0af399b59cafe9c687a3645d9f283815d458db0f43914a2b4",
+  "node_evmrpc_equal_cloud": true
+}

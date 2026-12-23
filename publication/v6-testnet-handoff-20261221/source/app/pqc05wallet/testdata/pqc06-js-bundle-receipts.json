@@ -1,0 +1,362 @@
+[
+  {
+    "dataset": "client",
+    "pair": "draft_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"19639b935c49177e701798810b9b0dcfb8fdef44c31bbe7017c6fe2fb3161c4f\",\"bytes\":8246,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "draft_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"39f6c772bf132ddea9bfe3e4d61bc849ef6d9d6df14e0c64a0038e8a27cde365\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "draft_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"02d42cc4ce6a294f85498b4be48e923bf9281cd432c3e958b62d0d6386765436\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "draft_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"0bc801782ee6e886109e7ec98d2650a5a251493f12a561ad877f8153ade3b8d8\",\"bytes\":8318,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "draft_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"e5535f9ecfebd931ef4b9abf4a762ee8c5fadccc2616ccce3e01982b20e20b0c\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "draft_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"67c3abcfae34eadc4ebc33888037c25b2a5dadeb4063061ec18f56f0c89298cf\",\"bytes\":8273,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"2389be0f880f597f1fd421a9dbdf61d581cce2c4e41394500049888c2250d6c1\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"11fe6a93fd580f65ce2286fb80aa28bb96aaaa95a6d574553339828ffb1d5fcb\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4c439e098ea24b1cbe597f27596c3bcbf83756946b8d8fb94878fff725686e59\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4c34b437b68e18e49b7a34fb08db0bc352469d8c08b646ed25901b78f3a4e486\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"a200ae990d574b084c22d362746130a779991ac62610793e5799829ca7960c36\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "submitted_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"b3e90d1d3a38629229269dbd9e10c8680e7b3b3c93ee7376b5985573095acbc1\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"c4ad851956a425b7b32704b65d57243f7374b20c1c4486b6fc051b4b3c523282\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"678eb0c78a58cdbaa494b4af80fe31b3d9030f1775787de8450c5a9a3da01ac4\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"5389c99cdfafa2cff60ec174209b5c586ad8cc643ea7f253a2a8aa5a539fa858\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"88abd012b003d3ad81017b4f8e8165929ec3dc6b7c8df51386594b84354258b9\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"ad6fc69611ce2e31f79f3de00e598f5e79fddec8f60e552ad0bb28c774194158\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "review_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"cb19f33182d6e460012ecae4bb562618b407ce9b2475ac28134320865dce920d\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"8742240e5e0e0fbc096b528d0c14e95f9c5157de3edca249135e64861bc57eb4\",\"bytes\":8319,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"73863c80bf369c412fcf54f623d86181ca74169bb67aad77e556829c3e8f06f0\",\"bytes\":8339,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"3b9f04cb0f287a0b4fd8f315632d70acaaff0ffb1229bf0ef1ed6f4026949a1a\",\"bytes\":8339,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"2c4779e2564bfa81dc2e402da65eee42f5bf40d68370b0cf00895a441a3fe6db\",\"bytes\":8356,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"15a947fb735d886eb85d84e67f941ac30663cccf1f8c9ae8cf7e108b4d1feb90\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "closed_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"d3c8acec9b2506f5bddedee387c547c1b2ad9ebf75194665225356de1a997d06\",\"bytes\":8328,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"ad274b3f6be09a318780d028d10b8acc363699c31db4688e2edef736acd8ea66\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"7ed2014fcfc078c18f0fa610efcbdbfd07911478b4097f6552071d38fb067415\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"3982c7d49f17ad42de0deab0197d6000b4d1b8cdfe5864d7fdeb914f0b4e7194\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"bdbb6c328714419e79323c6ce21de0f05e65f6a74ea506f5b1646038904e56c4\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"46eb9fe7ebfa0dcb3de6568d438bef930bbd2429b905faebea838576ac07dc31\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "cancelled_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"1fd5edd1b530fd98f090cfee7c125db5c95599becb1c16409540d4c56f3bc42f\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"6a5e1c40e84dc069a71a6af9abcede9878ca9554da1668b8204a35336499d662\",\"bytes\":8274,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"45d00eb529251106915cdd2a5d08bf7f4d29fe574729a343c9d71a6861d74df2\",\"bytes\":8294,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"a5973ce61be9ffdc3a7f6b39bdd9502944882c74f9280afa98b8039c1afd3b34\",\"bytes\":8294,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"473b1768baf550b5623df0a15b8299f12448f1b975e9f657a112082940722802\",\"bytes\":8328,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4f4302783d2340563357a24f3e0bf00162b63833b5196361e4477e403a6c093e\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "client",
+    "pair": "expired_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"e11fd1c639b96150bde408f269a5d470083b1e5a8270befa93c8cbe008df55c1\",\"bytes\":8266,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"19639b935c49177e701798810b9b0dcfb8fdef44c31bbe7017c6fe2fb3161c4f\",\"bytes\":8246,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"39f6c772bf132ddea9bfe3e4d61bc849ef6d9d6df14e0c64a0038e8a27cde365\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"02d42cc4ce6a294f85498b4be48e923bf9281cd432c3e958b62d0d6386765436\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"0bc801782ee6e886109e7ec98d2650a5a251493f12a561ad877f8153ade3b8d8\",\"bytes\":8318,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"e5535f9ecfebd931ef4b9abf4a762ee8c5fadccc2616ccce3e01982b20e20b0c\",\"bytes\":8283,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "draft_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"67c3abcfae34eadc4ebc33888037c25b2a5dadeb4063061ec18f56f0c89298cf\",\"bytes\":8273,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"2389be0f880f597f1fd421a9dbdf61d581cce2c4e41394500049888c2250d6c1\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"11fe6a93fd580f65ce2286fb80aa28bb96aaaa95a6d574553339828ffb1d5fcb\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4c439e098ea24b1cbe597f27596c3bcbf83756946b8d8fb94878fff725686e59\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4c34b437b68e18e49b7a34fb08db0bc352469d8c08b646ed25901b78f3a4e486\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"a200ae990d574b084c22d362746130a779991ac62610793e5799829ca7960c36\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "submitted_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"b3e90d1d3a38629229269dbd9e10c8680e7b3b3c93ee7376b5985573095acbc1\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"c4ad851956a425b7b32704b65d57243f7374b20c1c4486b6fc051b4b3c523282\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"678eb0c78a58cdbaa494b4af80fe31b3d9030f1775787de8450c5a9a3da01ac4\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"5389c99cdfafa2cff60ec174209b5c586ad8cc643ea7f253a2a8aa5a539fa858\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"88abd012b003d3ad81017b4f8e8165929ec3dc6b7c8df51386594b84354258b9\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"ad6fc69611ce2e31f79f3de00e598f5e79fddec8f60e552ad0bb28c774194158\",\"bytes\":8303,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "review_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"cb19f33182d6e460012ecae4bb562618b407ce9b2475ac28134320865dce920d\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"LEFT_LOWER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"8742240e5e0e0fbc096b528d0c14e95f9c5157de3edca249135e64861bc57eb4\",\"bytes\":8319,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"73863c80bf369c412fcf54f623d86181ca74169bb67aad77e556829c3e8f06f0\",\"bytes\":8339,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"3b9f04cb0f287a0b4fd8f315632d70acaaff0ffb1229bf0ef1ed6f4026949a1a\",\"bytes\":8339,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"2c4779e2564bfa81dc2e402da65eee42f5bf40d68370b0cf00895a441a3fe6db\",\"bytes\":8356,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"15a947fb735d886eb85d84e67f941ac30663cccf1f8c9ae8cf7e108b4d1feb90\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "closed_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"d3c8acec9b2506f5bddedee387c547c1b2ad9ebf75194665225356de1a997d06\",\"bytes\":8328,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"ad274b3f6be09a318780d028d10b8acc363699c31db4688e2edef736acd8ea66\",\"bytes\":8284,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"7ed2014fcfc078c18f0fa610efcbdbfd07911478b4097f6552071d38fb067415\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"3982c7d49f17ad42de0deab0197d6000b4d1b8cdfe5864d7fdeb914f0b4e7194\",\"bytes\":8304,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"bdbb6c328714419e79323c6ce21de0f05e65f6a74ea506f5b1646038904e56c4\",\"bytes\":8338,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"46eb9fe7ebfa0dcb3de6568d438bef930bbd2429b905faebea838576ac07dc31\",\"bytes\":8286,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "cancelled_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"1fd5edd1b530fd98f090cfee7c125db5c95599becb1c16409540d4c56f3bc42f\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_draft",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"6a5e1c40e84dc069a71a6af9abcede9878ca9554da1668b8204a35336499d662\",\"bytes\":8274,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"DRAFT\",\"version\":1,\"revision\":0,\"tick\":0,\"expiryTick\":5,\"hash\":\"0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_submitted",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"45d00eb529251106915cdd2a5d08bf7f4d29fe574729a343c9d71a6861d74df2\",\"bytes\":8294,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"SUBMITTED\",\"version\":2,\"revision\":1,\"tick\":1,\"expiryTick\":5,\"hash\":\"7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_review",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"a5973ce61be9ffdc3a7f6b39bdd9502944882c74f9280afa98b8039c1afd3b34\",\"bytes\":8294,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"different-version\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"IN_REVIEW\",\"version\":3,\"revision\":2,\"tick\":2,\"expiryTick\":5,\"hash\":\"24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d\"},\"versionOrder\":\"LEFT_HIGHER\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_closed",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"473b1768baf550b5623df0a15b8299f12448f1b975e9f657a112082940722802\",\"bytes\":8328,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"CLOSED_NO_ACTION\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_cancelled",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"4f4302783d2340563357a24f3e0bf00162b63833b5196361e4477e403a6c093e\",\"bytes\":8293,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"same-version-different\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"CANCELLED\",\"version\":4,\"revision\":3,\"tick\":3,\"expiryTick\":5,\"hash\":\"dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":false,\"requestEqual\":false,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  },
+  {
+    "dataset": "go",
+    "pair": "expired_expired",
+    "receipt": "{\"schema\":\"PQC06-TEST-BUNDLE-FILE-RECEIPT-V1\",\"scope\":\"PQC06-LOCAL-TEST-FILE-RECHECK-NOT-A-CHAIN\",\"sha256\":\"e11fd1c639b96150bde408f269a5d470083b1e5a8270befa93c8cbe008df55c1\",\"bytes\":8266,\"comparison\":{\"schema\":\"PQC06-TEST-REPORT-COMPARISON-V1\",\"scope\":\"PQC06-SUPPLIED-LOCAL-TEST-COMPARISON-NOT-A-CHAIN\",\"kind\":\"matched\",\"left\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"right\":{\"status\":\"EXPIRED\",\"version\":4,\"revision\":3,\"tick\":5,\"expiryTick\":5,\"hash\":\"234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6\"},\"versionOrder\":\"EQUAL\",\"hashEqual\":true,\"requestEqual\":true,\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"},\"authority\":\"NO_AUTHORIZATION\",\"rolloutStatus\":\"MAINNET_NO_GO\"}"
+  }
+]

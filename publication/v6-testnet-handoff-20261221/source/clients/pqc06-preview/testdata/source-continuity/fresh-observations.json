@@ -1,0 +1,704 @@
+[
+  {
+    "case": "draft",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 1,
+        "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "DRAFT",
+          "revision": 0,
+          "tick": 0,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 1,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 1,
+        "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "DRAFT",
+          "revision": 0,
+          "tick": 0,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 1,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 1,
+        "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "DRAFT",
+          "revision": 0,
+          "tick": 0,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 1,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 1,
+        "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "DRAFT",
+          "revision": 0,
+          "tick": 0,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 1,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 1,
+      "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 1,
+      "commitHash": "0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "case": "submitted",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 2,
+        "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "SUBMITTED",
+          "revision": 1,
+          "tick": 1,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 2,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 2,
+        "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "SUBMITTED",
+          "revision": 1,
+          "tick": 1,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 2,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 2,
+        "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "SUBMITTED",
+          "revision": 1,
+          "tick": 1,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 2,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 2,
+        "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "SUBMITTED",
+          "revision": 1,
+          "tick": 1,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 2,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 2,
+      "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 2,
+      "commitHash": "7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "case": "review",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 3,
+        "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "IN_REVIEW",
+          "revision": 2,
+          "tick": 2,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 3,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 3,
+        "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "IN_REVIEW",
+          "revision": 2,
+          "tick": 2,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 3,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 3,
+        "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "IN_REVIEW",
+          "revision": 2,
+          "tick": 2,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 3,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 3,
+        "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "IN_REVIEW",
+          "revision": 2,
+          "tick": 2,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 3,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 3,
+      "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 3,
+      "commitHash": "24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "case": "closed",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CLOSED_NO_ACTION",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CLOSED_NO_ACTION",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CLOSED_NO_ACTION",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CLOSED_NO_ACTION",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "case": "cancelled",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CANCELLED",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CANCELLED",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CANCELLED",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "CANCELLED",
+          "revision": 3,
+          "tick": 3,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  },
+  {
+    "case": "expired",
+    "sourceBefore": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "EXPIRED",
+          "revision": 3,
+          "tick": 5,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restored": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "EXPIRED",
+          "revision": 3,
+          "tick": 5,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "reopened": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "EXPIRED",
+          "revision": 3,
+          "tick": 5,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "sourceAfter": {
+      "core": {
+        "scope": "PQC06-LOCAL-REQUEST-PROCESSOR-NOT-A-CHAIN",
+        "storageVersion": 4,
+        "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+        "request": {
+          "schema": "PQC06-TEST-REQUEST-STATE-V1",
+          "scope": "PQC06-SYNTHETIC-REQUEST-QUEUE-NOT-A-CHAIN",
+          "requestId": "fixture-request-0001",
+          "status": "EXPIRED",
+          "revision": 3,
+          "tick": 5,
+          "expiryTick": 5,
+          "authority": "NO_AUTHORIZATION",
+          "rolloutStatus": "MAINNET_NO_GO"
+        },
+        "authority": "NO_AUTHORIZATION",
+        "rolloutStatus": "MAINNET_NO_GO"
+      },
+      "walletRegistered": false,
+      "walletStorageVersion": 4,
+      "relationship": "SAME_TEST_CHECKPOINT_NO_ACCOUNT_OR_AUTHORIZATION_LINK"
+    },
+    "restoreDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "RESTORE",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    },
+    "reopenDiagnostic": {
+      "schema": "PQC06-TEST-RECOVERY-DIAGNOSTIC-V1",
+      "scope": "PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN",
+      "operation": "REOPEN",
+      "result": "COMPLETE",
+      "stage": "COMPLETE",
+      "storageVersion": 4,
+      "commitHash": "234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6",
+      "authority": "NO_AUTHORIZATION",
+      "rolloutStatus": "MAINNET_NO_GO"
+    }
+  }
+]
