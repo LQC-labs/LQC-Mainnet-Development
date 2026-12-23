@@ -1,0 +1,16 @@
+=== RUN   TestSyntheticMultiValidatorTestGenesis
+=== RUN   TestSyntheticMultiValidatorTestGenesis/power-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/profile-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/denom-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/supply-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/duplicate-key
+=== NAME  TestSyntheticMultiValidatorTestGenesis
+    multi_validator_testnet_test.go:179: synthetic 4-validator TEST InitChain PASS: unique public keys, four equal powers, consistent bonded supply, no gentx/private keys/node start/block/commit
+--- PASS: TestSyntheticMultiValidatorTestGenesis (0.39s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/power-mismatch (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/profile-mismatch (0.00s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/denom-mismatch (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/supply-mismatch (0.00s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/duplicate-key (0.00s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	0.661s

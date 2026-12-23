@@ -1,0 +1,24 @@
+=== RUN   TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore
+    multi_validator_persistent_test.go:107: four independent persistent TEST DBs match: genesis_sha256=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc commit_version=1 commit_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4; restart+backup+restore PASS
+--- PASS: TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore (8.84s)
+=== RUN   TestSyntheticMultiValidatorTestGenesis
+=== RUN   TestSyntheticMultiValidatorTestGenesis/duplicate-key
+=== RUN   TestSyntheticMultiValidatorTestGenesis/power-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/profile-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/denom-mismatch
+=== RUN   TestSyntheticMultiValidatorTestGenesis/supply-mismatch
+=== NAME  TestSyntheticMultiValidatorTestGenesis
+    multi_validator_testnet_test.go:220: synthetic 4-validator TEST InitChain PASS: genesis=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 init_app_hash=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4 power=1 height=0 commit=false
+--- PASS: TestSyntheticMultiValidatorTestGenesis (0.48s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/duplicate-key (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/power-mismatch (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/profile-mismatch (0.00s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/denom-mismatch (0.01s)
+    --- PASS: TestSyntheticMultiValidatorTestGenesis/supply-mismatch (0.00s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	9.623s
+=== RUN   TestPQC06CoreNativeOfflineIntegration
+    pqc06_core_native_integration_test.go:132: COMBINED_CORE_PQC_MULTIVALIDATOR validators=4 power=4 base=atest display=test native_amount=1.234567890123456789 committed_height=0 fixture_height=9007199254740993 scope=PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN
+--- PASS: TestPQC06CoreNativeOfflineIntegration (0.39s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	0.701s

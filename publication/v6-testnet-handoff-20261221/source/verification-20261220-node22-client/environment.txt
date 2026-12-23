@@ -1,0 +1,5 @@
+Node=/opt/node-v22.16.0/bin/node v22.16.0
+Go=/usr/local/go/bin/go go1.25.9
+Go flags: GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local -buildvcs=false -tags='pqc05cross pqc06cross'
+Network policy: existing per-process seccomp deny filter inherited by TEST children; no policy changes
+Disk before/after work: /home/user/lqc-work, target >=100GB, observed ~441GB available

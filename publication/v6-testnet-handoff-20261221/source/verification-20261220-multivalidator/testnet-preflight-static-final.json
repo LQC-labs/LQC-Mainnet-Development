@@ -1,0 +1,93 @@
+{
+  "schema": "LQC-UNIFIED-TESTNET-PQC-PREFLIGHT-V1",
+  "scope": "TEST_ONLY_NO_NODE_START_NO_STORAGE_WRITE",
+  "preflight_schema": "LQC-LOCAL-TESTNET-PREFLIGHT-V1",
+  "evidence_schema": "LQC-INFRA-TEST-EVIDENCE-V1",
+  "testnet_preflight": {
+    "schema": "LQC-LOCAL-TESTNET-PREFLIGHT-V1",
+    "scope": "LOCAL_TEST_NO_NODE_START_NO_STORAGE_WRITE",
+    "status": "STATIC_TOPOLOGY_VALID",
+    "chain_id": "lqc-devnet-test-1",
+    "network": {
+      "cosmos_chain_id": "lqc-devnet-test-1",
+      "evm_chain_id": 917001,
+      "bech32_prefix": "lqctest",
+      "base_denom": "atest"
+    },
+    "node_count": 3,
+    "node_plan": [
+      {
+        "moniker": "validator-a",
+        "node_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "p2p_port": 27656,
+        "rpc_port": 27657,
+        "data_relpath": "node-a",
+        "persistent_peers": [
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@127.0.0.1:27666",
+          "cccccccccccccccccccccccccccccccccccccccc@127.0.0.1:27676"
+        ]
+      },
+      {
+        "moniker": "validator-b",
+        "node_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "p2p_port": 27666,
+        "rpc_port": 27667,
+        "data_relpath": "node-b",
+        "persistent_peers": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@127.0.0.1:27656",
+          "cccccccccccccccccccccccccccccccccccccccc@127.0.0.1:27676"
+        ]
+      },
+      {
+        "moniker": "validator-c",
+        "node_id": "cccccccccccccccccccccccccccccccccccccccc",
+        "p2p_port": 27676,
+        "rpc_port": 27677,
+        "data_relpath": "node-c",
+        "persistent_peers": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@127.0.0.1:27656",
+          "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@127.0.0.1:27666"
+        ]
+      }
+    ],
+    "storage_targets": [
+      {
+        "role": "primary",
+        "mount_point": "/mnt/r2-primary",
+        "expected_source": null,
+        "observed_source": null,
+        "filesystem": null,
+        "required_free_bytes": 107374182400,
+        "free_bytes": null,
+        "status": "MOUNT_NOT_PRESENT"
+      },
+      {
+        "role": "recovery",
+        "mount_point": "/mnt/r2-recovery",
+        "expected_source": null,
+        "observed_source": null,
+        "filesystem": null,
+        "required_free_bytes": 107374182400,
+        "free_bytes": null,
+        "status": "MOUNT_NOT_PRESENT"
+      }
+    ],
+    "recovery_plan_status": "SEPARATE_TARGET_REQUIRED",
+    "storage_probe": "BLOCKED_OR_UNVERIFIED",
+    "can_start_nodes": false,
+    "can_write_storage": false,
+    "operational_status": "NOT_TESTED",
+    "required_before_multinode_or_r2_test": [
+      "operator-recorded R2 device identities and separate recovery target",
+      "authorized R2 write/read-back and restore trial",
+      "network-enabled isolated multi-node runner approval",
+      "node/key/startup and consensus tests in the approved environment"
+    ]
+  },
+  "evidence_status": "NOT_SUPPLIED",
+  "pqc_compatibility": "NOT_ESTABLISHED",
+  "status": "TESTNET_STATIC_PREFLIGHT_ONLY",
+  "can_start_nodes": false,
+  "can_write_storage": false,
+  "can_claim_public_testnet_pass": false
+}

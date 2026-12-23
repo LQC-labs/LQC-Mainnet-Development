@@ -1,0 +1,5716 @@
+TAP version 13
+# Subtest: actual independent reopen four observations match six continuity records
+ok 1 - actual independent reopen four observations match six continuity records
+  ---
+  duration_ms: 8.865087
+  type: 'test'
+  ...
+# Subtest: different record hash clearly separates matching and different rows
+ok 2 - different record hash clearly separates matching and different rows
+  ---
+  duration_ms: 1.043019
+  type: 'test'
+  ...
+# Subtest: each archive step is required; unknown keys are not accepted
+ok 3 - each archive step is required; unknown keys are not accepted
+  ---
+  duration_ms: 0.968749
+  type: 'test'
+  ...
+# Subtest: each archive field remains required and typed
+ok 4 - each archive field remains required and typed
+  ---
+  duration_ms: 8.88709
+  type: 'test'
+  ...
+# Subtest: scope, storage version, marker, and immutable empty wallet state are enforced
+ok 5 - scope, storage version, marker, and immutable empty wallet state are enforced
+  ---
+  duration_ms: 1.037162
+  type: 'test'
+  ...
+# Subtest: zero or noncanonical hash cannot produce a comparison
+ok 6 - zero or noncanonical hash cannot produce a comparison
+  ---
+  duration_ms: 0.562395
+  type: 'test'
+  ...
+# Subtest: duplicate record fields and duplicate step labels are rejected
+ok 7 - duplicate record fields and duplicate step labels are rejected
+  ---
+  duration_ms: 0.386549
+  type: 'test'
+  ...
+# Subtest: reference records must be complete and internally paired
+ok 8 - reference records must be complete and internally paired
+  ---
+  duration_ms: 0.257665
+  type: 'test'
+  ...
+# Subtest: malformed, unsupported and oversized files are unavailable
+ok 9 - malformed, unsupported and oversized files are unavailable
+  ---
+  duration_ms: 1.267604
+  type: 'test'
+  ...
+# Subtest: two local JSON files display matching rows in either selection order
+ok 10 - two local JSON files display matching rows in either selection order
+  ---
+  duration_ms: 2.860687
+  type: 'test'
+  ...
+# Subtest: replacing a valid file with invalid data removes previous result
+ok 11 - replacing a valid file with invalid data removes previous result
+  ---
+  duration_ms: 0.74239
+  type: 'test'
+  ...
+# Subtest: file read failure and clearing never retain results
+ok 12 - file read failure and clearing never retain results
+  ---
+  duration_ms: 0.611272
+  type: 'test'
+  ...
+# Subtest: stale file read cannot override cleared or newly selected pair
+ok 13 - stale file read cannot override cleared or newly selected pair
+  ---
+  duration_ms: 0.680716
+  type: 'test'
+  ...
+# Subtest: exact generated program binds actual sample without changing other panels
+ok 14 - exact generated program binds actual sample without changing other panels
+  ---
+  duration_ms: 12.323245
+  type: 'test'
+  ...
+# Subtest: four independently reopened DB observations match the historical records
+ok 15 - four independently reopened DB observations match the historical records
+  ---
+  duration_ms: 0.213209
+  type: 'test'
+  ...
+# Subtest: new SDK replay records reconcile with original checkpoint records in client
+ok 16 - new SDK replay records reconcile with original checkpoint records in client
+  ---
+  duration_ms: 0.357019
+  type: 'test'
+  ...
+# Subtest: two independently reopened version three DB copies agree
+ok 17 - two independently reopened version three DB copies agree
+  ---
+  duration_ms: 0.096566
+  type: 'test'
+  ...
+# Subtest: parses a complete Core and SDK batch observation at the exact checkpoint
+ok 18 - parses a complete Core and SDK batch observation at the exact checkpoint
+  ---
+  duration_ms: 0.55796
+  type: 'test'
+  ...
+# Subtest: rejects checkpoint, authorization, and record count mismatches
+ok 19 - rejects checkpoint, authorization, and record count mismatches
+  ---
+  duration_ms: 0.523152
+  type: 'test'
+  ...
+# Subtest: rejects an invalid transition state and duplicate object fields
+ok 20 - rejects an invalid transition state and duplicate object fields
+  ---
+  duration_ms: 0.3099
+  type: 'test'
+  ...
+# Subtest: rejects oversized client data
+ok 21 - rejects oversized client data
+  ---
+  duration_ms: 0.115917
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/fixture
+ok 22 - actual Go display TestPQC06DisplayDecimalPrecision/fixture
+  ---
+  duration_ms: 0.698978
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/javascript_limit
+ok 23 - actual Go display TestPQC06DisplayDecimalPrecision/javascript_limit
+  ---
+  duration_ms: 0.179077
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/above_javascript_limit
+ok 24 - actual Go display TestPQC06DisplayDecimalPrecision/above_javascript_limit
+  ---
+  duration_ms: 0.11078
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayDecimalPrecision/largest_supported
+ok 25 - actual Go display TestPQC06DisplayDecimalPrecision/largest_supported
+  ---
+  duration_ms: 0.173764
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayFromSyntheticQuery/fixture
+ok 26 - actual Go display TestPQC06DisplayFromSyntheticQuery/fixture
+  ---
+  duration_ms: 0.278894
+  type: 'test'
+  ...
+# Subtest: actual Go display TestPQC06DisplayFromSyntheticQuery/large_counters
+ok 27 - actual Go display TestPQC06DisplayFromSyntheticQuery/large_counters
+  ---
+  duration_ms: 0.176701
+  type: 'test'
+  ...
+# Subtest: client unavailable: empty
+ok 28 - client unavailable: empty
+  ---
+  duration_ms: 0.122004
+  type: 'test'
+  ...
+# Subtest: client unavailable: invalid JSON
+ok 29 - client unavailable: invalid JSON
+  ---
+  duration_ms: 0.122044
+  type: 'test'
+  ...
+# Subtest: client unavailable: non-object
+ok 30 - client unavailable: non-object
+  ---
+  duration_ms: 0.1639
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown schema
+ok 31 - client unavailable: unknown schema
+  ---
+  duration_ms: 0.109249
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown scope
+ok 32 - client unavailable: unknown scope
+  ---
+  duration_ms: 0.077815
+  type: 'test'
+  ...
+# Subtest: client unavailable: unknown disposition
+ok 33 - client unavailable: unknown disposition
+  ---
+  duration_ms: 0.074652
+  type: 'test'
+  ...
+# Subtest: client unavailable: missing field
+ok 34 - client unavailable: missing field
+  ---
+  duration_ms: 0.077277
+  type: 'test'
+  ...
+# Subtest: client unavailable: extra field
+ok 35 - client unavailable: extra field
+  ---
+  duration_ms: 0.073895
+  type: 'test'
+  ...
+# Subtest: client unavailable: unformatted numerical field
+ok 36 - client unavailable: unformatted numerical field
+  ---
+  duration_ms: 0.077008
+  type: 'test'
+  ...
+# Subtest: client unavailable: zero sequence
+ok 37 - client unavailable: zero sequence
+  ---
+  duration_ms: 0.15254
+  type: 'test'
+  ...
+# Subtest: client unavailable: leading zero
+ok 38 - client unavailable: leading zero
+  ---
+  duration_ms: 0.167084
+  type: 'test'
+  ...
+# Subtest: client unavailable: height exceeds supported range
+ok 39 - client unavailable: height exceeds supported range
+  ---
+  duration_ms: 0.100731
+  type: 'test'
+  ...
+# Subtest: client unavailable: version exceeds supported range
+ok 40 - client unavailable: version exceeds supported range
+  ---
+  duration_ms: 0.082329
+  type: 'test'
+  ...
+# Subtest: client unavailable: sequence exceeds supported range
+ok 41 - client unavailable: sequence exceeds supported range
+  ---
+  duration_ms: 0.126821
+  type: 'test'
+  ...
+# Subtest: client unavailable: oversized input
+ok 42 - client unavailable: oversized input
+  ---
+  duration_ms: 0.131474
+  type: 'test'
+  ...
+# Subtest: view controller actual fixture -> edit -> large -> invalid -> recover -> clear
+ok 43 - view controller actual fixture -> edit -> large -> invalid -> recover -> clear
+  ---
+  duration_ms: 1.145851
+  type: 'test'
+  ...
+# Subtest: generated browser document embeds module and restricts outgoing connections
+ok 44 - generated browser document embeds module and restricts outgoing connections
+  ---
+  duration_ms: 1.642806
+  type: 'test'
+  ...
+# Subtest: validated local records are fresh and display every paired hash
+ok 45 - validated local records are fresh and display every paired hash
+  ---
+  duration_ms: 0.34701
+  type: 'test'
+  ...
+# Subtest: every required field in every record cannot be missing
+ok 46 - every required field in every record cannot be missing
+  ---
+  duration_ms: 2.812151
+  type: 'test'
+  ...
+# Subtest: every required field in every record has an enforced value or type
+ok 47 - every required field in every record has an enforced value or type
+  ---
+  duration_ms: 2.46371
+  type: 'test'
+  ...
+# Subtest: extra own fields and non-record values remain unavailable
+ok 48 - extra own fields and non-record values remain unavailable
+  ---
+  duration_ms: 1.725016
+  type: 'test'
+  ...
+# Subtest: all three hash pairs must agree and have distinct nonzero hashes
+ok 49 - all three hash pairs must agree and have distinct nonzero hashes
+  ---
+  duration_ms: 0.932061
+  type: 'test'
+  ...
+# Subtest: key order and exact record input remain consistent
+ok 50 - key order and exact record input remain consistent
+  ---
+  duration_ms: 0.372333
+  type: 'test'
+  ...
+# Subtest: invalid input never reuses previous successful validation
+ok 51 - invalid input never reuses previous successful validation
+  ---
+  duration_ms: 0.281
+  type: 'test'
+  ...
+# Subtest: successful view makes one JSON parse not two
+ok 52 - successful view makes one JSON parse not two
+  ---
+  duration_ms: 0.235169
+  type: 'test'
+  ...
+# Subtest: actual fixture maps to exact three stored and restored hash pairs
+ok 53 - actual fixture maps to exact three stored and restored hash pairs
+  ---
+  duration_ms: 0.322996
+  type: 'test'
+  ...
+# Subtest: blank and incomplete records have no data
+ok 54 - blank and incomplete records have no data
+  ---
+  duration_ms: 0.295881
+  type: 'test'
+  ...
+# Subtest: different recorded pair and incorrect scope not shown
+ok 55 - different recorded pair and incorrect scope not shown
+  ---
+  duration_ms: 0.200524
+  type: 'test'
+  ...
+# Subtest: real archived JSON file loads and renders all observations
+ok 56 - real archived JSON file loads and renders all observations
+  ---
+  duration_ms: 1.242501
+  type: 'test'
+  ...
+# Subtest: paste submit and edit clear stale values
+ok 57 - paste submit and edit clear stale values
+  ---
+  duration_ms: 0.626663
+  type: 'test'
+  ...
+# Subtest: invalid and oversized file clear previous output
+ok 58 - invalid and oversized file clear previous output
+  ---
+  duration_ms: 0.661128
+  type: 'test'
+  ...
+# Subtest: read failure clears previous output
+ok 59 - read failure clears previous output
+  ---
+  duration_ms: 0.571349
+  type: 'test'
+  ...
+# Subtest: clear while file reading suppresses late result
+ok 60 - clear while file reading suppresses late result
+  ---
+  duration_ms: 0.73456
+  type: 'test'
+  ...
+# Subtest: newer sample wins a pending unavailable file
+ok 61 - newer sample wins a pending unavailable file
+  ---
+  duration_ms: 0.646792
+  type: 'test'
+  ...
+# Subtest: generated standalone HTML actual sample and prior panel isolation
+ok 62 - generated standalone HTML actual sample and prior panel isolation
+  ---
+  duration_ms: 5.702436
+  type: 'test'
+  ...
+# Subtest: generated inline hashes match offline CSP
+ok 63 - generated inline hashes match offline CSP
+  ---
+  duration_ms: 1.901698
+  type: 'test'
+  ...
+# Subtest: actual record bytes remain unchanged
+ok 64 - actual record bytes remain unchanged
+  ---
+  duration_ms: 0.579036
+  type: 'test'
+  ...
+# Subtest: actual Core SDK records reconcile
+ok 65 - actual Core SDK records reconcile
+  ---
+  duration_ms: 0.149838
+  type: 'test'
+  ...
+# Subtest: missing observation
+ok 66 - missing observation
+  ---
+  duration_ms: 0.176437
+  type: 'test'
+  ...
+# Subtest: version differs
+ok 67 - version differs
+  ---
+  duration_ms: 0.134361
+  type: 'test'
+  ...
+# Subtest: reopened checkpoint differs
+ok 68 - reopened checkpoint differs
+  ---
+  duration_ms: 0.132521
+  type: 'test'
+  ...
+# Subtest: successive checkpoint unchanged
+ok 69 - successive checkpoint unchanged
+  ---
+  duration_ms: 0.144021
+  type: 'test'
+  ...
+# Subtest: inert marker differs
+ok 70 - inert marker differs
+  ---
+  duration_ms: 0.144614
+  type: 'test'
+  ...
+# Subtest: not an empty wallet observation
+ok 71 - not an empty wallet observation
+  ---
+  duration_ms: 0.121019
+  type: 'test'
+  ...
+# Subtest: rollout label differs
+ok 72 - rollout label differs
+  ---
+  duration_ms: 0.12838
+  type: 'test'
+  ...
+# Subtest: incomplete JSON representation
+ok 73 - incomplete JSON representation
+  ---
+  duration_ms: 0.117745
+  type: 'test'
+  ...
+# Subtest: deterministic read-only repeated comparison
+ok 74 - deterministic read-only repeated comparison
+  ---
+  duration_ms: 0.169011
+  type: 'test'
+  ...
+# Subtest: actual Core TEST SDK and receipt-pinned CLI outputs reach independent client views
+ok 75 - actual Core TEST SDK and receipt-pinned CLI outputs reach independent client views
+  ---
+  duration_ms: 0.967255
+  type: 'test'
+  ...
+# Subtest: direct Go file via local client input: normal
+ok 76 - direct Go file via local client input: normal
+  ---
+  duration_ms: 1.207261
+  type: 'test'
+  ...
+# Subtest: direct Go file via local client input: large
+ok 77 - direct Go file via local client input: large
+  ---
+  duration_ms: 0.472795
+  type: 'test'
+  ...
+# Subtest: empty or oversized file does not retain previous values
+ok 78 - empty or oversized file does not retain previous values
+  ---
+  duration_ms: 0.685439
+  type: 'test'
+  ...
+# Subtest: unreadable or malformed file clears current display
+ok 79 - unreadable or malformed file clears current display
+  ---
+  duration_ms: 0.606192
+  type: 'test'
+  ...
+# Subtest: clear discards pending local read
+ok 80 - clear discards pending local read
+  ---
+  duration_ms: 0.490627
+  type: 'test'
+  ...
+# Subtest: typing and manual submission supersede pending local read
+ok 81 - typing and manual submission supersede pending local read
+  ---
+  duration_ms: 0.449809
+  type: 'test'
+  ...
+# Subtest: latest file selection wins even if the prior read finishes later
+ok 82 - latest file selection wins even if the prior read finishes later
+  ---
+  duration_ms: 0.422611
+  type: 'test'
+  ...
+# Subtest: older file read error does not remove newer selection
+ok 83 - older file read error does not remove newer selection
+  ---
+  duration_ms: 0.498213
+  type: 'test'
+  ...
+# Subtest: exact generated HTML program loads actual Go file through local input
+ok 84 - exact generated HTML program loads actual Go file through local input
+  ---
+  duration_ms: 11.072022
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report DRAFT
+ok 85 - actual newly generated Go continuity report DRAFT
+  ---
+  duration_ms: 7.303481
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report SUBMITTED
+ok 86 - actual newly generated Go continuity report SUBMITTED
+  ---
+  duration_ms: 5.076194
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report IN_REVIEW
+ok 87 - actual newly generated Go continuity report IN_REVIEW
+  ---
+  duration_ms: 4.501949
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report CLOSED_NO_ACTION
+ok 88 - actual newly generated Go continuity report CLOSED_NO_ACTION
+  ---
+  duration_ms: 5.333681
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report CANCELLED
+ok 89 - actual newly generated Go continuity report CANCELLED
+  ---
+  duration_ms: 4.858489
+  type: 'test'
+  ...
+# Subtest: actual newly generated Go continuity report EXPIRED
+ok 90 - actual newly generated Go continuity report EXPIRED
+  ---
+  duration_ms: 5.184193
+  type: 'test'
+  ...
+# Subtest: actual distinct terminal reports CLOSED_NO_ACTION / CANCELLED cannot be mixed
+ok 91 - actual distinct terminal reports CLOSED_NO_ACTION / CANCELLED cannot be mixed
+  ---
+  duration_ms: 0.559035
+  type: 'test'
+  ...
+# Subtest: actual distinct terminal reports CLOSED_NO_ACTION / EXPIRED cannot be mixed
+ok 92 - actual distinct terminal reports CLOSED_NO_ACTION / EXPIRED cannot be mixed
+  ---
+  duration_ms: 0.399932
+  type: 'test'
+  ...
+# Subtest: actual distinct terminal reports CANCELLED / EXPIRED cannot be mixed
+ok 93 - actual distinct terminal reports CANCELLED / EXPIRED cannot be mixed
+  ---
+  duration_ms: 3.387066
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: DRAFT
+ok 94 - latest actual Go restored TEST report: DRAFT
+  ---
+  duration_ms: 0.183783
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: SUBMITTED
+ok 95 - latest actual Go restored TEST report: SUBMITTED
+  ---
+  duration_ms: 0.109779
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: IN_REVIEW
+ok 96 - latest actual Go restored TEST report: IN_REVIEW
+  ---
+  duration_ms: 0.061127
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: CLOSED_NO_ACTION
+ok 97 - latest actual Go restored TEST report: CLOSED_NO_ACTION
+  ---
+  duration_ms: 0.149698
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: CANCELLED
+ok 98 - latest actual Go restored TEST report: CANCELLED
+  ---
+  duration_ms: 0.054943
+  type: 'test'
+  ...
+# Subtest: latest actual Go restored TEST report: EXPIRED
+ok 99 - latest actual Go restored TEST report: EXPIRED
+  ---
+  duration_ms: 0.044777
+  type: 'test'
+  ...
+PERSISTENT_FIXTURE_SHA256 7754856154b3a015a073c9e8d12061a46357331aa18ab7670dd1b87175e3c90d
+# Subtest: latest actual Go TEST restore records: all 36 CLI, receipt, batch and HTML VM comparisons
+ok 100 - latest actual Go TEST restore records: all 36 CLI, receipt, batch and HTML VM comparisons
+  ---
+  duration_ms: 1197.498149
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after DRAFT
+ok 101 - fresh isolated Go source-before/restored/reopened/source-after DRAFT
+  ---
+  duration_ms: 4.046988
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after SUBMITTED
+ok 102 - fresh isolated Go source-before/restored/reopened/source-after SUBMITTED
+  ---
+  duration_ms: 3.253954
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after IN_REVIEW
+ok 103 - fresh isolated Go source-before/restored/reopened/source-after IN_REVIEW
+  ---
+  duration_ms: 3.163826
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after CLOSED_NO_ACTION
+ok 104 - fresh isolated Go source-before/restored/reopened/source-after CLOSED_NO_ACTION
+  ---
+  duration_ms: 3.209636
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after CANCELLED
+ok 105 - fresh isolated Go source-before/restored/reopened/source-after CANCELLED
+  ---
+  duration_ms: 3.086293
+  type: 'test'
+  ...
+# Subtest: fresh isolated Go source-before/restored/reopened/source-after EXPIRED
+ok 106 - fresh isolated Go source-before/restored/reopened/source-after EXPIRED
+  ---
+  duration_ms: 3.46411
+  type: 'test'
+  ...
+# Subtest: fresh equal-version distinct states CLOSED_NO_ACTION / CANCELLED reject mixed source
+ok 107 - fresh equal-version distinct states CLOSED_NO_ACTION / CANCELLED reject mixed source
+  ---
+  duration_ms: 0.372521
+  type: 'test'
+  ...
+# Subtest: fresh equal-version distinct states CLOSED_NO_ACTION / EXPIRED reject mixed source
+ok 108 - fresh equal-version distinct states CLOSED_NO_ACTION / EXPIRED reject mixed source
+  ---
+  duration_ms: 0.22324
+  type: 'test'
+  ...
+# Subtest: fresh equal-version distinct states CANCELLED / EXPIRED reject mixed source
+ok 109 - fresh equal-version distinct states CANCELLED / EXPIRED reject mixed source
+  ---
+  duration_ms: 0.179562
+  type: 'test'
+  ...
+# Subtest: built HTML exact content hashes match declared offline policy
+ok 110 - built HTML exact content hashes match declared offline policy
+  ---
+  duration_ms: 0.444996
+  type: 'test'
+  ...
+# Subtest: exact built HTML program binds correctly and displays both SDK samples
+ok 111 - exact built HTML program binds correctly and displays both SDK samples
+  ---
+  duration_ms: 3.488275
+  type: 'test'
+  ...
+# Subtest: real fixed Core SDK output parses unchanged
+ok 112 - real fixed Core SDK output parses unchanged
+  ---
+  duration_ms: 0.225246
+  type: 'test'
+  ...
+# Subtest: local memory observation is not a synthetic or persistent wallet record
+ok 113 - local memory observation is not a synthetic or persistent wallet record
+  ---
+  duration_ms: 0.92407
+  type: 'test'
+  ...
+# Subtest: strict five fields, every missing and extra field rejected
+ok 114 - strict five fields, every missing and extra field rejected
+  ---
+  duration_ms: 0.459787
+  type: 'test'
+  ...
+# Subtest: fixed empty-state values and rollout boundary enforced
+ok 115 - fixed empty-state values and rollout boundary enforced
+  ---
+  duration_ms: 0.312472
+  type: 'test'
+  ...
+# Subtest: duplicate members including escaped key spelling rejected
+ok 116 - duplicate members including escaped key spelling rejected
+  ---
+  duration_ms: 0.189481
+  type: 'test'
+  ...
+# Subtest: reordered valid fields and ordinary whitespace accepted
+ok 117 - reordered valid fields and ordinary whitespace accepted
+  ---
+  duration_ms: 0.137371
+  type: 'test'
+  ...
+# Subtest: malformed, non-object, oversized and non-string rejected
+ok 118 - malformed, non-object, oversized and non-string rejected
+  ---
+  duration_ms: 0.263181
+  type: 'test'
+  ...
+# Subtest: pasting valid record and editing invalidates visible state
+ok 119 - pasting valid record and editing invalidates visible state
+  ---
+  duration_ms: 0.563521
+  type: 'test'
+  ...
+# Subtest: one actual local file shows recorded metadata only
+ok 120 - one actual local file shows recorded metadata only
+  ---
+  duration_ms: 0.425214
+  type: 'test'
+  ...
+# Subtest: invalid and unreadable local files clear prior values
+ok 121 - invalid and unreadable local files clear prior values
+  ---
+  duration_ms: 0.614441
+  type: 'test'
+  ...
+# Subtest: clearing pending asynchronous read never restores outdated state
+ok 122 - clearing pending asynchronous read never restores outdated state
+  ---
+  duration_ms: 0.241234
+  type: 'test'
+  ...
+# Subtest: new invalid input supersedes older asynchronous valid file
+ok 123 - new invalid input supersedes older asynchronous valid file
+  ---
+  duration_ms: 0.209122
+  type: 'test'
+  ...
+# Subtest: exact generated HTML binds actual output and preserves adjacent wallet display independently
+ok 124 - exact generated HTML binds actual output and preserves adjacent wallet display independently
+  ---
+  duration_ms: 6.312614
+  type: 'test'
+  ...
+# Subtest: registered Core TEST DB observation from the SDK renders only version, sequence and fingerprint
+ok 125 - registered Core TEST DB observation from the SDK renders only version, sequence and fingerprint
+  ---
+  duration_ms: 0.649164
+  type: 'test'
+  ...
+# Subtest: actual normal and dual Go CLI exports identical and precise
+ok 126 - actual normal and dual Go CLI exports identical and precise
+  ---
+  duration_ms: 0.612445
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: zero
+ok 127 - exact synthetic amount: zero
+  ---
+  duration_ms: 0.180864
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: minimum unit
+ok 128 - exact synthetic amount: minimum unit
+  ---
+  duration_ms: 0.099149
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: whole
+ok 129 - exact synthetic amount: whole
+  ---
+  duration_ms: 0.075399
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: trailing zero
+ok 130 - exact synthetic amount: trailing zero
+  ---
+  duration_ms: 0.073528
+  type: 'test'
+  ...
+# Subtest: exact synthetic amount: 256-bit maximum
+ok 131 - exact synthetic amount: 256-bit maximum
+  ---
+  duration_ms: 0.069863
+  type: 'test'
+  ...
+# Subtest: reject mainnet draft actual export
+ok 132 - reject mainnet draft actual export
+  ---
+  duration_ms: 0.43305
+  type: 'test'
+  ...
+# Subtest: reject non-TEST Cosmos ID
+ok 133 - reject non-TEST Cosmos ID
+  ---
+  duration_ms: 0.151237
+  type: 'test'
+  ...
+# Subtest: reject non-TEST EVM ID
+ok 134 - reject non-TEST EVM ID
+  ---
+  duration_ms: 0.120145
+  type: 'test'
+  ...
+# Subtest: reject wrong scope or approval
+ok 135 - reject wrong scope or approval
+  ---
+  duration_ms: 0.120642
+  type: 'test'
+  ...
+# Subtest: reject wrong denom
+ok 136 - reject wrong denom
+  ---
+  duration_ms: 0.173891
+  type: 'test'
+  ...
+# Subtest: reject wrong precision
+ok 137 - reject wrong precision
+  ---
+  duration_ms: 0.142417
+  type: 'test'
+  ...
+# Subtest: reject wrong symbol
+ok 138 - reject wrong symbol
+  ---
+  duration_ms: 0.127795
+  type: 'test'
+  ...
+# Subtest: reject mismatched amount
+ok 139 - reject mismatched amount
+  ---
+  duration_ms: 0.129864
+  type: 'test'
+  ...
+# Subtest: reject exponent notation and numeric amount
+ok 140 - reject exponent notation and numeric amount
+  ---
+  duration_ms: 0.144719
+  type: 'test'
+  ...
+# Subtest: reject leading zero
+ok 141 - reject leading zero
+  ---
+  duration_ms: 0.139624
+  type: 'test'
+  ...
+# Subtest: reject negative
+ok 142 - reject negative
+  ---
+  duration_ms: 0.138903
+  type: 'test'
+  ...
+# Subtest: reject trailing line break
+ok 143 - reject trailing line break
+  ---
+  duration_ms: 0.229346
+  type: 'test'
+  ...
+# Subtest: reject out of range
+ok 144 - reject out of range
+  ---
+  duration_ms: 0.176412
+  type: 'test'
+  ...
+# Subtest: reject extra root key
+ok 145 - reject extra root key
+  ---
+  duration_ms: 0.139851
+  type: 'test'
+  ...
+# Subtest: reject missing nested key
+ok 146 - reject missing nested key
+  ---
+  duration_ms: 0.141946
+  type: 'test'
+  ...
+# Subtest: reject duplicate root key
+ok 147 - reject duplicate root key
+  ---
+  duration_ms: 0.164104
+  type: 'test'
+  ...
+# Subtest: reject duplicate nested key
+ok 148 - reject duplicate nested key
+  ---
+  duration_ms: 0.145446
+  type: 'test'
+  ...
+# Subtest: reject malformed and oversized
+ok 149 - reject malformed and oversized
+  ---
+  duration_ms: 0.09009
+  type: 'test'
+  ...
+# Subtest: read actual local file then reject actual draft and clear all values
+ok 150 - read actual local file then reject actual draft and clear all values
+  ---
+  duration_ms: 0.916324
+  type: 'test'
+  ...
+# Subtest: pending TEST file cannot overwrite newer invalid edited input
+ok 151 - pending TEST file cannot overwrite newer invalid edited input
+  ---
+  duration_ms: 0.454527
+  type: 'test'
+  ...
+# Subtest: oversized and failed local file never retains amount
+ok 152 - oversized and failed local file never retains amount
+  ---
+  duration_ms: 0.336339
+  type: 'test'
+  ...
+# Subtest: exact built HTML Core sample, invalidation and clear run together with existing client
+ok 153 - exact built HTML Core sample, invalidation and clear run together with existing client
+  ---
+  duration_ms: 4.633286
+  type: 'test'
+  ...
+# Subtest: actual archived creation and restore observations match recorded values
+ok 154 - actual archived creation and restore observations match recorded values
+  ---
+  duration_ms: 0.265662
+  type: 'test'
+  ...
+# Subtest: semantically equal JSON formatting does not change comparison
+ok 155 - semantically equal JSON formatting does not change comparison
+  ---
+  duration_ms: 0.219949
+  type: 'test'
+  ...
+# Subtest: different synthetic recorded hash is reported as different
+ok 156 - different synthetic recorded hash is reported as different
+  ---
+  duration_ms: 0.117637
+  type: 'test'
+  ...
+# Subtest: other supported preview layouts cannot enter this comparison
+ok 157 - other supported preview layouts cannot enter this comparison
+  ---
+  duration_ms: 0.301354
+  type: 'test'
+  ...
+# Subtest: compare on actual file selections requires both valid inputs
+ok 158 - compare on actual file selections requires both valid inputs
+  ---
+  duration_ms: 1.039702
+  type: 'test'
+  ...
+# Subtest: unavailable file or invalid format clears an earlier comparison
+ok 159 - unavailable file or invalid format clears an earlier comparison
+  ---
+  duration_ms: 0.607545
+  type: 'test'
+  ...
+# Subtest: clearing during a pending file read prevents stale result
+ok 160 - clearing during a pending file read prevents stale result
+  ---
+  duration_ms: 0.402825
+  type: 'test'
+  ...
+# Subtest: latest selected file wins a same-slot read race
+ok 161 - latest selected file wins a same-slot read race
+  ---
+  duration_ms: 0.353224
+  type: 'test'
+  ...
+# Subtest: exact generated HTML sample button and independent panels
+ok 162 - exact generated HTML sample button and independent panels
+  ---
+  duration_ms: 4.722495
+  type: 'test'
+  ...
+# Subtest: actual two input files remain byte-identical after comparison
+ok 163 - actual two input files remain byte-identical after comparison
+  ---
+  duration_ms: 0.810273
+  type: 'test'
+  ...
+# Subtest: actual prior Go checkpoint creation and restored JSON are identical
+ok 164 - actual prior Go checkpoint creation and restored JSON are identical
+  ---
+  duration_ms: 0.537457
+  type: 'test'
+  ...
+# Subtest: persistent storage observation has a distinct presentation schema
+ok 165 - persistent storage observation has a distinct presentation schema
+  ---
+  duration_ms: 0.417449
+  type: 'test'
+  ...
+# Subtest: actual creation and restore files render identically via file input
+ok 166 - actual creation and restore files render identically via file input
+  ---
+  duration_ms: 1.071976
+  type: 'test'
+  ...
+# Subtest: unsupported storage fixture format clears earlier displayed values
+ok 167 - unsupported storage fixture format clears earlier displayed values
+  ---
+  duration_ms: 0.549649
+  type: 'test'
+  ...
+# Subtest: unreadable local fixture clears previous display
+ok 168 - unreadable local fixture clears previous display
+  ---
+  duration_ms: 0.243804
+  type: 'test'
+  ...
+# Subtest: clear supersedes pending persistent fixture file read
+ok 169 - clear supersedes pending persistent fixture file read
+  ---
+  duration_ms: 0.303255
+  type: 'test'
+  ...
+# Subtest: exact generated viewer retains three independent TEST panels
+ok 170 - exact generated viewer retains three independent TEST panels
+  ---
+  duration_ms: 4.661591
+  type: 'test'
+  ...
+# Subtest: generated sample import preserves the exact prior restored JSON bytes
+ok 171 - generated sample import preserves the exact prior restored JSON bytes
+  ---
+  duration_ms: 4.684304
+  type: 'test'
+  ...
+# Subtest: actual archived Go DRAFT RESTORE REOPEN SDK triple matches
+ok 172 - actual archived Go DRAFT RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 3.554492
+  type: 'test'
+  ...
+# Subtest: actual archived Go SUBMITTED RESTORE REOPEN SDK triple matches
+ok 173 - actual archived Go SUBMITTED RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 2.77152
+  type: 'test'
+  ...
+# Subtest: actual archived Go IN_REVIEW RESTORE REOPEN SDK triple matches
+ok 174 - actual archived Go IN_REVIEW RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 2.955262
+  type: 'test'
+  ...
+# Subtest: actual archived Go CLOSED_NO_ACTION RESTORE REOPEN SDK triple matches
+ok 175 - actual archived Go CLOSED_NO_ACTION RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 2.715083
+  type: 'test'
+  ...
+# Subtest: actual archived Go CANCELLED RESTORE REOPEN SDK triple matches
+ok 176 - actual archived Go CANCELLED RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 2.98675
+  type: 'test'
+  ...
+# Subtest: actual archived Go EXPIRED RESTORE REOPEN SDK triple matches
+ok 177 - actual archived Go EXPIRED RESTORE REOPEN SDK triple matches
+  ---
+  duration_ms: 2.780551
+  type: 'test'
+  ...
+# Subtest: actual restore rejection 1 cannot produce matched triple
+ok 178 - actual restore rejection 1 cannot produce matched triple
+  ---
+  duration_ms: 3.312922
+  type: 'test'
+  ...
+# Subtest: actual restore rejection 2 cannot produce matched triple
+ok 179 - actual restore rejection 2 cannot produce matched triple
+  ---
+  duration_ms: 2.882874
+  type: 'test'
+  ...
+# Subtest: actual restore rejection 3 cannot produce matched triple
+ok 180 - actual restore rejection 3 cannot produce matched triple
+  ---
+  duration_ms: 2.954218
+  type: 'test'
+  ...
+# Subtest: actual restore rejection 4 cannot produce matched triple
+ok 181 - actual restore rejection 4 cannot produce matched triple
+  ---
+  duration_ms: 2.863594
+  type: 'test'
+  ...
+# Subtest: valid reopen failure clears prior match
+ok 182 - valid reopen failure clears prior match
+  ---
+  duration_ms: 3.304837
+  type: 'test'
+  ...
+# Subtest: both recovery operations fail
+ok 183 - both recovery operations fail
+  ---
+  duration_ms: 0.349873
+  type: 'test'
+  ...
+# Subtest: restore version differs: never a common checkpoint
+ok 184 - restore version differs: never a common checkpoint
+  ---
+  duration_ms: 3.371662
+  type: 'test'
+  ...
+# Subtest: reopen hash differs: never a common checkpoint
+ok 185 - reopen hash differs: never a common checkpoint
+  ---
+  duration_ms: 2.836021
+  type: 'test'
+  ...
+# Subtest: SDK hash differs: never a common checkpoint
+ok 186 - SDK hash differs: never a common checkpoint
+  ---
+  duration_ms: 2.844713
+  type: 'test'
+  ...
+# Subtest: SDK checkpoint differs: never a common checkpoint
+ok 187 - SDK checkpoint differs: never a common checkpoint
+  ---
+  duration_ms: 2.739308
+  type: 'test'
+  ...
+# Subtest: restore and reopen disagree on both: never a common checkpoint
+ok 188 - restore and reopen disagree on both: never a common checkpoint
+  ---
+  duration_ms: 3.071664
+  type: 'test'
+  ...
+# Subtest: diagnostics agree but SDK differs: never a common checkpoint
+ok 189 - diagnostics agree but SDK differs: never a common checkpoint
+  ---
+  duration_ms: 3.195584
+  type: 'test'
+  ...
+# Subtest: actual equal-version CLOSED_NO_ACTION and CANCELLED hash distinction
+ok 190 - actual equal-version CLOSED_NO_ACTION and CANCELLED hash distinction
+  ---
+  duration_ms: 2.838707
+  type: 'test'
+  ...
+# Subtest: actual equal-version CLOSED_NO_ACTION and EXPIRED hash distinction
+ok 191 - actual equal-version CLOSED_NO_ACTION and EXPIRED hash distinction
+  ---
+  duration_ms: 2.596812
+  type: 'test'
+  ...
+# Subtest: actual equal-version CANCELLED and EXPIRED hash distinction
+ok 192 - actual equal-version CANCELLED and EXPIRED hash distinction
+  ---
+  duration_ms: 2.59324
+  type: 'test'
+  ...
+# Subtest: missing restore: discard prior matched display
+ok 193 - missing restore: discard prior matched display
+  ---
+  duration_ms: 8.475322
+  type: 'test'
+  ...
+# Subtest: missing reopen: discard prior matched display
+ok 194 - missing reopen: discard prior matched display
+  ---
+  duration_ms: 2.847037
+  type: 'test'
+  ...
+# Subtest: missing SDK: discard prior matched display
+ok 195 - missing SDK: discard prior matched display
+  ---
+  duration_ms: 2.803226
+  type: 'test'
+  ...
+# Subtest: swapped operation slots: discard prior matched display
+ok 196 - swapped operation slots: discard prior matched display
+  ---
+  duration_ms: 2.902152
+  type: 'test'
+  ...
+# Subtest: duplicate restore in reopen slot: discard prior matched display
+ok 197 - duplicate restore in reopen slot: discard prior matched display
+  ---
+  duration_ms: 2.87173
+  type: 'test'
+  ...
+# Subtest: invalid restore JSON: discard prior matched display
+ok 198 - invalid restore JSON: discard prior matched display
+  ---
+  duration_ms: 2.800949
+  type: 'test'
+  ...
+# Subtest: invalid SDK JSON: discard prior matched display
+ok 199 - invalid SDK JSON: discard prior matched display
+  ---
+  duration_ms: 3.083169
+  type: 'test'
+  ...
+# Subtest: standalone request state: discard prior matched display
+ok 200 - standalone request state: discard prior matched display
+  ---
+  duration_ms: 3.081515
+  type: 'test'
+  ...
+# Subtest: wrong SDK wallet version: discard prior matched display
+ok 201 - wrong SDK wallet version: discard prior matched display
+  ---
+  duration_ms: 2.993749
+  type: 'test'
+  ...
+# Subtest: SDK wallet registered: discard prior matched display
+ok 202 - SDK wallet registered: discard prior matched display
+  ---
+  duration_ms: 2.984411
+  type: 'test'
+  ...
+# Subtest: invalid nested state: discard prior matched display
+ok 203 - invalid nested state: discard prior matched display
+  ---
+  duration_ms: 2.911147
+  type: 'test'
+  ...
+# Subtest: extra SDK field: discard prior matched display
+ok 204 - extra SDK field: discard prior matched display
+  ---
+  duration_ms: 2.848443
+  type: 'test'
+  ...
+# Subtest: duplicate nested SDK key: discard prior matched display
+ok 205 - duplicate nested SDK key: discard prior matched display
+  ---
+  duration_ms: 2.865761
+  type: 'test'
+  ...
+# Subtest: incorrect SDK authority: discard prior matched display
+ok 206 - incorrect SDK authority: discard prior matched display
+  ---
+  duration_ms: 2.794461
+  type: 'test'
+  ...
+# Subtest: incorrect SDK rollout: discard prior matched display
+ok 207 - incorrect SDK rollout: discard prior matched display
+  ---
+  duration_ms: 2.724205
+  type: 'test'
+  ...
+# Subtest: duplicate diagnostic property: discard prior matched display
+ok 208 - duplicate diagnostic property: discard prior matched display
+  ---
+  duration_ms: 2.667275
+  type: 'test'
+  ...
+# Subtest: too long: discard prior matched display
+ok 209 - too long: discard prior matched display
+  ---
+  duration_ms: 3.164253
+  type: 'test'
+  ...
+# Subtest: non-string: discard prior matched display
+ok 210 - non-string: discard prior matched display
+  ---
+  duration_ms: 2.755264
+  type: 'test'
+  ...
+# Subtest: editing or clearing any local input discards prior match
+ok 211 - editing or clearing any local input discards prior match
+  ---
+  duration_ms: 3.236128
+  type: 'test'
+  ...
+# Subtest: three local JSON files require explicit compare and render actual records
+ok 212 - three local JSON files require explicit compare and render actual records
+  ---
+  duration_ms: 3.027583
+  type: 'test'
+  ...
+# Subtest: concurrent file loads are independent and comparison waits for all
+ok 213 - concurrent file loads are independent and comparison waits for all
+  ---
+  duration_ms: 3.053673
+  type: 'test'
+  ...
+# Subtest: late file result cannot overwrite edited input or revive cleared display
+ok 214 - late file result cannot overwrite edited input or revive cleared display
+  ---
+  duration_ms: 3.043294
+  type: 'test'
+  ...
+# Subtest: file read rejection and oversize deny until corrected
+ok 215 - file read rejection and oversize deny until corrected
+  ---
+  duration_ms: 2.918142
+  type: 'test'
+  ...
+# Subtest: report parser contract for DRAFT
+ok 216 - report parser contract for DRAFT
+  ---
+  duration_ms: 9.511692
+  type: 'test'
+  ...
+# Subtest: report parser contract for SUBMITTED
+ok 217 - report parser contract for SUBMITTED
+  ---
+  duration_ms: 4.502368
+  type: 'test'
+  ...
+# Subtest: report parser contract for IN_REVIEW
+ok 218 - report parser contract for IN_REVIEW
+  ---
+  duration_ms: 4.537059
+  type: 'test'
+  ...
+# Subtest: report parser contract for CLOSED_NO_ACTION
+ok 219 - report parser contract for CLOSED_NO_ACTION
+  ---
+  duration_ms: 4.09596
+  type: 'test'
+  ...
+# Subtest: report parser contract for CANCELLED
+ok 220 - report parser contract for CANCELLED
+  ---
+  duration_ms: 4.146973
+  type: 'test'
+  ...
+# Subtest: report parser contract for EXPIRED
+ok 221 - report parser contract for EXPIRED
+  ---
+  duration_ms: 4.124606
+  type: 'test'
+  ...
+# Subtest: report malformed rejects and clears previous display
+ok 222 - report malformed rejects and clears previous display
+  ---
+  duration_ms: 3.689847
+  type: 'test'
+  ...
+# Subtest: report array rejects and clears previous display
+ok 223 - report array rejects and clears previous display
+  ---
+  duration_ms: 3.647539
+  type: 'test'
+  ...
+# Subtest: report empty object rejects and clears previous display
+ok 224 - report empty object rejects and clears previous display
+  ---
+  duration_ms: 3.411506
+  type: 'test'
+  ...
+# Subtest: report unknown schema rejects and clears previous display
+ok 225 - report unknown schema rejects and clears previous display
+  ---
+  duration_ms: 3.725308
+  type: 'test'
+  ...
+# Subtest: report unknown scope rejects and clears previous display
+ok 226 - report unknown scope rejects and clears previous display
+  ---
+  duration_ms: 3.990708
+  type: 'test'
+  ...
+# Subtest: report false consistency claim rejects and clears previous display
+ok 227 - report false consistency claim rejects and clears previous display
+  ---
+  duration_ms: 4.009819
+  type: 'test'
+  ...
+# Subtest: report incorrect authority rejects and clears previous display
+ok 228 - report incorrect authority rejects and clears previous display
+  ---
+  duration_ms: 3.594836
+  type: 'test'
+  ...
+# Subtest: report incorrect rollout rejects and clears previous display
+ok 229 - report incorrect rollout rejects and clears previous display
+  ---
+  duration_ms: 3.737542
+  type: 'test'
+  ...
+# Subtest: report missing view rejects and clears previous display
+ok 230 - report missing view rejects and clears previous display
+  ---
+  duration_ms: 7.786417
+  type: 'test'
+  ...
+# Subtest: report extra top-level field rejects and clears previous display
+ok 231 - report extra top-level field rejects and clears previous display
+  ---
+  duration_ms: 3.917536
+  type: 'test'
+  ...
+# Subtest: report nested view field rejects and clears previous display
+ok 232 - report nested view field rejects and clears previous display
+  ---
+  duration_ms: 3.829578
+  type: 'test'
+  ...
+# Subtest: report nested diagnostic field rejects and clears previous display
+ok 233 - report nested diagnostic field rejects and clears previous display
+  ---
+  duration_ms: 4.002125
+  type: 'test'
+  ...
+# Subtest: report duplicate outer property rejects and clears previous display
+ok 234 - report duplicate outer property rejects and clears previous display
+  ---
+  duration_ms: 4.14106
+  type: 'test'
+  ...
+# Subtest: report escaped duplicate outer property rejects and clears previous display
+ok 235 - report escaped duplicate outer property rejects and clears previous display
+  ---
+  duration_ms: 3.999715
+  type: 'test'
+  ...
+# Subtest: report duplicate nested request revision rejects and clears previous display
+ok 236 - report duplicate nested request revision rejects and clears previous display
+  ---
+  duration_ms: 3.923026
+  type: 'test'
+  ...
+# Subtest: report duplicate nested diagnostic rejects and clears previous display
+ok 237 - report duplicate nested diagnostic rejects and clears previous display
+  ---
+  duration_ms: 6.140975
+  type: 'test'
+  ...
+# Subtest: report invalid nested status rejects and clears previous display
+ok 238 - report invalid nested status rejects and clears previous display
+  ---
+  duration_ms: 9.283014
+  type: 'test'
+  ...
+# Subtest: report equal checkpoint but different expiry rejects and clears previous display
+ok 239 - report equal checkpoint but different expiry rejects and clears previous display
+  ---
+  duration_ms: 4.308056
+  type: 'test'
+  ...
+# Subtest: report different original hash rejects and clears previous display
+ok 240 - report different original hash rejects and clears previous display
+  ---
+  duration_ms: 4.604235
+  type: 'test'
+  ...
+# Subtest: report different reopened version rejects and clears previous display
+ok 241 - report different reopened version rejects and clears previous display
+  ---
+  duration_ms: 4.387629
+  type: 'test'
+  ...
+# Subtest: report failed diagnostic rejects and clears previous display
+ok 242 - report failed diagnostic rejects and clears previous display
+  ---
+  duration_ms: 3.847664
+  type: 'test'
+  ...
+# Subtest: report swapped operation roles rejects and clears previous display
+ok 243 - report swapped operation roles rejects and clears previous display
+  ---
+  duration_ms: 3.954503
+  type: 'test'
+  ...
+# Subtest: report wrong nested wallet version rejects and clears previous display
+ok 244 - report wrong nested wallet version rejects and clears previous display
+  ---
+  duration_ms: 3.886504
+  type: 'test'
+  ...
+# Subtest: report non-object nested record rejects and clears previous display
+ok 245 - report non-object nested record rejects and clears previous display
+  ---
+  duration_ms: 3.594014
+  type: 'test'
+  ...
+# Subtest: report overlong input rejects and clears previous display
+ok 246 - report overlong input rejects and clears previous display
+  ---
+  duration_ms: 3.290324
+  type: 'test'
+  ...
+# Subtest: report accepts local JSON larger than old 4096-byte limit but existing form limit stays 4096
+ok 247 - report accepts local JSON larger than old 4096-byte limit but existing form limit stays 4096
+  ---
+  duration_ms: 4.319502
+  type: 'test'
+  ...
+# Subtest: report file over 16 KiB rejected with no stale fields
+ok 248 - report file over 16 KiB rejected with no stale fields
+  ---
+  duration_ms: 3.793728
+  type: 'test'
+  ...
+# Subtest: report file error and delayed read clear previous values
+ok 249 - report file error and delayed read clear previous values
+  ---
+  duration_ms: 4.086627
+  type: 'test'
+  ...
+# Subtest: edited report invalidates displayed checkpoint
+ok 250 - edited report invalidates displayed checkpoint
+  ---
+  duration_ms: 3.366167
+  type: 'test'
+  ...
+# Subtest: actual SDK DRAFT RESTORE and REOPEN correspond to the same checkpoint
+ok 251 - actual SDK DRAFT RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 3.296801
+  type: 'test'
+  ...
+# Subtest: actual SDK SUBMITTED RESTORE and REOPEN correspond to the same checkpoint
+ok 252 - actual SDK SUBMITTED RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 2.83616
+  type: 'test'
+  ...
+# Subtest: actual SDK IN_REVIEW RESTORE and REOPEN correspond to the same checkpoint
+ok 253 - actual SDK IN_REVIEW RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 2.714525
+  type: 'test'
+  ...
+# Subtest: actual SDK CLOSED_NO_ACTION RESTORE and REOPEN correspond to the same checkpoint
+ok 254 - actual SDK CLOSED_NO_ACTION RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 2.906626
+  type: 'test'
+  ...
+# Subtest: actual SDK CANCELLED RESTORE and REOPEN correspond to the same checkpoint
+ok 255 - actual SDK CANCELLED RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 2.74999
+  type: 'test'
+  ...
+# Subtest: actual SDK EXPIRED RESTORE and REOPEN correspond to the same checkpoint
+ok 256 - actual SDK EXPIRED RESTORE and REOPEN correspond to the same checkpoint
+  ---
+  duration_ms: 2.723375
+  type: 'test'
+  ...
+# Subtest: actual Go rejection 1 MANIFEST clears successful checkpoint
+ok 257 - actual Go rejection 1 MANIFEST clears successful checkpoint
+  ---
+  duration_ms: 2.786636
+  type: 'test'
+  ...
+# Subtest: actual Go rejection 2 INTEGRITY clears successful checkpoint
+ok 258 - actual Go rejection 2 INTEGRITY clears successful checkpoint
+  ---
+  duration_ms: 2.54139
+  type: 'test'
+  ...
+# Subtest: actual Go rejection 3 INTEGRITY clears successful checkpoint
+ok 259 - actual Go rejection 3 INTEGRITY clears successful checkpoint
+  ---
+  duration_ms: 2.719448
+  type: 'test'
+  ...
+# Subtest: actual Go rejection 4 RECEIPT clears successful checkpoint
+ok 260 - actual Go rejection 4 RECEIPT clears successful checkpoint
+  ---
+  duration_ms: 5.208922
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects malformed and clears stale fields
+ok 261 - diagnostic rejects malformed and clears stale fields
+  ---
+  duration_ms: 3.051447
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects array and clears stale fields
+ok 262 - diagnostic rejects array and clears stale fields
+  ---
+  duration_ms: 3.091479
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects missing property and clears stale fields
+ok 263 - diagnostic rejects missing property and clears stale fields
+  ---
+  duration_ms: 2.54161
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects extra property and clears stale fields
+ok 264 - diagnostic rejects extra property and clears stale fields
+  ---
+  duration_ms: 2.700315
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects duplicate property and clears stale fields
+ok 265 - diagnostic rejects duplicate property and clears stale fields
+  ---
+  duration_ms: 2.556211
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects escaped duplicate property and clears stale fields
+ok 266 - diagnostic rejects escaped duplicate property and clears stale fields
+  ---
+  duration_ms: 2.768287
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unknown schema and clears stale fields
+ok 267 - diagnostic rejects unknown schema and clears stale fields
+  ---
+  duration_ms: 2.476583
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unknown scope and clears stale fields
+ok 268 - diagnostic rejects unknown scope and clears stale fields
+  ---
+  duration_ms: 2.493664
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unknown operation and clears stale fields
+ok 269 - diagnostic rejects unknown operation and clears stale fields
+  ---
+  duration_ms: 2.45481
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unknown result and clears stale fields
+ok 270 - diagnostic rejects unknown result and clears stale fields
+  ---
+  duration_ms: 2.503604
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unknown stage and clears stale fields
+ok 271 - diagnostic rejects unknown stage and clears stale fields
+  ---
+  duration_ms: 2.714273
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects complete with failure stage and clears stale fields
+ok 272 - diagnostic rejects complete with failure stage and clears stale fields
+  ---
+  duration_ms: 2.523666
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects failed with complete stage and clears stale fields
+ok 273 - diagnostic rejects failed with complete stage and clears stale fields
+  ---
+  duration_ms: 2.580454
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects reopen with restore-only stage and clears stale fields
+ok 274 - diagnostic rejects reopen with restore-only stage and clears stale fields
+  ---
+  duration_ms: 2.430847
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects version zero and clears stale fields
+ok 275 - diagnostic rejects version zero and clears stale fields
+  ---
+  duration_ms: 2.32489
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects version too high and clears stale fields
+ok 276 - diagnostic rejects version too high and clears stale fields
+  ---
+  duration_ms: 2.571698
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects noninteger version and clears stale fields
+ok 277 - diagnostic rejects noninteger version and clears stale fields
+  ---
+  duration_ms: 2.584535
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects string version and clears stale fields
+ok 278 - diagnostic rejects string version and clears stale fields
+  ---
+  duration_ms: 2.512418
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects hash wrong length and clears stale fields
+ok 279 - diagnostic rejects hash wrong length and clears stale fields
+  ---
+  duration_ms: 2.483743
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects hash uppercase and clears stale fields
+ok 280 - diagnostic rejects hash uppercase and clears stale fields
+  ---
+  duration_ms: 2.534808
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects failed with version and clears stale fields
+ok 281 - diagnostic rejects failed with version and clears stale fields
+  ---
+  duration_ms: 2.521012
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects failed with hash and clears stale fields
+ok 282 - diagnostic rejects failed with hash and clears stale fields
+  ---
+  duration_ms: 2.496593
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unsupported authority and clears stale fields
+ok 283 - diagnostic rejects unsupported authority and clears stale fields
+  ---
+  duration_ms: 2.476572
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects unsupported rollout and clears stale fields
+ok 284 - diagnostic rejects unsupported rollout and clears stale fields
+  ---
+  duration_ms: 2.832278
+  type: 'test'
+  ...
+# Subtest: diagnostic rejects overlong input and clears stale fields
+ok 285 - diagnostic rejects overlong input and clears stale fields
+  ---
+  duration_ms: 2.617195
+  type: 'test'
+  ...
+# Subtest: editing and clearing diagnostic never retains prior status or checkpoint
+ok 286 - editing and clearing diagnostic never retains prior status or checkpoint
+  ---
+  duration_ms: 2.563248
+  type: 'test'
+  ...
+# Subtest: local diagnostic file loads and a superseded read cannot overwrite current diagnostic
+ok 287 - local diagnostic file loads and a superseded read cannot overwrite current diagnostic
+  ---
+  duration_ms: 2.768785
+  type: 'test'
+  ...
+# Subtest: valid diagnostic input is only a record, and the display does not mutate unrelated request state
+ok 288 - valid diagnostic input is only a record, and the display does not mutate unrelated request state
+  ---
+  duration_ms: 2.709789
+  type: 'test'
+  ...
+# Subtest: handoff matches independently verified canonical actual record
+ok 289 - handoff matches independently verified canonical actual record
+  ---
+  duration_ms: 1.116705
+  type: 'test'
+  ...
+# Subtest: handoff records exact original bytes and digest for both inputs
+ok 290 - handoff records exact original bytes and digest for both inputs
+  ---
+  duration_ms: 0.369695
+  type: 'test'
+  ...
+# Subtest: handoff lists every recorded version and matching hash
+ok 291 - handoff lists every recorded version and matching hash
+  ---
+  duration_ms: 0.42151
+  type: 'test'
+  ...
+# Subtest: byte limit, input type and empty values enforced
+ok 292 - byte limit, input type and empty values enforced
+  ---
+  duration_ms: 0.31128
+  type: 'test'
+  ...
+# Subtest: invalid UTF8 and BOM rejected
+ok 293 - invalid UTF8 and BOM rejected
+  ---
+  duration_ms: 0.554079
+  type: 'test'
+  ...
+# Subtest: each differing recorded hash prevents handoff
+ok 294 - each differing recorded hash prevents handoff
+  ---
+  duration_ms: 0.616545
+  type: 'test'
+  ...
+# Subtest: wrong scope or wallet metadata prevents handoff
+ok 295 - wrong scope or wallet metadata prevents handoff
+  ---
+  duration_ms: 0.67815
+  type: 'test'
+  ...
+# Subtest: duplicate archive property and incomplete records rejected
+ok 296 - duplicate archive property and incomplete records rejected
+  ---
+  duration_ms: 3.739012
+  type: 'test'
+  ...
+# Subtest: whitespace changes only byte fingerprint, not observations
+ok 297 - whitespace changes only byte fingerprint, not observations
+  ---
+  duration_ms: 0.687619
+  type: 'test'
+  ...
+# Subtest: CLI writes immutable new output and refuses existing path
+ok 298 - CLI writes immutable new output and refuses existing path
+  ---
+  duration_ms: 10.935205
+  type: 'test'
+  ...
+# Subtest: CLI never creates report for invalid evidence
+ok 299 - CLI never creates report for invalid evidence
+  ---
+  duration_ms: 1.321393
+  type: 'test'
+  ...
+# Subtest: canonical batch record roundtrip, 1 pairs
+ok 300 - canonical batch record roundtrip, 1 pairs
+  ---
+  duration_ms: 13.523353
+  type: 'test'
+  ...
+# Subtest: canonical batch record roundtrip, 64 pairs
+ok 301 - canonical batch record roundtrip, 64 pairs
+  ---
+  duration_ms: 374.441253
+  type: 'test'
+  ...
+# Subtest: existing outputs and source files remain unchanged
+ok 302 - existing outputs and source files remain unchanged
+  ---
+  duration_ms: 31.361723
+  type: 'test'
+  ...
+# Subtest: failed batch does not publish record
+ok 303 - failed batch does not publish record
+  ---
+  duration_ms: 2.970137
+  type: 'test'
+  ...
+# Subtest: saved batch must match current supplied input order and count
+ok 304 - saved batch must match current supplied input order and count
+  ---
+  duration_ms: 13.667404
+  type: 'test'
+  ...
+# Subtest: invalid or modified saved summary is rejected without writes
+ok 305 - invalid or modified saved summary is rejected without writes
+  ---
+  duration_ms: 23.700487
+  type: 'test'
+  ...
+# Subtest: simultaneous saves have exactly one winner
+ok 306 - simultaneous saves have exactly one winner
+  ---
+  duration_ms: 54.731778
+  type: 'test'
+  ...
+# Subtest: archived CLI record matches actual generated HTML: client
+ok 307 - archived CLI record matches actual generated HTML: client
+  ---
+  duration_ms: 258.738798
+  type: 'test'
+  ...
+# Subtest: archived CLI record matches actual generated HTML: go
+ok 308 - archived CLI record matches actual generated HTML: go
+  ---
+  duration_ms: 193.702989
+  type: 'test'
+  ...
+# Subtest: archived CLI record matches actual generated HTML: one
+ok 309 - archived CLI record matches actual generated HTML: one
+  ---
+  duration_ms: 12.994568
+  type: 'test'
+  ...
+# Subtest: archived CLI record matches actual generated HTML: max
+ok 310 - archived CLI record matches actual generated HTML: max
+  ---
+  duration_ms: 343.459164
+  type: 'test'
+  ...
+# Subtest: wrong count, order and final pair discard all results
+ok 311 - wrong count, order and final pair discard all results
+  ---
+  duration_ms: 285.749376
+  type: 'test'
+  ...
+# Subtest: invalid record bytes, missing files, and excessive pair count refused
+ok 312 - invalid record bytes, missing files, and excessive pair count refused
+  ---
+  duration_ms: 11.761974
+  type: 'test'
+  ...
+# Subtest: no Web Crypto means no result
+ok 313 - no Web Crypto means no result
+  ---
+  duration_ms: 3.185241
+  type: 'test'
+  ...
+# Subtest: late result cannot populate cleared view
+ok 314 - late result cannot populate cleared view
+  ---
+  duration_ms: 8.774934
+  type: 'test'
+  ...
+# Subtest: new input selection invalidates pending result
+ok 315 - new input selection invalidates pending result
+  ---
+  duration_ms: 9.783056
+  type: 'test'
+  ...
+# Subtest: retired maximum batch stops after current digest, not another pair
+ok 316 - retired maximum batch stops after current digest, not another pair
+  ---
+  duration_ms: 11.12444
+  type: 'test'
+  ...
+# Subtest: retirement before record read leaves all input files unread
+ok 317 - retirement before record read leaves all input files unread
+  ---
+  duration_ms: 0.303638
+  type: 'test'
+  ...
+# Subtest: retirement during record read never starts a digest
+ok 318 - retirement during record read never starts a digest
+  ---
+  duration_ms: 2.936302
+  type: 'test'
+  ...
+# Subtest: generate canonical record and re-import in generated HTML: client
+ok 319 - generate canonical record and re-import in generated HTML: client
+  ---
+  duration_ms: 223.450534
+  type: 'test'
+  ...
+# Subtest: generate canonical record and re-import in generated HTML: go
+ok 320 - generate canonical record and re-import in generated HTML: go
+  ---
+  duration_ms: 213.165058
+  type: 'test'
+  ...
+# Subtest: generate canonical record and re-import in generated HTML: one
+ok 321 - generate canonical record and re-import in generated HTML: one
+  ---
+  duration_ms: 11.502504
+  type: 'test'
+  ...
+# Subtest: generate canonical record and re-import in generated HTML: max
+ok 322 - generate canonical record and re-import in generated HTML: max
+  ---
+  duration_ms: 367.725746
+  type: 'test'
+  ...
+# Subtest: generation never exposes partial download and mode switch removes previous export
+ok 323 - generation never exposes partial download and mode switch removes previous export
+  ---
+  duration_ms: 268.566837
+  type: 'test'
+  ...
+# Subtest: generation cancelled during digest publishes nothing and retires remaining pairs
+ok 324 - generation cancelled during digest publishes nothing and retires remaining pairs
+  ---
+  duration_ms: 11.58119
+  type: 'test'
+  ...
+# Subtest: explicit receipt order restores CLI record and original file list is preserved
+ok 325 - explicit receipt order restores CLI record and original file list is preserved
+  ---
+  duration_ms: 151.794685
+  type: 'test'
+  ...
+# Subtest: independent reorder produces exact explicit new sequence and invalidates prior save link
+ok 326 - independent reorder produces exact explicit new sequence and invalidates prior save link
+  ---
+  duration_ms: 26.351607
+  type: 'test'
+  ...
+# Subtest: invalid positions and edge moves do not mutate valid input order
+ok 327 - invalid positions and edge moves do not mutate valid input order
+  ---
+  duration_ms: 8.010964
+  type: 'test'
+  ...
+# Subtest: unequal selections show available names and cannot generate
+ok 328 - unequal selections show available names and cannot generate
+  ---
+  duration_ms: 3.023114
+  type: 'test'
+  ...
+# Subtest: changing pairing during digest retires pending operation
+ok 329 - changing pairing during digest retires pending operation
+  ---
+  duration_ms: 11.782549
+  type: 'test'
+  ...
+# Subtest: failed local pair 1 displays only its position
+ok 330 - failed local pair 1 displays only its position
+  ---
+  duration_ms: 150.885079
+  type: 'test'
+  ...
+# Subtest: failed local pair 64 displays only its position
+ok 331 - failed local pair 64 displays only its position
+  ---
+  duration_ms: 494.970343
+  type: 'test'
+  ...
+# Subtest: stored-record read failure is distinct from canonical mismatch
+ok 332 - stored-record read failure is distinct from canonical mismatch
+  ---
+  duration_ms: 9.849464
+  type: 'test'
+  ...
+# Subtest: missing local Web Crypto is not reported as a bad file pair
+ok 333 - missing local Web Crypto is not reported as a bad file pair
+  ---
+  duration_ms: 2.978417
+  type: 'test'
+  ...
+# Subtest: retired digest rejection cannot publish diagnostic for new inputs
+ok 334 - retired digest rejection cannot publish diagnostic for new inputs
+  ---
+  duration_ms: 10.712855
+  type: 'test'
+  ...
+# Subtest: complete actual SDK receipt batch: client
+ok 335 - complete actual SDK receipt batch: client
+  ---
+  duration_ms: 105.524782
+  type: 'test'
+  ...
+# Subtest: complete actual SDK receipt batch: go
+ok 336 - complete actual SDK receipt batch: go
+  ---
+  duration_ms: 100.608154
+  type: 'test'
+  ...
+# Subtest: one pair and exact 64 pair limit including repeated entries
+ok 337 - one pair and exact 64 pair limit including repeated entries
+  ---
+  duration_ms: 97.779111
+  type: 'test'
+  ...
+# Subtest: odd, zero or excessive pair count rejected before file access
+ok 338 - odd, zero or excessive pair count rejected before file access
+  ---
+  duration_ms: 0.592951
+  type: 'test'
+  ...
+# Subtest: bad last pair rejects whole batch; all source files remain unchanged
+ok 339 - bad last pair rejects whole batch; all source files remain unchanged
+  ---
+  duration_ms: 8.393426
+  type: 'test'
+  ...
+# Subtest: ordered rows follow explicit input order
+ok 340 - ordered rows follow explicit input order
+  ---
+  duration_ms: 5.321806
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / draft
+ok 341 - CLI local export and verify: draft / draft
+  ---
+  duration_ms: 5.246107
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / submitted
+ok 342 - CLI local export and verify: draft / submitted
+  ---
+  duration_ms: 3.530868
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / review
+ok 343 - CLI local export and verify: draft / review
+  ---
+  duration_ms: 3.441441
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / closed
+ok 344 - CLI local export and verify: draft / closed
+  ---
+  duration_ms: 3.393768
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / cancelled
+ok 345 - CLI local export and verify: draft / cancelled
+  ---
+  duration_ms: 3.654998
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: draft / expired
+ok 346 - CLI local export and verify: draft / expired
+  ---
+  duration_ms: 3.595105
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / draft
+ok 347 - CLI local export and verify: submitted / draft
+  ---
+  duration_ms: 3.5551
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / submitted
+ok 348 - CLI local export and verify: submitted / submitted
+  ---
+  duration_ms: 3.437014
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / review
+ok 349 - CLI local export and verify: submitted / review
+  ---
+  duration_ms: 3.405523
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / closed
+ok 350 - CLI local export and verify: submitted / closed
+  ---
+  duration_ms: 3.369691
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / cancelled
+ok 351 - CLI local export and verify: submitted / cancelled
+  ---
+  duration_ms: 3.343428
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: submitted / expired
+ok 352 - CLI local export and verify: submitted / expired
+  ---
+  duration_ms: 3.213776
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / draft
+ok 353 - CLI local export and verify: review / draft
+  ---
+  duration_ms: 3.130212
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / submitted
+ok 354 - CLI local export and verify: review / submitted
+  ---
+  duration_ms: 3.680201
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / review
+ok 355 - CLI local export and verify: review / review
+  ---
+  duration_ms: 2.977023
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / closed
+ok 356 - CLI local export and verify: review / closed
+  ---
+  duration_ms: 3.133147
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / cancelled
+ok 357 - CLI local export and verify: review / cancelled
+  ---
+  duration_ms: 4.852353
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: review / expired
+ok 358 - CLI local export and verify: review / expired
+  ---
+  duration_ms: 3.201893
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / draft
+ok 359 - CLI local export and verify: closed / draft
+  ---
+  duration_ms: 3.264564
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / submitted
+ok 360 - CLI local export and verify: closed / submitted
+  ---
+  duration_ms: 3.195004
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / review
+ok 361 - CLI local export and verify: closed / review
+  ---
+  duration_ms: 3.142391
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / closed
+ok 362 - CLI local export and verify: closed / closed
+  ---
+  duration_ms: 3.026947
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / cancelled
+ok 363 - CLI local export and verify: closed / cancelled
+  ---
+  duration_ms: 3.088171
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: closed / expired
+ok 364 - CLI local export and verify: closed / expired
+  ---
+  duration_ms: 4.282326
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / draft
+ok 365 - CLI local export and verify: cancelled / draft
+  ---
+  duration_ms: 3.717725
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / submitted
+ok 366 - CLI local export and verify: cancelled / submitted
+  ---
+  duration_ms: 3.267791
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / review
+ok 367 - CLI local export and verify: cancelled / review
+  ---
+  duration_ms: 3.281025
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / closed
+ok 368 - CLI local export and verify: cancelled / closed
+  ---
+  duration_ms: 3.163097
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / cancelled
+ok 369 - CLI local export and verify: cancelled / cancelled
+  ---
+  duration_ms: 3.273863
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: cancelled / expired
+ok 370 - CLI local export and verify: cancelled / expired
+  ---
+  duration_ms: 3.120509
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / draft
+ok 371 - CLI local export and verify: expired / draft
+  ---
+  duration_ms: 3.304704
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / submitted
+ok 372 - CLI local export and verify: expired / submitted
+  ---
+  duration_ms: 3.046117
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / review
+ok 373 - CLI local export and verify: expired / review
+  ---
+  duration_ms: 3.245745
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / closed
+ok 374 - CLI local export and verify: expired / closed
+  ---
+  duration_ms: 4.883346
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / cancelled
+ok 375 - CLI local export and verify: expired / cancelled
+  ---
+  duration_ms: 3.17539
+  type: 'test'
+  ...
+# Subtest: CLI local export and verify: expired / expired
+ok 376 - CLI local export and verify: expired / expired
+  ---
+  duration_ms: 3.090609
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_draft
+ok 377 - CLI verify actual Go exported bundle: draft_draft
+  ---
+  duration_ms: 1.884925
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_submitted
+ok 378 - CLI verify actual Go exported bundle: draft_submitted
+  ---
+  duration_ms: 1.845264
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_review
+ok 379 - CLI verify actual Go exported bundle: draft_review
+  ---
+  duration_ms: 1.699722
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_closed
+ok 380 - CLI verify actual Go exported bundle: draft_closed
+  ---
+  duration_ms: 1.70706
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_cancelled
+ok 381 - CLI verify actual Go exported bundle: draft_cancelled
+  ---
+  duration_ms: 1.70994
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: draft_expired
+ok 382 - CLI verify actual Go exported bundle: draft_expired
+  ---
+  duration_ms: 1.683068
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_draft
+ok 383 - CLI verify actual Go exported bundle: submitted_draft
+  ---
+  duration_ms: 1.756657
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_submitted
+ok 384 - CLI verify actual Go exported bundle: submitted_submitted
+  ---
+  duration_ms: 1.707874
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_review
+ok 385 - CLI verify actual Go exported bundle: submitted_review
+  ---
+  duration_ms: 1.906525
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_closed
+ok 386 - CLI verify actual Go exported bundle: submitted_closed
+  ---
+  duration_ms: 1.747583
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_cancelled
+ok 387 - CLI verify actual Go exported bundle: submitted_cancelled
+  ---
+  duration_ms: 1.641396
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: submitted_expired
+ok 388 - CLI verify actual Go exported bundle: submitted_expired
+  ---
+  duration_ms: 1.704504
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_draft
+ok 389 - CLI verify actual Go exported bundle: review_draft
+  ---
+  duration_ms: 1.700533
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_submitted
+ok 390 - CLI verify actual Go exported bundle: review_submitted
+  ---
+  duration_ms: 1.706344
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_review
+ok 391 - CLI verify actual Go exported bundle: review_review
+  ---
+  duration_ms: 1.638606
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_closed
+ok 392 - CLI verify actual Go exported bundle: review_closed
+  ---
+  duration_ms: 1.771217
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_cancelled
+ok 393 - CLI verify actual Go exported bundle: review_cancelled
+  ---
+  duration_ms: 1.705931
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: review_expired
+ok 394 - CLI verify actual Go exported bundle: review_expired
+  ---
+  duration_ms: 1.785264
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_draft
+ok 395 - CLI verify actual Go exported bundle: closed_draft
+  ---
+  duration_ms: 1.730761
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_submitted
+ok 396 - CLI verify actual Go exported bundle: closed_submitted
+  ---
+  duration_ms: 1.666832
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_review
+ok 397 - CLI verify actual Go exported bundle: closed_review
+  ---
+  duration_ms: 1.680427
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_closed
+ok 398 - CLI verify actual Go exported bundle: closed_closed
+  ---
+  duration_ms: 1.672892
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_cancelled
+ok 399 - CLI verify actual Go exported bundle: closed_cancelled
+  ---
+  duration_ms: 1.817694
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: closed_expired
+ok 400 - CLI verify actual Go exported bundle: closed_expired
+  ---
+  duration_ms: 1.734261
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_draft
+ok 401 - CLI verify actual Go exported bundle: cancelled_draft
+  ---
+  duration_ms: 1.738232
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_submitted
+ok 402 - CLI verify actual Go exported bundle: cancelled_submitted
+  ---
+  duration_ms: 1.607571
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_review
+ok 403 - CLI verify actual Go exported bundle: cancelled_review
+  ---
+  duration_ms: 1.776098
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_closed
+ok 404 - CLI verify actual Go exported bundle: cancelled_closed
+  ---
+  duration_ms: 1.703058
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_cancelled
+ok 405 - CLI verify actual Go exported bundle: cancelled_cancelled
+  ---
+  duration_ms: 3.415779
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: cancelled_expired
+ok 406 - CLI verify actual Go exported bundle: cancelled_expired
+  ---
+  duration_ms: 1.708905
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_draft
+ok 407 - CLI verify actual Go exported bundle: expired_draft
+  ---
+  duration_ms: 1.660272
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_submitted
+ok 408 - CLI verify actual Go exported bundle: expired_submitted
+  ---
+  duration_ms: 2.757572
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_review
+ok 409 - CLI verify actual Go exported bundle: expired_review
+  ---
+  duration_ms: 1.840388
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_closed
+ok 410 - CLI verify actual Go exported bundle: expired_closed
+  ---
+  duration_ms: 2.165386
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_cancelled
+ok 411 - CLI verify actual Go exported bundle: expired_cancelled
+  ---
+  duration_ms: 1.792163
+  type: 'test'
+  ...
+# Subtest: CLI verify actual Go exported bundle: expired_expired
+ok 412 - CLI verify actual Go exported bundle: expired_expired
+  ---
+  duration_ms: 1.666929
+  type: 'test'
+  ...
+# Subtest: max source lengths and exact outer bound are accepted
+ok 413 - max source lengths and exact outer bound are accepted
+  ---
+  duration_ms: 6.784881
+  type: 'test'
+  ...
+# Subtest: empty, invalid UTF8, BOM, malformed, oversize and non-file input rejected
+ok 414 - empty, invalid UTF8, BOM, malformed, oversize and non-file input rejected
+  ---
+  duration_ms: 1.677228
+  type: 'test'
+  ...
+# Subtest: bundle inconsistency and byte boundaries rejected
+ok 415 - bundle inconsistency and byte boundaries rejected
+  ---
+  duration_ms: 13.253617
+  type: 'test'
+  ...
+# Subtest: invalid command arity fails
+ok 416 - invalid command arity fails
+  ---
+  duration_ms: 0.420046
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / draft
+ok 417 - receipt checks restored copy: draft / draft
+  ---
+  duration_ms: 11.227835
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / submitted
+ok 418 - receipt checks restored copy: draft / submitted
+  ---
+  duration_ms: 9.178193
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / review
+ok 419 - receipt checks restored copy: draft / review
+  ---
+  duration_ms: 32.037713
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / closed
+ok 420 - receipt checks restored copy: draft / closed
+  ---
+  duration_ms: 12.983605
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / cancelled
+ok 421 - receipt checks restored copy: draft / cancelled
+  ---
+  duration_ms: 13.063519
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: draft / expired
+ok 422 - receipt checks restored copy: draft / expired
+  ---
+  duration_ms: 13.249739
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / draft
+ok 423 - receipt checks restored copy: submitted / draft
+  ---
+  duration_ms: 12.645124
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / submitted
+ok 424 - receipt checks restored copy: submitted / submitted
+  ---
+  duration_ms: 12.752542
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / review
+ok 425 - receipt checks restored copy: submitted / review
+  ---
+  duration_ms: 14.063047
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / closed
+ok 426 - receipt checks restored copy: submitted / closed
+  ---
+  duration_ms: 10.058988
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / cancelled
+ok 427 - receipt checks restored copy: submitted / cancelled
+  ---
+  duration_ms: 10.352506
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: submitted / expired
+ok 428 - receipt checks restored copy: submitted / expired
+  ---
+  duration_ms: 9.243457
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / draft
+ok 429 - receipt checks restored copy: review / draft
+  ---
+  duration_ms: 11.149909
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / submitted
+ok 430 - receipt checks restored copy: review / submitted
+  ---
+  duration_ms: 9.439464
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / review
+ok 431 - receipt checks restored copy: review / review
+  ---
+  duration_ms: 10.396192
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / closed
+ok 432 - receipt checks restored copy: review / closed
+  ---
+  duration_ms: 9.773913
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / cancelled
+ok 433 - receipt checks restored copy: review / cancelled
+  ---
+  duration_ms: 9.236708
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: review / expired
+ok 434 - receipt checks restored copy: review / expired
+  ---
+  duration_ms: 9.66226
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / draft
+ok 435 - receipt checks restored copy: closed / draft
+  ---
+  duration_ms: 10.732179
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / submitted
+ok 436 - receipt checks restored copy: closed / submitted
+  ---
+  duration_ms: 10.620499
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / review
+ok 437 - receipt checks restored copy: closed / review
+  ---
+  duration_ms: 11.111151
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / closed
+ok 438 - receipt checks restored copy: closed / closed
+  ---
+  duration_ms: 9.59976
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / cancelled
+ok 439 - receipt checks restored copy: closed / cancelled
+  ---
+  duration_ms: 9.936897
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: closed / expired
+ok 440 - receipt checks restored copy: closed / expired
+  ---
+  duration_ms: 10.113103
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / draft
+ok 441 - receipt checks restored copy: cancelled / draft
+  ---
+  duration_ms: 9.951372
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / submitted
+ok 442 - receipt checks restored copy: cancelled / submitted
+  ---
+  duration_ms: 10.077948
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / review
+ok 443 - receipt checks restored copy: cancelled / review
+  ---
+  duration_ms: 9.396403
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / closed
+ok 444 - receipt checks restored copy: cancelled / closed
+  ---
+  duration_ms: 8.919782
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / cancelled
+ok 445 - receipt checks restored copy: cancelled / cancelled
+  ---
+  duration_ms: 10.803771
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: cancelled / expired
+ok 446 - receipt checks restored copy: cancelled / expired
+  ---
+  duration_ms: 9.143702
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / draft
+ok 447 - receipt checks restored copy: expired / draft
+  ---
+  duration_ms: 10.441158
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / submitted
+ok 448 - receipt checks restored copy: expired / submitted
+  ---
+  duration_ms: 9.352094
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / review
+ok 449 - receipt checks restored copy: expired / review
+  ---
+  duration_ms: 9.748752
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / closed
+ok 450 - receipt checks restored copy: expired / closed
+  ---
+  duration_ms: 9.371882
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / cancelled
+ok 451 - receipt checks restored copy: expired / cancelled
+  ---
+  duration_ms: 10.168807
+  type: 'test'
+  ...
+# Subtest: receipt checks restored copy: expired / expired
+ok 452 - receipt checks restored copy: expired / expired
+  ---
+  duration_ms: 10.601001
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_draft
+ok 453 - receipt checks prior actual Go bundle: draft_draft
+  ---
+  duration_ms: 3.442075
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_submitted
+ok 454 - receipt checks prior actual Go bundle: draft_submitted
+  ---
+  duration_ms: 3.123351
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_review
+ok 455 - receipt checks prior actual Go bundle: draft_review
+  ---
+  duration_ms: 3.40917
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_closed
+ok 456 - receipt checks prior actual Go bundle: draft_closed
+  ---
+  duration_ms: 3.141386
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_cancelled
+ok 457 - receipt checks prior actual Go bundle: draft_cancelled
+  ---
+  duration_ms: 3.122463
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: draft_expired
+ok 458 - receipt checks prior actual Go bundle: draft_expired
+  ---
+  duration_ms: 3.091232
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_draft
+ok 459 - receipt checks prior actual Go bundle: submitted_draft
+  ---
+  duration_ms: 3.159355
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_submitted
+ok 460 - receipt checks prior actual Go bundle: submitted_submitted
+  ---
+  duration_ms: 3.279271
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_review
+ok 461 - receipt checks prior actual Go bundle: submitted_review
+  ---
+  duration_ms: 3.10968
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_closed
+ok 462 - receipt checks prior actual Go bundle: submitted_closed
+  ---
+  duration_ms: 3.307733
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_cancelled
+ok 463 - receipt checks prior actual Go bundle: submitted_cancelled
+  ---
+  duration_ms: 3.221849
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: submitted_expired
+ok 464 - receipt checks prior actual Go bundle: submitted_expired
+  ---
+  duration_ms: 3.174532
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_draft
+ok 465 - receipt checks prior actual Go bundle: review_draft
+  ---
+  duration_ms: 3.130428
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_submitted
+ok 466 - receipt checks prior actual Go bundle: review_submitted
+  ---
+  duration_ms: 3.034219
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_review
+ok 467 - receipt checks prior actual Go bundle: review_review
+  ---
+  duration_ms: 2.965328
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_closed
+ok 468 - receipt checks prior actual Go bundle: review_closed
+  ---
+  duration_ms: 3.093535
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_cancelled
+ok 469 - receipt checks prior actual Go bundle: review_cancelled
+  ---
+  duration_ms: 4.661763
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: review_expired
+ok 470 - receipt checks prior actual Go bundle: review_expired
+  ---
+  duration_ms: 3.067788
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_draft
+ok 471 - receipt checks prior actual Go bundle: closed_draft
+  ---
+  duration_ms: 3.074865
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_submitted
+ok 472 - receipt checks prior actual Go bundle: closed_submitted
+  ---
+  duration_ms: 3.09205
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_review
+ok 473 - receipt checks prior actual Go bundle: closed_review
+  ---
+  duration_ms: 2.992601
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_closed
+ok 474 - receipt checks prior actual Go bundle: closed_closed
+  ---
+  duration_ms: 3.071597
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_cancelled
+ok 475 - receipt checks prior actual Go bundle: closed_cancelled
+  ---
+  duration_ms: 3.097258
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: closed_expired
+ok 476 - receipt checks prior actual Go bundle: closed_expired
+  ---
+  duration_ms: 3.202223
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_draft
+ok 477 - receipt checks prior actual Go bundle: cancelled_draft
+  ---
+  duration_ms: 3.077984
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_submitted
+ok 478 - receipt checks prior actual Go bundle: cancelled_submitted
+  ---
+  duration_ms: 5.582031
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_review
+ok 479 - receipt checks prior actual Go bundle: cancelled_review
+  ---
+  duration_ms: 5.591871
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_closed
+ok 480 - receipt checks prior actual Go bundle: cancelled_closed
+  ---
+  duration_ms: 5.637317
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_cancelled
+ok 481 - receipt checks prior actual Go bundle: cancelled_cancelled
+  ---
+  duration_ms: 5.434994
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: cancelled_expired
+ok 482 - receipt checks prior actual Go bundle: cancelled_expired
+  ---
+  duration_ms: 5.477553
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_draft
+ok 483 - receipt checks prior actual Go bundle: expired_draft
+  ---
+  duration_ms: 5.589523
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_submitted
+ok 484 - receipt checks prior actual Go bundle: expired_submitted
+  ---
+  duration_ms: 5.337083
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_review
+ok 485 - receipt checks prior actual Go bundle: expired_review
+  ---
+  duration_ms: 5.409112
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_closed
+ok 486 - receipt checks prior actual Go bundle: expired_closed
+  ---
+  duration_ms: 5.562734
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_cancelled
+ok 487 - receipt checks prior actual Go bundle: expired_cancelled
+  ---
+  duration_ms: 2.933817
+  type: 'test'
+  ...
+# Subtest: receipt checks prior actual Go bundle: expired_expired
+ok 488 - receipt checks prior actual Go bundle: expired_expired
+  ---
+  duration_ms: 3.017643
+  type: 'test'
+  ...
+# Subtest: receipt field order and exact byte bound supported
+ok 489 - receipt field order and exact byte bound supported
+  ---
+  duration_ms: 4.256308
+  type: 'test'
+  ...
+# Subtest: receipt inconsistency or invalid format fails without altering files
+ok 490 - receipt inconsistency or invalid format fails without altering files
+  ---
+  duration_ms: 19.754305
+  type: 'test'
+  ...
+# Subtest: receipt from different valid bundle is not accepted
+ok 491 - receipt from different valid bundle is not accepted
+  ---
+  duration_ms: 3.342819
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / draft
+ok 492 - save and inspect new local file: draft / draft
+  ---
+  duration_ms: 13.746307
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / submitted
+ok 493 - save and inspect new local file: draft / submitted
+  ---
+  duration_ms: 12.085052
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / review
+ok 494 - save and inspect new local file: draft / review
+  ---
+  duration_ms: 13.906824
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / closed
+ok 495 - save and inspect new local file: draft / closed
+  ---
+  duration_ms: 33.041624
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / cancelled
+ok 496 - save and inspect new local file: draft / cancelled
+  ---
+  duration_ms: 11.639481
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: draft / expired
+ok 497 - save and inspect new local file: draft / expired
+  ---
+  duration_ms: 15.650476
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / draft
+ok 498 - save and inspect new local file: submitted / draft
+  ---
+  duration_ms: 15.138416
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / submitted
+ok 499 - save and inspect new local file: submitted / submitted
+  ---
+  duration_ms: 13.002065
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / review
+ok 500 - save and inspect new local file: submitted / review
+  ---
+  duration_ms: 16.542647
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / closed
+ok 501 - save and inspect new local file: submitted / closed
+  ---
+  duration_ms: 29.999399
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / cancelled
+ok 502 - save and inspect new local file: submitted / cancelled
+  ---
+  duration_ms: 33.338331
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: submitted / expired
+ok 503 - save and inspect new local file: submitted / expired
+  ---
+  duration_ms: 18.966338
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / draft
+ok 504 - save and inspect new local file: review / draft
+  ---
+  duration_ms: 20.52174
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / submitted
+ok 505 - save and inspect new local file: review / submitted
+  ---
+  duration_ms: 12.778484
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / review
+ok 506 - save and inspect new local file: review / review
+  ---
+  duration_ms: 12.333261
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / closed
+ok 507 - save and inspect new local file: review / closed
+  ---
+  duration_ms: 12.5138
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / cancelled
+ok 508 - save and inspect new local file: review / cancelled
+  ---
+  duration_ms: 13.11758
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: review / expired
+ok 509 - save and inspect new local file: review / expired
+  ---
+  duration_ms: 13.260223
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / draft
+ok 510 - save and inspect new local file: closed / draft
+  ---
+  duration_ms: 12.499611
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / submitted
+ok 511 - save and inspect new local file: closed / submitted
+  ---
+  duration_ms: 11.691352
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / review
+ok 512 - save and inspect new local file: closed / review
+  ---
+  duration_ms: 12.648356
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / closed
+ok 513 - save and inspect new local file: closed / closed
+  ---
+  duration_ms: 11.59862
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / cancelled
+ok 514 - save and inspect new local file: closed / cancelled
+  ---
+  duration_ms: 12.437019
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: closed / expired
+ok 515 - save and inspect new local file: closed / expired
+  ---
+  duration_ms: 13.692036
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / draft
+ok 516 - save and inspect new local file: cancelled / draft
+  ---
+  duration_ms: 11.492995
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / submitted
+ok 517 - save and inspect new local file: cancelled / submitted
+  ---
+  duration_ms: 12.853937
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / review
+ok 518 - save and inspect new local file: cancelled / review
+  ---
+  duration_ms: 12.639838
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / closed
+ok 519 - save and inspect new local file: cancelled / closed
+  ---
+  duration_ms: 12.619148
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / cancelled
+ok 520 - save and inspect new local file: cancelled / cancelled
+  ---
+  duration_ms: 12.492281
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: cancelled / expired
+ok 521 - save and inspect new local file: cancelled / expired
+  ---
+  duration_ms: 13.363427
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / draft
+ok 522 - save and inspect new local file: expired / draft
+  ---
+  duration_ms: 14.079581
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / submitted
+ok 523 - save and inspect new local file: expired / submitted
+  ---
+  duration_ms: 12.308066
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / review
+ok 524 - save and inspect new local file: expired / review
+  ---
+  duration_ms: 12.1017
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / closed
+ok 525 - save and inspect new local file: expired / closed
+  ---
+  duration_ms: 12.155077
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / cancelled
+ok 526 - save and inspect new local file: expired / cancelled
+  ---
+  duration_ms: 13.397862
+  type: 'test'
+  ...
+# Subtest: save and inspect new local file: expired / expired
+ok 527 - save and inspect new local file: expired / expired
+  ---
+  duration_ms: 12.16878
+  type: 'test'
+  ...
+# Subtest: inspect byte receipt changes with harmless formatting but comparison does not
+ok 528 - inspect byte receipt changes with harmless formatting but comparison does not
+  ---
+  duration_ms: 3.654836
+  type: 'test'
+  ...
+# Subtest: existing source, alias, symlink and unrelated destination are preserved
+ok 529 - existing source, alias, symlink and unrelated destination are preserved
+  ---
+  duration_ms: 26.174593
+  type: 'test'
+  ...
+# Subtest: invalid reports do not create destination, missing parent does not alter inputs
+ok 530 - invalid reports do not create destination, missing parent does not alter inputs
+  ---
+  duration_ms: 3.169259
+  type: 'test'
+  ...
+# Subtest: invalid bundle does not yield any receipt
+ok 531 - invalid bundle does not yield any receipt
+  ---
+  duration_ms: 1.565956
+  type: 'test'
+  ...
+# Subtest: two simultaneous saves never overwrite winner
+ok 532 - two simultaneous saves never overwrite winner
+  ---
+  duration_ms: 11.338685
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / draft
+ok 533 - self-contained TEST comparison bundle: draft / draft
+  ---
+  duration_ms: 9.650052
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / submitted
+ok 534 - self-contained TEST comparison bundle: draft / submitted
+  ---
+  duration_ms: 9.409751
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / review
+ok 535 - self-contained TEST comparison bundle: draft / review
+  ---
+  duration_ms: 8.873127
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / closed
+ok 536 - self-contained TEST comparison bundle: draft / closed
+  ---
+  duration_ms: 8.606554
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / cancelled
+ok 537 - self-contained TEST comparison bundle: draft / cancelled
+  ---
+  duration_ms: 10.848648
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: draft / expired
+ok 538 - self-contained TEST comparison bundle: draft / expired
+  ---
+  duration_ms: 9.096014
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / draft
+ok 539 - self-contained TEST comparison bundle: submitted / draft
+  ---
+  duration_ms: 8.453861
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / submitted
+ok 540 - self-contained TEST comparison bundle: submitted / submitted
+  ---
+  duration_ms: 9.491383
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / review
+ok 541 - self-contained TEST comparison bundle: submitted / review
+  ---
+  duration_ms: 8.665341
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / closed
+ok 542 - self-contained TEST comparison bundle: submitted / closed
+  ---
+  duration_ms: 8.5258
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / cancelled
+ok 543 - self-contained TEST comparison bundle: submitted / cancelled
+  ---
+  duration_ms: 11.199756
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: submitted / expired
+ok 544 - self-contained TEST comparison bundle: submitted / expired
+  ---
+  duration_ms: 8.910183
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / draft
+ok 545 - self-contained TEST comparison bundle: review / draft
+  ---
+  duration_ms: 9.369225
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / submitted
+ok 546 - self-contained TEST comparison bundle: review / submitted
+  ---
+  duration_ms: 8.620949
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / review
+ok 547 - self-contained TEST comparison bundle: review / review
+  ---
+  duration_ms: 9.190989
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / closed
+ok 548 - self-contained TEST comparison bundle: review / closed
+  ---
+  duration_ms: 8.980656
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / cancelled
+ok 549 - self-contained TEST comparison bundle: review / cancelled
+  ---
+  duration_ms: 11.553498
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: review / expired
+ok 550 - self-contained TEST comparison bundle: review / expired
+  ---
+  duration_ms: 8.464315
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / draft
+ok 551 - self-contained TEST comparison bundle: closed / draft
+  ---
+  duration_ms: 9.151694
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / submitted
+ok 552 - self-contained TEST comparison bundle: closed / submitted
+  ---
+  duration_ms: 8.579621
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / review
+ok 553 - self-contained TEST comparison bundle: closed / review
+  ---
+  duration_ms: 9.390834
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / closed
+ok 554 - self-contained TEST comparison bundle: closed / closed
+  ---
+  duration_ms: 9.134236
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / cancelled
+ok 555 - self-contained TEST comparison bundle: closed / cancelled
+  ---
+  duration_ms: 10.734707
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: closed / expired
+ok 556 - self-contained TEST comparison bundle: closed / expired
+  ---
+  duration_ms: 8.582431
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / draft
+ok 557 - self-contained TEST comparison bundle: cancelled / draft
+  ---
+  duration_ms: 8.149205
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / submitted
+ok 558 - self-contained TEST comparison bundle: cancelled / submitted
+  ---
+  duration_ms: 9.301802
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / review
+ok 559 - self-contained TEST comparison bundle: cancelled / review
+  ---
+  duration_ms: 9.376193
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / closed
+ok 560 - self-contained TEST comparison bundle: cancelled / closed
+  ---
+  duration_ms: 11.478848
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / cancelled
+ok 561 - self-contained TEST comparison bundle: cancelled / cancelled
+  ---
+  duration_ms: 9.589704
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: cancelled / expired
+ok 562 - self-contained TEST comparison bundle: cancelled / expired
+  ---
+  duration_ms: 9.08222
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / draft
+ok 563 - self-contained TEST comparison bundle: expired / draft
+  ---
+  duration_ms: 9.396105
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / submitted
+ok 564 - self-contained TEST comparison bundle: expired / submitted
+  ---
+  duration_ms: 8.892579
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / review
+ok 565 - self-contained TEST comparison bundle: expired / review
+  ---
+  duration_ms: 8.88215
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / closed
+ok 566 - self-contained TEST comparison bundle: expired / closed
+  ---
+  duration_ms: 8.923106
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / cancelled
+ok 567 - self-contained TEST comparison bundle: expired / cancelled
+  ---
+  duration_ms: 11.26476
+  type: 'test'
+  ...
+# Subtest: self-contained TEST comparison bundle: expired / expired
+ok 568 - self-contained TEST comparison bundle: expired / expired
+  ---
+  duration_ms: 9.600703
+  type: 'test'
+  ...
+# Subtest: independent recheck accepts harmless outer formatting and exact original input text
+ok 569 - independent recheck accepts harmless outer formatting and exact original input text
+  ---
+  duration_ms: 1.619291
+  type: 'test'
+  ...
+# Subtest: valid sources at 16384 bytes export and recheck within bundle limit
+ok 570 - valid sources at 16384 bytes export and recheck within bundle limit
+  ---
+  duration_ms: 10.632162
+  type: 'test'
+  ...
+# Subtest: bundle rejects invalid source report before generation
+ok 571 - bundle rejects invalid source report before generation
+  ---
+  duration_ms: 0.806524
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: schema
+ok 572 - invalid bundle clears all previous output: schema
+  ---
+  duration_ms: 6.19721
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: scope
+ok 573 - invalid bundle clears all previous output: scope
+  ---
+  duration_ms: 6.043188
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: authority
+ok 574 - invalid bundle clears all previous output: authority
+  ---
+  duration_ms: 6.663964
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: rollout
+ok 575 - invalid bundle clears all previous output: rollout
+  ---
+  duration_ms: 11.331728
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: missing field
+ok 576 - invalid bundle clears all previous output: missing field
+  ---
+  duration_ms: 5.995353
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: unknown field
+ok 577 - invalid bundle clears all previous output: unknown field
+  ---
+  duration_ms: 5.95257
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: source object instead of text
+ok 578 - invalid bundle clears all previous output: source object instead of text
+  ---
+  duration_ms: 6.134586
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: comparison object instead of text
+ok 579 - invalid bundle clears all previous output: comparison object instead of text
+  ---
+  duration_ms: 6.316018
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: different left source
+ok 580 - invalid bundle clears all previous output: different left source
+  ---
+  duration_ms: 7.553133
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: different stored comparison
+ok 581 - invalid bundle clears all previous output: different stored comparison
+  ---
+  duration_ms: 7.311666
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: numeric representation in original input
+ok 582 - invalid bundle clears all previous output: numeric representation in original input
+  ---
+  duration_ms: 6.079426
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: numerical representation in claim
+ok 583 - invalid bundle clears all previous output: numerical representation in claim
+  ---
+  duration_ms: 9.869716
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: duplicate inner member
+ok 584 - invalid bundle clears all previous output: duplicate inner member
+  ---
+  duration_ms: 6.466163
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: duplicate outer member
+ok 585 - invalid bundle clears all previous output: duplicate outer member
+  ---
+  duration_ms: 6.196844
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: oversize inner report
+ok 586 - invalid bundle clears all previous output: oversize inner report
+  ---
+  duration_ms: 6.317956
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: invalid inner UTF16
+ok 587 - invalid bundle clears all previous output: invalid inner UTF16
+  ---
+  duration_ms: 6.432309
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: malformed outer
+ok 588 - invalid bundle clears all previous output: malformed outer
+  ---
+  duration_ms: 5.575506
+  type: 'test'
+  ...
+# Subtest: invalid bundle clears all previous output: BOM
+ok 589 - invalid bundle clears all previous output: BOM
+  ---
+  duration_ms: 7.18593
+  type: 'test'
+  ...
+# Subtest: bundle link is hidden and cleared on source edit or clear
+ok 590 - bundle link is hidden and cleared on source edit or clear
+  ---
+  duration_ms: 7.08041
+  type: 'test'
+  ...
+# Subtest: invalid bundle file bytes and length clear earlier display
+ok 591 - invalid bundle file bytes and length clear earlier display
+  ---
+  duration_ms: 14.67994
+  type: 'test'
+  ...
+# Subtest: clear during bundle file read suppresses obsolete result
+ok 592 - clear during bundle file read suppresses obsolete result
+  ---
+  duration_ms: 4.43057
+  type: 'test'
+  ...
+# Subtest: newer bundle input wins over pending file read
+ok 593 - newer bundle input wins over pending file read
+  ---
+  duration_ms: 7.561217
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / draft
+ok 594 - SDK comparison JSON export / recheck: draft / draft
+  ---
+  duration_ms: 9.866562
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / submitted
+ok 595 - SDK comparison JSON export / recheck: draft / submitted
+  ---
+  duration_ms: 9.638363
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / review
+ok 596 - SDK comparison JSON export / recheck: draft / review
+  ---
+  duration_ms: 10.018236
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / closed
+ok 597 - SDK comparison JSON export / recheck: draft / closed
+  ---
+  duration_ms: 12.263249
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / cancelled
+ok 598 - SDK comparison JSON export / recheck: draft / cancelled
+  ---
+  duration_ms: 9.398377
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: draft / expired
+ok 599 - SDK comparison JSON export / recheck: draft / expired
+  ---
+  duration_ms: 9.826262
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / draft
+ok 600 - SDK comparison JSON export / recheck: submitted / draft
+  ---
+  duration_ms: 9.163755
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / submitted
+ok 601 - SDK comparison JSON export / recheck: submitted / submitted
+  ---
+  duration_ms: 9.727151
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / review
+ok 602 - SDK comparison JSON export / recheck: submitted / review
+  ---
+  duration_ms: 11.883441
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / closed
+ok 603 - SDK comparison JSON export / recheck: submitted / closed
+  ---
+  duration_ms: 9.339668
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / cancelled
+ok 604 - SDK comparison JSON export / recheck: submitted / cancelled
+  ---
+  duration_ms: 9.553264
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: submitted / expired
+ok 605 - SDK comparison JSON export / recheck: submitted / expired
+  ---
+  duration_ms: 10.053303
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / draft
+ok 606 - SDK comparison JSON export / recheck: review / draft
+  ---
+  duration_ms: 9.424565
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / submitted
+ok 607 - SDK comparison JSON export / recheck: review / submitted
+  ---
+  duration_ms: 11.732797
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / review
+ok 608 - SDK comparison JSON export / recheck: review / review
+  ---
+  duration_ms: 9.066299
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / closed
+ok 609 - SDK comparison JSON export / recheck: review / closed
+  ---
+  duration_ms: 9.05304
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / cancelled
+ok 610 - SDK comparison JSON export / recheck: review / cancelled
+  ---
+  duration_ms: 9.311667
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: review / expired
+ok 611 - SDK comparison JSON export / recheck: review / expired
+  ---
+  duration_ms: 9.535944
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / draft
+ok 612 - SDK comparison JSON export / recheck: closed / draft
+  ---
+  duration_ms: 11.72475
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / submitted
+ok 613 - SDK comparison JSON export / recheck: closed / submitted
+  ---
+  duration_ms: 9.343681
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / review
+ok 614 - SDK comparison JSON export / recheck: closed / review
+  ---
+  duration_ms: 9.713324
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / closed
+ok 615 - SDK comparison JSON export / recheck: closed / closed
+  ---
+  duration_ms: 9.763133
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / cancelled
+ok 616 - SDK comparison JSON export / recheck: closed / cancelled
+  ---
+  duration_ms: 9.464689
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: closed / expired
+ok 617 - SDK comparison JSON export / recheck: closed / expired
+  ---
+  duration_ms: 11.541418
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / draft
+ok 618 - SDK comparison JSON export / recheck: cancelled / draft
+  ---
+  duration_ms: 9.598431
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / submitted
+ok 619 - SDK comparison JSON export / recheck: cancelled / submitted
+  ---
+  duration_ms: 9.616213
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / review
+ok 620 - SDK comparison JSON export / recheck: cancelled / review
+  ---
+  duration_ms: 9.666187
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / closed
+ok 621 - SDK comparison JSON export / recheck: cancelled / closed
+  ---
+  duration_ms: 9.990094
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / cancelled
+ok 622 - SDK comparison JSON export / recheck: cancelled / cancelled
+  ---
+  duration_ms: 11.120314
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: cancelled / expired
+ok 623 - SDK comparison JSON export / recheck: cancelled / expired
+  ---
+  duration_ms: 9.8089
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / draft
+ok 624 - SDK comparison JSON export / recheck: expired / draft
+  ---
+  duration_ms: 9.343441
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / submitted
+ok 625 - SDK comparison JSON export / recheck: expired / submitted
+  ---
+  duration_ms: 9.437175
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / review
+ok 626 - SDK comparison JSON export / recheck: expired / review
+  ---
+  duration_ms: 9.559968
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / closed
+ok 627 - SDK comparison JSON export / recheck: expired / closed
+  ---
+  duration_ms: 11.289382
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / cancelled
+ok 628 - SDK comparison JSON export / recheck: expired / cancelled
+  ---
+  duration_ms: 9.385573
+  type: 'test'
+  ...
+# Subtest: SDK comparison JSON export / recheck: expired / expired
+ok 629 - SDK comparison JSON export / recheck: expired / expired
+  ---
+  duration_ms: 9.70737
+  type: 'test'
+  ...
+# Subtest: no export or verification without two valid source records
+ok 630 - no export or verification without two valid source records
+  ---
+  duration_ms: 72.725434
+  type: 'test'
+  ...
+# Subtest: comparison result fields retain exact SDK types and identifiers
+ok 631 - comparison result fields retain exact SDK types and identifiers
+  ---
+  duration_ms: 13.215802
+  type: 'test'
+  ...
+# Subtest: duplicate, extra, missing, noninteger and oversize inputs are not verified
+ok 632 - duplicate, extra, missing, noninteger and oversize inputs are not verified
+  ---
+  duration_ms: 27.206937
+  type: 'test'
+  ...
+# Subtest: switching the pair or editing the claim invalidates the earlier verification
+ok 633 - switching the pair or editing the claim invalidates the earlier verification
+  ---
+  duration_ms: 9.647696
+  type: 'test'
+  ...
+# Subtest: pending and failed file reads cannot retain an old export or verify it
+ok 634 - pending and failed file reads cannot retain an old export or verify it
+  ---
+  duration_ms: 8.58312
+  type: 'test'
+  ...
+# Subtest: local File records can be exported and verified without clipboard or network
+ok 635 - local File records can be exported and verified without clipboard or network
+  ---
+  duration_ms: 7.836103
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / draft
+ok 636 - SDK pair file interoperability: draft / draft
+  ---
+  duration_ms: 8.503322
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / submitted
+ok 637 - SDK pair file interoperability: draft / submitted
+  ---
+  duration_ms: 7.335177
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / review
+ok 638 - SDK pair file interoperability: draft / review
+  ---
+  duration_ms: 7.526732
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / closed
+ok 639 - SDK pair file interoperability: draft / closed
+  ---
+  duration_ms: 10.778761
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / cancelled
+ok 640 - SDK pair file interoperability: draft / cancelled
+  ---
+  duration_ms: 7.520512
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: draft / expired
+ok 641 - SDK pair file interoperability: draft / expired
+  ---
+  duration_ms: 7.402104
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / draft
+ok 642 - SDK pair file interoperability: submitted / draft
+  ---
+  duration_ms: 7.572437
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / submitted
+ok 643 - SDK pair file interoperability: submitted / submitted
+  ---
+  duration_ms: 7.487241
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / review
+ok 644 - SDK pair file interoperability: submitted / review
+  ---
+  duration_ms: 7.505096
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / closed
+ok 645 - SDK pair file interoperability: submitted / closed
+  ---
+  duration_ms: 7.912989
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / cancelled
+ok 646 - SDK pair file interoperability: submitted / cancelled
+  ---
+  duration_ms: 9.979857
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: submitted / expired
+ok 647 - SDK pair file interoperability: submitted / expired
+  ---
+  duration_ms: 7.914976
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / draft
+ok 648 - SDK pair file interoperability: review / draft
+  ---
+  duration_ms: 7.162801
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / submitted
+ok 649 - SDK pair file interoperability: review / submitted
+  ---
+  duration_ms: 7.418827
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / review
+ok 650 - SDK pair file interoperability: review / review
+  ---
+  duration_ms: 7.308344
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / closed
+ok 651 - SDK pair file interoperability: review / closed
+  ---
+  duration_ms: 7.52897
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / cancelled
+ok 652 - SDK pair file interoperability: review / cancelled
+  ---
+  duration_ms: 7.334555
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: review / expired
+ok 653 - SDK pair file interoperability: review / expired
+  ---
+  duration_ms: 11.674293
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / draft
+ok 654 - SDK pair file interoperability: closed / draft
+  ---
+  duration_ms: 7.973038
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / submitted
+ok 655 - SDK pair file interoperability: closed / submitted
+  ---
+  duration_ms: 7.695325
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / review
+ok 656 - SDK pair file interoperability: closed / review
+  ---
+  duration_ms: 8.301584
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / closed
+ok 657 - SDK pair file interoperability: closed / closed
+  ---
+  duration_ms: 7.836409
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / cancelled
+ok 658 - SDK pair file interoperability: closed / cancelled
+  ---
+  duration_ms: 7.56075
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: closed / expired
+ok 659 - SDK pair file interoperability: closed / expired
+  ---
+  duration_ms: 7.976275
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / draft
+ok 660 - SDK pair file interoperability: cancelled / draft
+  ---
+  duration_ms: 8.236127
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / submitted
+ok 661 - SDK pair file interoperability: cancelled / submitted
+  ---
+  duration_ms: 10.881353
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / review
+ok 662 - SDK pair file interoperability: cancelled / review
+  ---
+  duration_ms: 7.74264
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / closed
+ok 663 - SDK pair file interoperability: cancelled / closed
+  ---
+  duration_ms: 8.339933
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / cancelled
+ok 664 - SDK pair file interoperability: cancelled / cancelled
+  ---
+  duration_ms: 7.677793
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: cancelled / expired
+ok 665 - SDK pair file interoperability: cancelled / expired
+  ---
+  duration_ms: 7.958585
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / draft
+ok 666 - SDK pair file interoperability: expired / draft
+  ---
+  duration_ms: 7.49724
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / submitted
+ok 667 - SDK pair file interoperability: expired / submitted
+  ---
+  duration_ms: 8.65895
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / review
+ok 668 - SDK pair file interoperability: expired / review
+  ---
+  duration_ms: 8.102447
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / closed
+ok 669 - SDK pair file interoperability: expired / closed
+  ---
+  duration_ms: 10.474365
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / cancelled
+ok 670 - SDK pair file interoperability: expired / cancelled
+  ---
+  duration_ms: 7.644244
+  type: 'test'
+  ...
+# Subtest: SDK pair file interoperability: expired / expired
+ok 671 - SDK pair file interoperability: expired / expired
+  ---
+  duration_ms: 7.765381
+  type: 'test'
+  ...
+# Subtest: download link is local, explicitly labeled and absent until validity
+ok 672 - download link is local, explicitly labeled and absent until validity
+  ---
+  duration_ms: 7.546899
+  type: 'test'
+  ...
+# Subtest: malformed and differing file content does not match
+ok 673 - malformed and differing file content does not match
+  ---
+  duration_ms: 8.873019
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: BOM
+ok 674 - failed claim file read clears previous verification: BOM
+  ---
+  duration_ms: 8.31829
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: invalid UTF-8
+ok 675 - failed claim file read clears previous verification: invalid UTF-8
+  ---
+  duration_ms: 8.313755
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: oversize
+ok 676 - failed claim file read clears previous verification: oversize
+  ---
+  duration_ms: 11.089781
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: empty
+ok 677 - failed claim file read clears previous verification: empty
+  ---
+  duration_ms: 8.427558
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: whitespace
+ok 678 - failed claim file read clears previous verification: whitespace
+  ---
+  duration_ms: 8.464639
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: wrong length
+ok 679 - failed claim file read clears previous verification: wrong length
+  ---
+  duration_ms: 8.360438
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: bad reader
+ok 680 - failed claim file read clears previous verification: bad reader
+  ---
+  duration_ms: 8.086383
+  type: 'test'
+  ...
+# Subtest: failed claim file read clears previous verification: read error
+ok 681 - failed claim file read clears previous verification: read error
+  ---
+  duration_ms: 8.641127
+  type: 'test'
+  ...
+# Subtest: file deselection or multiple files clears claim
+ok 682 - file deselection or multiple files clears claim
+  ---
+  duration_ms: 6.900338
+  type: 'test'
+  ...
+# Subtest: pending comparison file does not retain verification; clear invalidates old read
+ok 683 - pending comparison file does not retain verification; clear invalidates old read
+  ---
+  duration_ms: 8.309745
+  type: 'test'
+  ...
+# Subtest: newer comparison file takes precedence over earlier pending file
+ok 684 - newer comparison file takes precedence over earlier pending file
+  ---
+  duration_ms: 10.997786
+  type: 'test'
+  ...
+# Subtest: manual edit invalidates pending file and remains available after failed file
+ok 685 - manual edit invalidates pending file and remains available after failed file
+  ---
+  duration_ms: 9.212013
+  type: 'test'
+  ...
+# Subtest: source file read invalidates export and pending pair never verifies
+ok 686 - source file read invalidates export and pending pair never verifies
+  ---
+  duration_ms: 8.615295
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / draft
+ok 687 - actual Go report pair draft / draft
+  ---
+  duration_ms: 7.257326
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / submitted
+ok 688 - actual Go report pair draft / submitted
+  ---
+  duration_ms: 6.270225
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / review
+ok 689 - actual Go report pair draft / review
+  ---
+  duration_ms: 6.162678
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / closed
+ok 690 - actual Go report pair draft / closed
+  ---
+  duration_ms: 6.736946
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / cancelled
+ok 691 - actual Go report pair draft / cancelled
+  ---
+  duration_ms: 6.504878
+  type: 'test'
+  ...
+# Subtest: actual Go report pair draft / expired
+ok 692 - actual Go report pair draft / expired
+  ---
+  duration_ms: 9.742154
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / draft
+ok 693 - actual Go report pair submitted / draft
+  ---
+  duration_ms: 6.559329
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / submitted
+ok 694 - actual Go report pair submitted / submitted
+  ---
+  duration_ms: 6.259988
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / review
+ok 695 - actual Go report pair submitted / review
+  ---
+  duration_ms: 6.370552
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / closed
+ok 696 - actual Go report pair submitted / closed
+  ---
+  duration_ms: 6.730978
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / cancelled
+ok 697 - actual Go report pair submitted / cancelled
+  ---
+  duration_ms: 6.304261
+  type: 'test'
+  ...
+# Subtest: actual Go report pair submitted / expired
+ok 698 - actual Go report pair submitted / expired
+  ---
+  duration_ms: 8.77999
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / draft
+ok 699 - actual Go report pair review / draft
+  ---
+  duration_ms: 6.489463
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / submitted
+ok 700 - actual Go report pair review / submitted
+  ---
+  duration_ms: 9.268019
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / review
+ok 701 - actual Go report pair review / review
+  ---
+  duration_ms: 6.478848
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / closed
+ok 702 - actual Go report pair review / closed
+  ---
+  duration_ms: 6.188599
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / cancelled
+ok 703 - actual Go report pair review / cancelled
+  ---
+  duration_ms: 6.17802
+  type: 'test'
+  ...
+# Subtest: actual Go report pair review / expired
+ok 704 - actual Go report pair review / expired
+  ---
+  duration_ms: 6.44135
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / draft
+ok 705 - actual Go report pair closed / draft
+  ---
+  duration_ms: 6.338325
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / submitted
+ok 706 - actual Go report pair closed / submitted
+  ---
+  duration_ms: 6.667597
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / review
+ok 707 - actual Go report pair closed / review
+  ---
+  duration_ms: 6.350868
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / closed
+ok 708 - actual Go report pair closed / closed
+  ---
+  duration_ms: 9.286117
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / cancelled
+ok 709 - actual Go report pair closed / cancelled
+  ---
+  duration_ms: 6.600374
+  type: 'test'
+  ...
+# Subtest: actual Go report pair closed / expired
+ok 710 - actual Go report pair closed / expired
+  ---
+  duration_ms: 6.371022
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / draft
+ok 711 - actual Go report pair cancelled / draft
+  ---
+  duration_ms: 6.521828
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / submitted
+ok 712 - actual Go report pair cancelled / submitted
+  ---
+  duration_ms: 6.250473
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / review
+ok 713 - actual Go report pair cancelled / review
+  ---
+  duration_ms: 6.170264
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / closed
+ok 714 - actual Go report pair cancelled / closed
+  ---
+  duration_ms: 6.134886
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / cancelled
+ok 715 - actual Go report pair cancelled / cancelled
+  ---
+  duration_ms: 6.540055
+  type: 'test'
+  ...
+# Subtest: actual Go report pair cancelled / expired
+ok 716 - actual Go report pair cancelled / expired
+  ---
+  duration_ms: 6.642314
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / draft
+ok 717 - actual Go report pair expired / draft
+  ---
+  duration_ms: 9.287272
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / submitted
+ok 718 - actual Go report pair expired / submitted
+  ---
+  duration_ms: 6.178736
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / review
+ok 719 - actual Go report pair expired / review
+  ---
+  duration_ms: 6.445535
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / closed
+ok 720 - actual Go report pair expired / closed
+  ---
+  duration_ms: 6.359288
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / cancelled
+ok 721 - actual Go report pair expired / cancelled
+  ---
+  duration_ms: 6.212893
+  type: 'test'
+  ...
+# Subtest: actual Go report pair expired / expired
+ok 722 - actual Go report pair expired / expired
+  ---
+  duration_ms: 6.317483
+  type: 'test'
+  ...
+# Subtest: meaningful comparison ignores formatting and member order
+ok 723 - meaningful comparison ignores formatting and member order
+  ---
+  duration_ms: 1.411795
+  type: 'test'
+  ...
+# Subtest: full request comparison detects different expiry even if version and supplied hash match
+ok 724 - full request comparison detects different expiry even if version and supplied hash match
+  ---
+  duration_ms: 0.776338
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: empty left
+ok 725 - invalid pair clears both displays: empty left
+  ---
+  duration_ms: 11.594813
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: malformed
+ok 726 - invalid pair clears both displays: malformed
+  ---
+  duration_ms: 14.991429
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: unknown schema
+ok 727 - invalid pair clears both displays: unknown schema
+  ---
+  duration_ms: 12.91766
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: duplicate field
+ok 728 - invalid pair clears both displays: duplicate field
+  ---
+  duration_ms: 13.239448
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: inconsistent report
+ok 729 - invalid pair clears both displays: inconsistent report
+  ---
+  duration_ms: 13.549307
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: wrong authority
+ok 730 - invalid pair clears both displays: wrong authority
+  ---
+  duration_ms: 15.489022
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: oversized
+ok 731 - invalid pair clears both displays: oversized
+  ---
+  duration_ms: 12.232559
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: bad unicode
+ok 732 - invalid pair clears both displays: bad unicode
+  ---
+  duration_ms: 11.980557
+  type: 'test'
+  ...
+# Subtest: invalid pair clears both displays: UTF-8 bound
+ok 733 - invalid pair clears both displays: UTF-8 bound
+  ---
+  duration_ms: 13.141102
+  type: 'test'
+  ...
+# Subtest: both empty
+ok 734 - both empty
+  ---
+  duration_ms: 2.784473
+  type: 'test'
+  ...
+# Subtest: exact byte boundary accepted
+ok 735 - exact byte boundary accepted
+  ---
+  duration_ms: 1.300804
+  type: 'test'
+  ...
+# Subtest: local file pair awaits explicit comparison
+ok 736 - local file pair awaits explicit comparison
+  ---
+  duration_ms: 7.524641
+  type: 'test'
+  ...
+# Subtest: edit invalidates previous comparison
+ok 737 - edit invalidates previous comparison
+  ---
+  duration_ms: 7.25314
+  type: 'test'
+  ...
+# Subtest: pending read cleared; delayed result cannot restore old data
+ok 738 - pending read cleared; delayed result cannot restore old data
+  ---
+  duration_ms: 8.722926
+  type: 'test'
+  ...
+# Subtest: newer local read wins over older one
+ok 739 - newer local read wins over older one
+  ---
+  duration_ms: 7.317671
+  type: 'test'
+  ...
+# Subtest: concurrent different slots retain correct values
+ok 740 - concurrent different slots retain correct values
+  ---
+  duration_ms: 6.672313
+  type: 'test'
+  ...
+# Subtest: bad file size and read rejection never preserve stale data
+ok 741 - bad file size and read rejection never preserve stale data
+  ---
+  duration_ms: 7.322322
+  type: 'test'
+  ...
+# Subtest: actual decoded content is bounded even if file size metadata is smaller
+ok 742 - actual decoded content is bounded even if file size metadata is smaller
+  ---
+  duration_ms: 6.322152
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: draft
+ok 743 - native File bytes preserve canonical Go report: draft
+  ---
+  duration_ms: 8.90328
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: submitted
+ok 744 - native File bytes preserve canonical Go report: submitted
+  ---
+  duration_ms: 8.426176
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: review
+ok 745 - native File bytes preserve canonical Go report: review
+  ---
+  duration_ms: 11.367584
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: closed
+ok 746 - native File bytes preserve canonical Go report: closed
+  ---
+  duration_ms: 7.77568
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: cancelled
+ok 747 - native File bytes preserve canonical Go report: cancelled
+  ---
+  duration_ms: 7.508132
+  type: 'test'
+  ...
+# Subtest: native File bytes preserve canonical Go report: expired
+ok 748 - native File bytes preserve canonical Go report: expired
+  ---
+  duration_ms: 7.51019
+  type: 'test'
+  ...
+# Subtest: valid CRLF and exact byte cap remain allowed
+ok 749 - valid CRLF and exact byte cap remain allowed
+  ---
+  duration_ms: 1.738887
+  type: 'test'
+  ...
+# Subtest: reader preserves valid non-ASCII bytes without normalization
+ok 750 - reader preserves valid non-ASCII bytes without normalization
+  ---
+  duration_ms: 0.211363
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: leading UTF-8 BOM
+ok 751 - local report file error clears every displayed field: leading UTF-8 BOM
+  ---
+  duration_ms: 8.358669
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: invalid UTF-8 leading byte
+ok 752 - local report file error clears every displayed field: invalid UTF-8 leading byte
+  ---
+  duration_ms: 8.415452
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: truncated multibyte sequence
+ok 753 - local report file error clears every displayed field: truncated multibyte sequence
+  ---
+  duration_ms: 8.021222
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: invalid UTF-8 surrogate encoding
+ok 754 - local report file error clears every displayed field: invalid UTF-8 surrogate encoding
+  ---
+  duration_ms: 11.15762
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: UTF-16LE encoded text
+ok 755 - local report file error clears every displayed field: UTF-16LE encoded text
+  ---
+  duration_ms: 9.823753
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: zero byte length
+ok 756 - local report file error clears every displayed field: zero byte length
+  ---
+  duration_ms: 8.211806
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: oversize
+ok 757 - local report file error clears every displayed field: oversize
+  ---
+  duration_ms: 7.738036
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: length mismatch
+ok 758 - local report file error clears every displayed field: length mismatch
+  ---
+  duration_ms: 7.796503
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: missing byte reader
+ok 759 - local report file error clears every displayed field: missing byte reader
+  ---
+  duration_ms: 8.240488
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: rejected read
+ok 760 - local report file error clears every displayed field: rejected read
+  ---
+  duration_ms: 10.202007
+  type: 'test'
+  ...
+# Subtest: local report file error clears every displayed field: non-buffer return
+ok 761 - local report file error clears every displayed field: non-buffer return
+  ---
+  duration_ms: 8.388921
+  type: 'test'
+  ...
+# Subtest: normal BOM-stripping text API is not used
+ok 762 - normal BOM-stripping text API is not used
+  ---
+  duration_ms: 0.52291
+  type: 'test'
+  ...
+# Subtest: oversize metadata refuses read before calling arrayBuffer
+ok 763 - oversize metadata refuses read before calling arrayBuffer
+  ---
+  duration_ms: 0.224625
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: draft
+ok 764 - canonical Go report and harmless formatting variants: draft
+  ---
+  duration_ms: 3.537466
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: draft
+ok 765 - original number notation at every TEST report field: draft
+  ---
+  duration_ms: 34.859448
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: submitted
+ok 766 - canonical Go report and harmless formatting variants: submitted
+  ---
+  duration_ms: 3.345806
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: submitted
+ok 767 - original number notation at every TEST report field: submitted
+  ---
+  duration_ms: 30.910051
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: review
+ok 768 - canonical Go report and harmless formatting variants: review
+  ---
+  duration_ms: 3.286835
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: review
+ok 769 - original number notation at every TEST report field: review
+  ---
+  duration_ms: 29.613175
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: closed
+ok 770 - canonical Go report and harmless formatting variants: closed
+  ---
+  duration_ms: 3.773531
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: closed
+ok 771 - original number notation at every TEST report field: closed
+  ---
+  duration_ms: 27.891816
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: cancelled
+ok 772 - canonical Go report and harmless formatting variants: cancelled
+  ---
+  duration_ms: 3.385133
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: cancelled
+ok 773 - original number notation at every TEST report field: cancelled
+  ---
+  duration_ms: 29.049625
+  type: 'test'
+  ...
+# Subtest: canonical Go report and harmless formatting variants: expired
+ok 774 - canonical Go report and harmless formatting variants: expired
+  ---
+  duration_ms: 3.05333
+  type: 'test'
+  ...
+# Subtest: original number notation at every TEST report field: expired
+ok 775 - original number notation at every TEST report field: expired
+  ---
+  duration_ms: 26.209761
+  type: 'test'
+  ...
+# Subtest: shared UTF-8 size bound uses bytes, including multibyte characters
+ok 776 - shared UTF-8 size bound uses bytes, including multibyte characters
+  ---
+  duration_ms: 1.908586
+  type: 'test'
+  ...
+# Subtest: exact report byte boundary unchanged
+ok 777 - exact report byte boundary unchanged
+  ---
+  duration_ms: 1.567898
+  type: 'test'
+  ...
+# Subtest: generated viewer rejects non-integer representations and clears prior outputs
+ok 778 - generated viewer rejects non-integer representations and clears prior outputs
+  ---
+  duration_ms: 11.518275
+  type: 'test'
+  ...
+# Subtest: local file presentation uses the same text rules
+ok 779 - local file presentation uses the same text rules
+  ---
+  duration_ms: 7.577504
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_draft
+ok 780 - Web Crypto and actual generated HTML receipt: client/draft_draft
+  ---
+  duration_ms: 119.940801
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_submitted
+ok 781 - Web Crypto and actual generated HTML receipt: client/draft_submitted
+  ---
+  duration_ms: 10.037405
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_review
+ok 782 - Web Crypto and actual generated HTML receipt: client/draft_review
+  ---
+  duration_ms: 9.775294
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_closed
+ok 783 - Web Crypto and actual generated HTML receipt: client/draft_closed
+  ---
+  duration_ms: 10.255612
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_cancelled
+ok 784 - Web Crypto and actual generated HTML receipt: client/draft_cancelled
+  ---
+  duration_ms: 9.648388
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/draft_expired
+ok 785 - Web Crypto and actual generated HTML receipt: client/draft_expired
+  ---
+  duration_ms: 12.49882
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_draft
+ok 786 - Web Crypto and actual generated HTML receipt: client/submitted_draft
+  ---
+  duration_ms: 10.928592
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_submitted
+ok 787 - Web Crypto and actual generated HTML receipt: client/submitted_submitted
+  ---
+  duration_ms: 10.32672
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_review
+ok 788 - Web Crypto and actual generated HTML receipt: client/submitted_review
+  ---
+  duration_ms: 10.663157
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_closed
+ok 789 - Web Crypto and actual generated HTML receipt: client/submitted_closed
+  ---
+  duration_ms: 10.713156
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_cancelled
+ok 790 - Web Crypto and actual generated HTML receipt: client/submitted_cancelled
+  ---
+  duration_ms: 12.740222
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/submitted_expired
+ok 791 - Web Crypto and actual generated HTML receipt: client/submitted_expired
+  ---
+  duration_ms: 10.84607
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_draft
+ok 792 - Web Crypto and actual generated HTML receipt: client/review_draft
+  ---
+  duration_ms: 10.376064
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_submitted
+ok 793 - Web Crypto and actual generated HTML receipt: client/review_submitted
+  ---
+  duration_ms: 9.897145
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_review
+ok 794 - Web Crypto and actual generated HTML receipt: client/review_review
+  ---
+  duration_ms: 9.861192
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_closed
+ok 795 - Web Crypto and actual generated HTML receipt: client/review_closed
+  ---
+  duration_ms: 12.154023
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_cancelled
+ok 796 - Web Crypto and actual generated HTML receipt: client/review_cancelled
+  ---
+  duration_ms: 10.115065
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/review_expired
+ok 797 - Web Crypto and actual generated HTML receipt: client/review_expired
+  ---
+  duration_ms: 10.247503
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_draft
+ok 798 - Web Crypto and actual generated HTML receipt: client/closed_draft
+  ---
+  duration_ms: 10.175199
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_submitted
+ok 799 - Web Crypto and actual generated HTML receipt: client/closed_submitted
+  ---
+  duration_ms: 10.224833
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_review
+ok 800 - Web Crypto and actual generated HTML receipt: client/closed_review
+  ---
+  duration_ms: 11.950471
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_closed
+ok 801 - Web Crypto and actual generated HTML receipt: client/closed_closed
+  ---
+  duration_ms: 10.220816
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_cancelled
+ok 802 - Web Crypto and actual generated HTML receipt: client/closed_cancelled
+  ---
+  duration_ms: 10.002123
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/closed_expired
+ok 803 - Web Crypto and actual generated HTML receipt: client/closed_expired
+  ---
+  duration_ms: 10.465835
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_draft
+ok 804 - Web Crypto and actual generated HTML receipt: client/cancelled_draft
+  ---
+  duration_ms: 10.402695
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_submitted
+ok 805 - Web Crypto and actual generated HTML receipt: client/cancelled_submitted
+  ---
+  duration_ms: 11.979227
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_review
+ok 806 - Web Crypto and actual generated HTML receipt: client/cancelled_review
+  ---
+  duration_ms: 10.033398
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_closed
+ok 807 - Web Crypto and actual generated HTML receipt: client/cancelled_closed
+  ---
+  duration_ms: 9.815763
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_cancelled
+ok 808 - Web Crypto and actual generated HTML receipt: client/cancelled_cancelled
+  ---
+  duration_ms: 10.024683
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/cancelled_expired
+ok 809 - Web Crypto and actual generated HTML receipt: client/cancelled_expired
+  ---
+  duration_ms: 10.644023
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_draft
+ok 810 - Web Crypto and actual generated HTML receipt: client/expired_draft
+  ---
+  duration_ms: 13.139633
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_submitted
+ok 811 - Web Crypto and actual generated HTML receipt: client/expired_submitted
+  ---
+  duration_ms: 10.070276
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_review
+ok 812 - Web Crypto and actual generated HTML receipt: client/expired_review
+  ---
+  duration_ms: 9.969868
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_closed
+ok 813 - Web Crypto and actual generated HTML receipt: client/expired_closed
+  ---
+  duration_ms: 10.195111
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_cancelled
+ok 814 - Web Crypto and actual generated HTML receipt: client/expired_cancelled
+  ---
+  duration_ms: 10.539483
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: client/expired_expired
+ok 815 - Web Crypto and actual generated HTML receipt: client/expired_expired
+  ---
+  duration_ms: 11.704608
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_draft
+ok 816 - Web Crypto and actual generated HTML receipt: go/draft_draft
+  ---
+  duration_ms: 10.058873
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_submitted
+ok 817 - Web Crypto and actual generated HTML receipt: go/draft_submitted
+  ---
+  duration_ms: 10.773122
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_review
+ok 818 - Web Crypto and actual generated HTML receipt: go/draft_review
+  ---
+  duration_ms: 9.864803
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_closed
+ok 819 - Web Crypto and actual generated HTML receipt: go/draft_closed
+  ---
+  duration_ms: 10.288811
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_cancelled
+ok 820 - Web Crypto and actual generated HTML receipt: go/draft_cancelled
+  ---
+  duration_ms: 12.961281
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/draft_expired
+ok 821 - Web Crypto and actual generated HTML receipt: go/draft_expired
+  ---
+  duration_ms: 10.426592
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_draft
+ok 822 - Web Crypto and actual generated HTML receipt: go/submitted_draft
+  ---
+  duration_ms: 10.230683
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_submitted
+ok 823 - Web Crypto and actual generated HTML receipt: go/submitted_submitted
+  ---
+  duration_ms: 10.245669
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_review
+ok 824 - Web Crypto and actual generated HTML receipt: go/submitted_review
+  ---
+  duration_ms: 10.35211
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_closed
+ok 825 - Web Crypto and actual generated HTML receipt: go/submitted_closed
+  ---
+  duration_ms: 12.32358
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_cancelled
+ok 826 - Web Crypto and actual generated HTML receipt: go/submitted_cancelled
+  ---
+  duration_ms: 10.040272
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/submitted_expired
+ok 827 - Web Crypto and actual generated HTML receipt: go/submitted_expired
+  ---
+  duration_ms: 10.099017
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_draft
+ok 828 - Web Crypto and actual generated HTML receipt: go/review_draft
+  ---
+  duration_ms: 10.806123
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_submitted
+ok 829 - Web Crypto and actual generated HTML receipt: go/review_submitted
+  ---
+  duration_ms: 10.314194
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_review
+ok 830 - Web Crypto and actual generated HTML receipt: go/review_review
+  ---
+  duration_ms: 12.284169
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_closed
+ok 831 - Web Crypto and actual generated HTML receipt: go/review_closed
+  ---
+  duration_ms: 10.680874
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_cancelled
+ok 832 - Web Crypto and actual generated HTML receipt: go/review_cancelled
+  ---
+  duration_ms: 10.211941
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/review_expired
+ok 833 - Web Crypto and actual generated HTML receipt: go/review_expired
+  ---
+  duration_ms: 10.081263
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_draft
+ok 834 - Web Crypto and actual generated HTML receipt: go/closed_draft
+  ---
+  duration_ms: 10.063623
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_submitted
+ok 835 - Web Crypto and actual generated HTML receipt: go/closed_submitted
+  ---
+  duration_ms: 12.222374
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_review
+ok 836 - Web Crypto and actual generated HTML receipt: go/closed_review
+  ---
+  duration_ms: 10.213005
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_closed
+ok 837 - Web Crypto and actual generated HTML receipt: go/closed_closed
+  ---
+  duration_ms: 10.125755
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_cancelled
+ok 838 - Web Crypto and actual generated HTML receipt: go/closed_cancelled
+  ---
+  duration_ms: 10.460787
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/closed_expired
+ok 839 - Web Crypto and actual generated HTML receipt: go/closed_expired
+  ---
+  duration_ms: 10.20338
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_draft
+ok 840 - Web Crypto and actual generated HTML receipt: go/cancelled_draft
+  ---
+  duration_ms: 11.627872
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_submitted
+ok 841 - Web Crypto and actual generated HTML receipt: go/cancelled_submitted
+  ---
+  duration_ms: 10.772665
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_review
+ok 842 - Web Crypto and actual generated HTML receipt: go/cancelled_review
+  ---
+  duration_ms: 10.016275
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_closed
+ok 843 - Web Crypto and actual generated HTML receipt: go/cancelled_closed
+  ---
+  duration_ms: 10.148709
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_cancelled
+ok 844 - Web Crypto and actual generated HTML receipt: go/cancelled_cancelled
+  ---
+  duration_ms: 10.053954
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/cancelled_expired
+ok 845 - Web Crypto and actual generated HTML receipt: go/cancelled_expired
+  ---
+  duration_ms: 12.13327
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_draft
+ok 846 - Web Crypto and actual generated HTML receipt: go/expired_draft
+  ---
+  duration_ms: 10.106203
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_submitted
+ok 847 - Web Crypto and actual generated HTML receipt: go/expired_submitted
+  ---
+  duration_ms: 10.087734
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_review
+ok 848 - Web Crypto and actual generated HTML receipt: go/expired_review
+  ---
+  duration_ms: 10.236977
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_closed
+ok 849 - Web Crypto and actual generated HTML receipt: go/expired_closed
+  ---
+  duration_ms: 10.427258
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_cancelled
+ok 850 - Web Crypto and actual generated HTML receipt: go/expired_cancelled
+  ---
+  duration_ms: 12.559562
+  type: 'test'
+  ...
+# Subtest: Web Crypto and actual generated HTML receipt: go/expired_expired
+ok 851 - Web Crypto and actual generated HTML receipt: go/expired_expired
+  ---
+  duration_ms: 10.497282
+  type: 'test'
+  ...
+# Subtest: same semantic report with different bytes is refused and displayed data cleared
+ok 852 - same semantic report with different bytes is refused and displayed data cleared
+  ---
+  duration_ms: 10.572628
+  type: 'test'
+  ...
+# Subtest: reference formatting and exact limit accepted; over limit rejected
+ok 853 - reference formatting and exact limit accepted; over limit rejected
+  ---
+  duration_ms: 2.635401
+  type: 'test'
+  ...
+# Subtest: invalid receipt fields, duplicate properties and malformed bytes are refused
+ok 854 - invalid receipt fields, duplicate properties and malformed bytes are refused
+  ---
+  duration_ms: 14.064408
+  type: 'test'
+  ...
+# Subtest: unavailable SHA-256 and missing files show no results
+ok 855 - unavailable SHA-256 and missing files show no results
+  ---
+  duration_ms: 6.06063
+  type: 'test'
+  ...
+# Subtest: clearing while digest pending discards stale response
+ok 856 - clearing while digest pending discards stale response
+  ---
+  duration_ms: 10.869263
+  type: 'test'
+  ...
+# Subtest: new file selection during old digest cannot display old result
+ok 857 - new file selection during old digest cannot display old result
+  ---
+  duration_ms: 8.564228
+  type: 'test'
+  ...
+# Subtest: browser WebCrypto restore set summary is byte-for-byte equal to CLI
+ok 858 - browser WebCrypto restore set summary is byte-for-byte equal to CLI
+  ---
+  duration_ms: 257.424507
+  type: 'test'
+  ...
+# Subtest: generated HTML shows verified counts and both exact hashes
+ok 859 - generated HTML shows verified counts and both exact hashes
+  ---
+  duration_ms: 131.819671
+  type: 'test'
+  ...
+# Subtest: missing independent reference never shows previously verified data
+ok 860 - missing independent reference never shows previously verified data
+  ---
+  duration_ms: 125.621997
+  type: 'test'
+  ...
+# Subtest: bad reference or noncanonical package rejects all results
+ok 861 - bad reference or noncanonical package rejects all results
+  ---
+  duration_ms: 928.958067
+  type: 'test'
+  ...
+# Subtest: bounded fatal UTF-8 decoding and unavailable crypto reject
+ok 862 - bounded fatal UTF-8 decoding and unavailable crypto reject
+  ---
+  duration_ms: 6.165945
+  type: 'test'
+  ...
+# Subtest: clearing during a digest prevents stale results or further digest calls
+ok 863 - clearing during a digest prevents stale results or further digest calls
+  ---
+  duration_ms: 44.556192
+  type: 'test'
+  ...
+# Subtest: new file selection invalidates prior pending result
+ok 864 - new file selection invalidates prior pending result
+  ---
+  duration_ms: 45.173021
+  type: 'test'
+  ...
+# Subtest: retired check does not read any selected file
+ok 865 - retired check does not read any selected file
+  ---
+  duration_ms: 0.317003
+  type: 'test'
+  ...
+# Subtest: generate from six native SDK reports, exact portable file and independent reference
+ok 866 - generate from six native SDK reports, exact portable file and independent reference
+  ---
+  duration_ms: 295.417456
+  type: 'test'
+  ...
+# Subtest: generation rejects incomplete, duplicate, invalid, modified or oversized reports
+ok 867 - generation rejects incomplete, duplicate, invalid, modified or oversized reports
+  ---
+  duration_ms: 29.460453
+  type: 'test'
+  ...
+# Subtest: generation never accepts missing or noncanonical separate batch reference
+ok 868 - generation never accepts missing or noncanonical separate batch reference
+  ---
+  duration_ms: 101.898529
+  type: 'test'
+  ...
+# Subtest: generated HTML downloads exact SDK restore set and reimports it
+ok 869 - generated HTML downloads exact SDK restore set and reimports it
+  ---
+  duration_ms: 223.483777
+  type: 'test'
+  ...
+# Subtest: invalid selection after generation clears download and summary
+ok 870 - invalid selection after generation clears download and summary
+  ---
+  duration_ms: 119.15708
+  type: 'test'
+  ...
+# Subtest: generation cancellation retires pending digest, prevents download
+ok 871 - generation cancellation retires pending digest, prevents download
+  ---
+  duration_ms: 45.300337
+  type: 'test'
+  ...
+# Subtest: retired generation never reads inputs
+ok 872 - retired generation never reads inputs
+  ---
+  duration_ms: 0.500793
+  type: 'test'
+  ...
+# Subtest: saved verification summary matches freshly recomputed SDK-compatible result
+ok 873 - saved verification summary matches freshly recomputed SDK-compatible result
+  ---
+  duration_ms: 219.196913
+  type: 'test'
+  ...
+# Subtest: stored summary never replaces the underlying set or independent batch
+ok 874 - stored summary never replaces the underlying set or independent batch
+  ---
+  duration_ms: 62.896131
+  type: 'test'
+  ...
+# Subtest: stored summary has bounded UTF-8 and exact canonical byte comparison
+ok 875 - stored summary has bounded UTF-8 and exact canonical byte comparison
+  ---
+  duration_ms: 895.933522
+  type: 'test'
+  ...
+# Subtest: HTML summary export equals CLI stdout, and reimport is explicitly matched
+ok 876 - HTML summary export equals CLI stdout, and reimport is explicitly matched
+  ---
+  duration_ms: 427.725485
+  type: 'test'
+  ...
+# Subtest: generation with optional stored summary publishes both outputs only on exact match
+ok 877 - generation with optional stored summary publishes both outputs only on exact match
+  ---
+  duration_ms: 303.136686
+  type: 'test'
+  ...
+FIXTURE_SHA256 {"normal.json":"9dce342ad9d0a6f0f4468d50f3cbf67f3d74827f87f97e3e0667ddbd5427bb78","large.json":"5c4160702b127f32a723f4149ed74c4681864f847202d10f4f8dc0c926c1cb48","combined.json":"c15aa9d4ae757ed593b9f7883c87de32fbf47d7ae31facf89575b18b15b3429c","observation-registered-metadata.json":"8cc6443680d9be7bdf872e52b9e467aeb35d5f67ea54c5619d0bf9d5c62ef7c4","observation-unregistered.json":"5867302ea9c68a2df18f5bcc0f9618243d8b7235bd5b3e00197a190bf7e0ef85"}
+REPLAY_RESULT {"initial":{"preview":["—","—","—"],"observation":["—","—","—","—","—"]},"normal":["23","1","1"],"large":["9,223,372,036,854,775,807","18,446,744,073,709,551,614","18,446,744,073,709,551,613"],"combined":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"registered":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"],"unregistered":["미등록 (합성)","9,007,199,254,740,993","0","0","두 조회 일치 (파일 표시)"],"previewAfterRegistered":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"previewAfterUnregistered":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"afterClear":{"preview":["9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997"],"observation":["—","—","—","—","—"]},"registeredAgain":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"],"afterPreviewClear":{"preview":["—","—","—"],"observation":["등록됨 (합성)","9,007,199,254,740,993","9,007,199,254,740,995","9,007,199,254,740,997","두 조회 일치 (파일 표시)"]}}
+# Subtest: retiring while stored summary is being read clears all outputs
+ok 878 - retiring while stored summary is being read clears all outputs
+  ---
+  duration_ms: 184.213116
+  type: 'test'
+  ...
+# Subtest: six real restored states produce one deterministic TEST handoff
+ok 879 - six real restored states produce one deterministic TEST handoff
+  ---
+  duration_ms: 207.23352
+  type: 'test'
+  ...
+# Subtest: one missing or duplicate restore state never creates a file
+ok 880 - one missing or duplicate restore state never creates a file
+  ---
+  duration_ms: 3.702342
+  type: 'test'
+  ...
+# Subtest: independent reference required before saving or checking
+ok 881 - independent reference required before saving or checking
+  ---
+  duration_ms: 414.288223
+  type: 'test'
+  ...
+# Subtest: noncanonical or incomplete stored handoff is rejected without writes
+ok 882 - noncanonical or incomplete stored handoff is rejected without writes
+  ---
+  duration_ms: 473.032935
+  type: 'test'
+  ...
+# Subtest: existing source and destination cannot be replaced
+ok 883 - existing source and destination cannot be replaced
+  ---
+  duration_ms: 571.207411
+  type: 'test'
+  ...
+# Subtest: simultaneous saves publish exactly one complete handoff
+ok 884 - simultaneous saves publish exactly one complete handoff
+  ---
+  duration_ms: 183.599454
+  type: 'test'
+  ...
+# Subtest: one LF on independent reference accepted without changing canonical output
+ok 885 - one LF on independent reference accepted without changing canonical output
+  ---
+  duration_ms: 185.634284
+  type: 'test'
+  ...
+# Subtest: bounded input rejects invalid encoding and oversize reports
+ok 886 - bounded input rejects invalid encoding and oversize reports
+  ---
+  duration_ms: 4.004191
+  type: 'test'
+  ...
+# Subtest: CLI requires fresh set and batch recheck before matching stored summary
+ok 887 - CLI requires fresh set and batch recheck before matching stored summary
+  ---
+  duration_ms: 251.062747
+  type: 'test'
+  ...
+# Subtest: CLI stored summary mismatches or malformed inputs produce no verified result
+ok 888 - CLI stored summary mismatches or malformed inputs produce no verified result
+  ---
+  duration_ms: 534.884071
+  type: 'test'
+  ...
+# Subtest: all six actual Go output states parse without value changes
+ok 889 - all six actual Go output states parse without value changes
+  ---
+  duration_ms: 0.527623
+  type: 'test'
+  ...
+# Subtest: actual states preserve fixed no-authority and NO-GO metadata
+ok 890 - actual states preserve fixed no-authority and NO-GO metadata
+  ---
+  duration_ms: 0.223864
+  type: 'test'
+  ...
+# Subtest: required fields and even additional fields rejected
+ok 891 - required fields and even additional fields rejected
+  ---
+  duration_ms: 0.6284
+  type: 'test'
+  ...
+# Subtest: different request identity, scope, schema and authority rejected
+ok 892 - different request identity, scope, schema and authority rejected
+  ---
+  duration_ms: 0.28444
+  type: 'test'
+  ...
+# Subtest: no approving, executing or real-wallet status
+ok 893 - no approving, executing or real-wallet status
+  ---
+  duration_ms: 0.290376
+  type: 'test'
+  ...
+# Subtest: revision, tick and expiry bounds require correct number types
+ok 894 - revision, tick and expiry bounds require correct number types
+  ---
+  duration_ms: 0.365504
+  type: 'test'
+  ...
+# Subtest: numeric state constraints reject inconsistent revision or synthetic time
+ok 895 - numeric state constraints reject inconsistent revision or synthetic time
+  ---
+  duration_ms: 0.380157
+  type: 'test'
+  ...
+# Subtest: duplicate JSON member, including escaped spelling rejected
+ok 896 - duplicate JSON member, including escaped spelling rejected
+  ---
+  duration_ms: 0.221962
+  type: 'test'
+  ...
+# Subtest: invalid different-record schema and malformed input never give a view
+ok 897 - invalid different-record schema and malformed input never give a view
+  ---
+  duration_ms: 0.546812
+  type: 'test'
+  ...
+# Subtest: all valid fixture displays use separate state labels
+ok 898 - all valid fixture displays use separate state labels
+  ---
+  duration_ms: 0.214839
+  type: 'test'
+  ...
+# Subtest: actual Go record file displayed and invalid input clears prior record
+ok 899 - actual Go record file displayed and invalid input clears prior record
+  ---
+  duration_ms: 0.828344
+  type: 'test'
+  ...
+# Subtest: clear pending input and retain no stale display
+ok 900 - clear pending input and retain no stale display
+  ---
+  duration_ms: 0.373901
+  type: 'test'
+  ...
+# Subtest: latest valid record wins over older asynchronous file
+ok 901 - latest valid record wins over older asynchronous file
+  ---
+  duration_ms: 0.241803
+  type: 'test'
+  ...
+# Subtest: exact generated HTML displays the new sample and keeps local wallet state independent
+ok 902 - exact generated HTML displays the new sample and keeps local wallet state independent
+  ---
+  duration_ms: 4.587645
+  type: 'test'
+  ...
+# Subtest: six preserved Core SDK outputs parse directly into TEST state
+ok 903 - six preserved Core SDK outputs parse directly into TEST state
+  ---
+  duration_ms: 0.48516
+  type: 'test'
+  ...
+# Subtest: SDK checkpoint mismatch, identity, authorization and hash tampering are rejected
+ok 904 - SDK checkpoint mismatch, identity, authorization and hash tampering are rejected
+  ---
+  duration_ms: 0.377596
+  type: 'test'
+  ...
+# Subtest: generated isolated client displays the complete SDK envelope without granting authority
+ok 905 - generated isolated client displays the complete SDK envelope without granting authority
+  ---
+  duration_ms: 4.373498
+  type: 'test'
+  ...
+# Subtest: three-record legacy comparison explicitly lacks source continuity
+ok 906 - three-record legacy comparison explicitly lacks source continuity
+  ---
+  duration_ms: 3.681129
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract DRAFT matches six slots
+ok 907 - synthetic repeated view contract DRAFT matches six slots
+  ---
+  duration_ms: 3.213077
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract SUBMITTED matches six slots
+ok 908 - synthetic repeated view contract SUBMITTED matches six slots
+  ---
+  duration_ms: 3.337537
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract IN_REVIEW matches six slots
+ok 909 - synthetic repeated view contract IN_REVIEW matches six slots
+  ---
+  duration_ms: 3.074101
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract CLOSED_NO_ACTION matches six slots
+ok 910 - synthetic repeated view contract CLOSED_NO_ACTION matches six slots
+  ---
+  duration_ms: 3.157516
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract CANCELLED matches six slots
+ok 911 - synthetic repeated view contract CANCELLED matches six slots
+  ---
+  duration_ms: 3.067974
+  type: 'test'
+  ...
+# Subtest: synthetic repeated view contract EXPIRED matches six slots
+ok 912 - synthetic repeated view contract EXPIRED matches six slots
+  ---
+  duration_ms: 3.046805
+  type: 'test'
+  ...
+# Subtest: partial source observations missing sourceBefore never produce matched result
+ok 913 - partial source observations missing sourceBefore never produce matched result
+  ---
+  duration_ms: 3.283136
+  type: 'test'
+  ...
+# Subtest: partial source observations missing reopenedSDK never produce matched result
+ok 914 - partial source observations missing reopenedSDK never produce matched result
+  ---
+  duration_ms: 3.36171
+  type: 'test'
+  ...
+# Subtest: partial source observations missing sourceAfter never produce matched result
+ok 915 - partial source observations missing sourceAfter never produce matched result
+  ---
+  duration_ms: 2.899695
+  type: 'test'
+  ...
+# Subtest: invalid sourceBefore envelope rejects previous matched result
+ok 916 - invalid sourceBefore envelope rejects previous matched result
+  ---
+  duration_ms: 3.203601
+  type: 'test'
+  ...
+# Subtest: invalid reopenedSDK envelope rejects previous matched result
+ok 917 - invalid reopenedSDK envelope rejects previous matched result
+  ---
+  duration_ms: 4.115181
+  type: 'test'
+  ...
+# Subtest: invalid sourceAfter envelope rejects previous matched result
+ok 918 - invalid sourceAfter envelope rejects previous matched result
+  ---
+  duration_ms: 3.034523
+  type: 'test'
+  ...
+# Subtest: different checkpoint in sourceBefore cannot indicate source continuity
+ok 919 - different checkpoint in sourceBefore cannot indicate source continuity
+  ---
+  duration_ms: 3.125696
+  type: 'test'
+  ...
+# Subtest: different checkpoint in reopenedSDK cannot indicate source continuity
+ok 920 - different checkpoint in reopenedSDK cannot indicate source continuity
+  ---
+  duration_ms: 7.056825
+  type: 'test'
+  ...
+# Subtest: different checkpoint in sourceAfter cannot indicate source continuity
+ok 921 - different checkpoint in sourceAfter cannot indicate source continuity
+  ---
+  duration_ms: 3.380635
+  type: 'test'
+  ...
+# Subtest: same version/hash but divergent request metadata in sourceBefore is not continuity
+ok 922 - same version/hash but divergent request metadata in sourceBefore is not continuity
+  ---
+  duration_ms: 3.346904
+  type: 'test'
+  ...
+# Subtest: same version/hash but divergent request metadata in reopenedSDK is not continuity
+ok 923 - same version/hash but divergent request metadata in reopenedSDK is not continuity
+  ---
+  duration_ms: 3.797855
+  type: 'test'
+  ...
+# Subtest: same version/hash but divergent request metadata in sourceAfter is not continuity
+ok 924 - same version/hash but divergent request metadata in sourceAfter is not continuity
+  ---
+  duration_ms: 3.298977
+  type: 'test'
+  ...
+# Subtest: invalid duplicate key in extra envelope is rejected
+ok 925 - invalid duplicate key in extra envelope is rejected
+  ---
+  duration_ms: 3.269763
+  type: 'test'
+  ...
+# Subtest: invalid extra input length is rejected
+ok 926 - invalid extra input length is rejected
+  ---
+  duration_ms: 2.814803
+  type: 'test'
+  ...
+# Subtest: base diagnostic failure cannot be overridden by matching originals
+ok 927 - base diagnostic failure cannot be overridden by matching originals
+  ---
+  duration_ms: 3.589256
+  type: 'test'
+  ...
+# Subtest: edit and clear original inputs invalidate complete match
+ok 928 - edit and clear original inputs invalidate complete match
+  ---
+  duration_ms: 5.174633
+  type: 'test'
+  ...
+# Subtest: six selected local files compare only after explicit submit
+ok 929 - six selected local files compare only after explicit submit
+  ---
+  duration_ms: 3.52195
+  type: 'test'
+  ...
+# Subtest: late source file cannot overwrite manual edit or revive cleared comparison
+ok 930 - late source file cannot overwrite manual edit or revive cleared comparison
+  ---
+  duration_ms: 3.534821
+  type: 'test'
+  ...
+# Subtest: all five archived Go export files restored byte-for-byte
+ok 931 - all five archived Go export files restored byte-for-byte
+  ---
+  duration_ms: 0.874851
+  type: 'test'
+  ...
+# Subtest: fresh isolated client processes replay the same restored file data
+ok 932 - fresh isolated client processes replay the same restored file data
+  ---
+  duration_ms: 0.545818
+  type: 'test'
+  ...
+# Subtest: restored preview keeps normal and maximum precision values
+ok 933 - restored preview keeps normal and maximum precision values
+  ---
+  duration_ms: 0.20416
+  type: 'test'
+  ...
+# Subtest: paired SDK preview and registered observation preserve exact metadata
+ok 934 - paired SDK preview and registered observation preserve exact metadata
+  ---
+  duration_ms: 0.20758
+  type: 'test'
+  ...
+# Subtest: unregistered observation and both independent panels retain correct display
+ok 935 - unregistered observation and both independent panels retain correct display
+  ---
+  duration_ms: 0.310088
+  type: 'test'
+  ...
+# Subtest: source and restored file hashes stay unchanged after replay
+ok 936 - source and restored file hashes stay unchanged after replay
+  ---
+  duration_ms: 0.246574
+  type: 'test'
+  ...
+# Subtest: actual Go observation parser: registered-metadata
+ok 937 - actual Go observation parser: registered-metadata
+  ---
+  duration_ms: 0.370963
+  type: 'test'
+  ...
+# Subtest: actual Go observation local file: registered-metadata
+ok 938 - actual Go observation local file: registered-metadata
+  ---
+  duration_ms: 0.760757
+  type: 'test'
+  ...
+# Subtest: actual Go observation parser: unregistered
+ok 939 - actual Go observation parser: unregistered
+  ---
+  duration_ms: 0.171885
+  type: 'test'
+  ...
+# Subtest: actual Go observation local file: unregistered
+ok 940 - actual Go observation local file: unregistered
+  ---
+  duration_ms: 0.300779
+  type: 'test'
+  ...
+# Subtest: Go uint64 maximum remains a decimal string
+ok 941 - Go uint64 maximum remains a decimal string
+  ---
+  duration_ms: 0.375357
+  type: 'test'
+  ...
+# Subtest: unsupported display schema and incompatible registration values clear prior display
+ok 942 - unsupported display schema and incompatible registration values clear prior display
+  ---
+  duration_ms: 1.236758
+  type: 'test'
+  ...
+# Subtest: old preview and new observation remain separate
+ok 943 - old preview and new observation remain separate
+  ---
+  duration_ms: 0.203367
+  type: 'test'
+  ...
+# Subtest: unreadable observation file clears previous result
+ok 944 - unreadable observation file clears previous result
+  ---
+  duration_ms: 0.375831
+  type: 'test'
+  ...
+# Subtest: clear supersedes pending observation read
+ok 945 - clear supersedes pending observation read
+  ---
+  duration_ms: 0.421257
+  type: 'test'
+  ...
+# Subtest: latest observation wins
+ok 946 - latest observation wins
+  ---
+  duration_ms: 0.430533
+  type: 'test'
+  ...
+# Subtest: exact generated offline HTML program displays both new Go samples independently
+ok 947 - exact generated offline HTML program displays both new Go samples independently
+  ---
+  duration_ms: 4.551647
+  type: 'test'
+  ...
+1..947
+# tests 947
+# suites 0
+# pass 947
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17932.321098
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+NETWORK_DENY_CHECK family=AF_INET errno=1
+NETWORK_DENY_CHECK family=AF_INET6 errno=1
+NETWORK_DENY_CHECK family=AF_UNIX errno=1
+NETWORK_DENY_FILTER_LOADED; child inherits filter
+CLIENT_EXPANDED_FULL_RESULT {"fail": 0, "pass": 947, "skipped": 0, "tests": 947}

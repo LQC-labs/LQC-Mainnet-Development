@@ -1,0 +1,6 @@
+go version go1.25.9 linux/amd64
+v18.19.1
+tags=pqc05cross,pqc06cross
+network=offline; loopback policy unchanged
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  515G  441G  54% /home/user/lqc-work

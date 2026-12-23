@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "SYNTHETIC_TEST_ONLY_NO_NODE_START_NO_SIGNING",
+  "cosmos_chain_id": "lqc-devnet-test-1",
+  "evm_chain_id": 917001,
+  "bech32_prefix": "lqctest",
+  "base_denom": "atest",
+  "validator_count": 4,
+  "unique_consensus_public_keys": 4,
+  "account_count": 4,
+  "delegation_count": 4,
+  "last_validator_power_count": 4,
+  "gentx_count": 0,
+  "pqc_client_scope": "OFFLINE_DISPLAY_ONLY",
+  "mainnet_authority": false
+}

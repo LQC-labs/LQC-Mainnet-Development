@@ -1,0 +1,119 @@
+=== RUN   TestSyntheticMultiValidatorBlockHashRestoreContinuity
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=2 input_sha256=2a3a23d0a2029f1063923d9cd311caa7aea838494cd2dddebd2f329aa48e6201 app_hash=afaa6f469127e1114ed13da0de03f29c559cc1bf04e6987d07b2618f9504db95 store_version=2 validators=4
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=3 input_sha256=11b4bb909ca7dd563f81df0a9e978da2890730f0545870d8e90b4f1fa38634d3 app_hash=0b6637167272fb38ab3c9d0727fbce83722c9609b4c17c741ffa19139963237b store_version=3 validators=4
+    multi_validator_block_continuity_test.go:107: SYNTHETIC_TEST_BLOCK height=4 input_sha256=34137bf009473378d5f5a4a5db8ce978d6ddaaaa823a321110be6878677e5a0f app_hash=aec37ccb1af16baae08f6bf12dc0539ece6ad360ecb0e503af050dfb1b84b010 store_version=4 validators=4
+    multi_validator_block_continuity_test.go:109: four independent TEST DBs match across heights 2-4; mid-height 2 backup+restore replay matches; backup_tree_sha256=643337b286508d4e076d64dd05873f3a977c201b31be90c6430f8436c687e0a5 blocks=3 final_app_hash=aec37ccb1af16baae08f6bf12dc0539ece6ad360ecb0e503af050dfb1b84b010 final_version=4 validators=4 no_network_consensus=true
+--- PASS: TestSyntheticMultiValidatorBlockHashRestoreContinuity (4.69s)
+=== RUN   TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore
+    multi_validator_persistent_test.go:107: four independent persistent TEST DBs match: genesis_sha256=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc commit_version=1 commit_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4; restart+backup+restore PASS
+--- PASS: TestSyntheticMultiValidatorPersistentCommitRestartBackupRestore (5.63s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	10.415s
+=== RUN   TestPQC05WalletSDKRotation
+=== RUN   TestPQC05WalletSDKRotation/prepare
+    qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+            qshield_wallet_enrollment_test.go:269: ordinary app has no PQC-05 registration route
+        --- PASS: TestPQC05SDKEnrollmentWorker (0.15s)
+        PASS
+=== RUN   TestPQC05WalletSDKRotation/wallet-rotate
+    qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+            qshield_wallet_enrollment_test.go:856: height 2 SDK transaction 1 result code 0 
+            qshield_wallet_enrollment_test.go:857: height 2 key SHA-256 bb54820f8f8dc8de7fee5be1f3e200a9036d910b3bb0b22c160800c531b774db, version 1, registration sequence 1
+            qshield_wallet_enrollment_test.go:909: height 3 SDK transaction 1 result code 1 failed to execute message; message index: 0: invalid proof from the currently registered key
+            qshield_wallet_enrollment_test.go:910: height 3 key SHA-256 bb54820f8f8dc8de7fee5be1f3e200a9036d910b3bb0b22c160800c531b774db, version 1, registration sequence 1
+            qshield_wallet_enrollment_test.go:911: height 4 SDK transaction 1 result code 1 failed to execute message; message index: 0: invalid proof of possession of the replacement key
+            qshield_wallet_enrollment_test.go:912: height 4 key SHA-256 bb54820f8f8dc8de7fee5be1f3e200a9036d910b3bb0b22c160800c531b774db, version 1, registration sequence 1
+            qshield_wallet_enrollment_test.go:914: height 5 SDK transaction 1 result code 0 
+            qshield_wallet_enrollment_test.go:915: height 5 key SHA-256 9b8f51c2634da7421579940ddb1c504b515f1c4ca21256db079b555583b55ab8, version 2, registration sequence 2
+        --- PASS: TestPQC05SDKEnrollmentWorker (0.34s)
+        PASS
+=== RUN   TestPQC05WalletSDKRotation/verify-wallet-rotate
+    qshield_wallet_enrollment_test.go:207: === RUN   TestPQC05SDKEnrollmentWorker
+            qshield_wallet_enrollment_test.go:918: height 5 key SHA-256 9b8f51c2634da7421579940ddb1c504b515f1c4ca21256db079b555583b55ab8, version 2, registration sequence 2
+            qshield_wallet_enrollment_test.go:922: reopened rotation commit at height 5; app hash 9344bef0784a070d89668a754bdfb80e8e6f25639d6daf9f8f8e34c06cf3b862 matches
+            qshield_wallet_enrollment_test.go:928: height 6 SDK transaction 1 result code 1 failed to execute message; message index: 0: invalid proof from the currently registered key
+            qshield_wallet_enrollment_test.go:929: height 6 key SHA-256 9b8f51c2634da7421579940ddb1c504b515f1c4ca21256db079b555583b55ab8, version 2, registration sequence 2
+            qshield_wallet_enrollment_test.go:930: height 7 SDK transaction 1 result code 0 
+            qshield_wallet_enrollment_test.go:931: height 7 key SHA-256 a4b472214d727315cda16855266fe26c879d8d2c784be059f5e3bf1778ce2d75, version 3, registration sequence 3
+        --- PASS: TestPQC05SDKEnrollmentWorker (0.32s)
+        PASS
+--- PASS: TestPQC05WalletSDKRotation (1.34s)
+    --- PASS: TestPQC05WalletSDKRotation/prepare (0.26s)
+    --- PASS: TestPQC05WalletSDKRotation/wallet-rotate (0.48s)
+    --- PASS: TestPQC05WalletSDKRotation/verify-wallet-rotate (0.49s)
+=== RUN   TestPQC05FourIndependentTransactionDBsAndRestoredReplay
+    qshield_wallet_transaction_db_consistency_test.go:140: PQC_TEST_ROTATION_DB_FOURWAY registration_app_hash=cd4660e6d698ace250071c82177041105aa8d0f2a95ada325374abb7a151e13a registration_tx_sha256=100795c761fe0edb3e2c2f2c7bb913e98a412f2ac83a50fa0512b78716b8126e rotated_app_hash=d72a5361ce59e67cf28fb098570c1773ae23496edfe5aef5de98d473fc8c38fb rotation_tx_sha256=dee5d05b406dad3ce360065e694b83b7fec87fa8000e73407bd81cd8f17a04d6 rotated_key_sha256=b925909fe7e9beefbae4c2a3a516f20e736eaa2ead8b5ef4346db69ac4c1a65d rotated_version=2 rotated_sequence=2 height4_app_hash=7a7d15a84943ce413edbc94cb34a279a8e202277f612a1b5cc165f4f30fd3a94 stale_rotation_code=32 restore_tree_sha256=6928491ce948e6a112cc79d92d9f302bae3c09366552d98f02e95650ba1ea574 validator_count=1 validator_power=1 validator_status=BOND_STATUS_BONDED sdk_db_query=true peers=4 actual_consensus=false
+--- PASS: TestPQC05FourIndependentTransactionDBsAndRestoredReplay (5.52s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app	6.979s
+=== RUN   TestPQC06CommittedBlockRestorePreviewContinuity
+    pqc06_core_native_integration_test.go:201: CORE_PQC_RESTORE_CONTINUITY height=3 commit_version=3 app_hash=8485f18ec1879104ae13b6a63c2e1000e1e75a30be5d702a1ab595cc356a96c7 validator_count=4 core_state_and_sdk_preview_preserved=true synthetic_fixture_only=true
+--- PASS: TestPQC06CommittedBlockRestorePreviewContinuity (1.01s)
+=== RUN   TestPQC06CoreSDKRequestFourIndependentDBsRestoreAndCancel
+    pqc06_test_request_service_test.go:282: worker=create pid=446 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:283: worker=advance pid=502 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:284: worker=advance pid=556 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:285: worker=backup pid=604 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:289: worker=restore pid=656 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:293: worker=advance pid=713 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:294: worker=verify-source pid=771 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:282: worker=create pid=825 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:283: worker=advance pid=879 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:284: worker=advance pid=935 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:285: worker=backup pid=988 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:289: worker=restore pid=1045 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:293: worker=advance pid=1084 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:294: worker=verify-source pid=1110 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:282: worker=create pid=1159 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:283: worker=advance pid=1200 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:284: worker=advance pid=1239 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:285: worker=backup pid=1275 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:289: worker=restore pid=1321 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:293: worker=advance pid=1360 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:294: worker=verify-source pid=1379 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:282: worker=create pid=1399 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:283: worker=advance pid=1418 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:284: worker=advance pid=1437 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:285: worker=backup pid=1457 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:289: worker=restore pid=1476 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:293: worker=advance pid=1495 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:294: worker=verify-source pid=1514 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:305: PQC06_REQUEST_DB_FOURWAY submitted_version=2 submitted_hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb review_version=3 review_hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d cancelled_version=4 cancelled_hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a sdk_db_query=true restore_then_transition=true account_link=false
+--- PASS: TestPQC06CoreSDKRequestFourIndependentDBsRestoreAndCancel (12.00s)
+=== RUN   TestPQC06CoreSDKRequestTerminalBackupRestore
+=== RUN   TestPQC06CoreSDKRequestTerminalBackupRestore/closed
+    pqc06_test_request_service_test.go:321: worker=create pid=1533 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:322: worker=advance pid=1552 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:323: worker=advance pid=1571 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:324: worker=advance pid=1590 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:325: worker=backup pid=1609 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:329: worker=restore pid=1629 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:335: worker=reject pid=1648 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:339: worker=verify-source pid=1667 checkpoint=4 status=CLOSED_NO_ACTION hash=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+    pqc06_test_request_service_test.go:343: terminal backup/restore PASS status=CLOSED_NO_ACTION version=4 commit=cd8838a2eae81800d7a92b633d0e10197fd2ebdccf35cd591644d684cb951660
+=== RUN   TestPQC06CoreSDKRequestTerminalBackupRestore/cancelled
+    pqc06_test_request_service_test.go:321: worker=create pid=1686 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:322: worker=advance pid=1706 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:323: worker=advance pid=1726 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:324: worker=advance pid=1745 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:325: worker=backup pid=1764 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:329: worker=restore pid=1783 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:335: worker=reject pid=1802 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:339: worker=verify-source pid=1822 checkpoint=4 status=CANCELLED hash=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+    pqc06_test_request_service_test.go:343: terminal backup/restore PASS status=CANCELLED version=4 commit=dae0890dc97cb2a9edc6a140f495fc491d82f8e6c02dd38d87caa98eb69fa66a
+=== RUN   TestPQC06CoreSDKRequestTerminalBackupRestore/expired
+    pqc06_test_request_service_test.go:321: worker=create pid=1841 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+    pqc06_test_request_service_test.go:322: worker=advance pid=1860 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+    pqc06_test_request_service_test.go:323: worker=advance pid=1879 checkpoint=3 status=IN_REVIEW hash=24399a6511c10c1456b96d542f8f6c99576524abb748465c6a05b9454bef706d
+    pqc06_test_request_service_test.go:324: worker=advance pid=1898 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:325: worker=backup pid=1917 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:329: worker=restore pid=1936 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:335: worker=reject pid=1955 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:339: worker=verify-source pid=1974 checkpoint=4 status=EXPIRED hash=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+    pqc06_test_request_service_test.go:343: terminal backup/restore PASS status=EXPIRED version=4 commit=234373f64dab30a161b3606db2f4540a3579c7fcd4e9e962ba838a4d39214ac6
+--- PASS: TestPQC06CoreSDKRequestTerminalBackupRestore (5.54s)
+    --- PASS: TestPQC06CoreSDKRequestTerminalBackupRestore/closed (1.98s)
+    --- PASS: TestPQC06CoreSDKRequestTerminalBackupRestore/cancelled (1.78s)
+    --- PASS: TestPQC06CoreSDKRequestTerminalBackupRestore/expired (1.78s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	18.653s

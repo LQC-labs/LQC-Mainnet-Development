@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: actual Core TEST SDK and receipt-pinned CLI outputs reach independent client views
+ok 1 - actual Core TEST SDK and receipt-pinned CLI outputs reach independent client views
+  ---
+  duration_ms: 3.076806
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75.206805

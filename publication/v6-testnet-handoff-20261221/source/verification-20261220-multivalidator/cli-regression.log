@@ -1,0 +1,16 @@
+=== RUN   TestCLIScope
+--- PASS: TestCLIScope (0.00s)
+=== RUN   TestCLIHelpListsImplementedOfflineCommands
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/root
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/genesis
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/multi-validator-test
+=== RUN   TestCLIHelpListsImplementedOfflineCommands/mainnet_draft
+--- PASS: TestCLIHelpListsImplementedOfflineCommands (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/root (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/genesis (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/multi-validator-test (0.00s)
+    --- PASS: TestCLIHelpListsImplementedOfflineCommands/mainnet_draft (0.00s)
+=== RUN   TestSyntheticMultiValidatorGenesisCLI
+--- PASS: TestSyntheticMultiValidatorGenesisCLI (0.84s)
+PASS
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	1.006s

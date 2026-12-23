@@ -1,0 +1,21 @@
+Command: GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=4 GOCACHE=/tmp/lqc-unified-candidate-gocache /home/user/lqc-work/toolchains/go1.26.11/bin/go test -vet=off -v -timeout=180s -tags='pqc05cross pqc06cross' ./genesis ./app/pqc05wallet -run '^(TestSyntheticMultiValidatorGenesisIndependentInitChain|TestSyntheticMultiValidatorTestGenesis|TestPQC06CoreNativeOfflineIntegration)$' -count=1
+
+=== RUN   TestSyntheticMultiValidatorTestGenesis
+--- PASS: TestSyntheticMultiValidatorTestGenesis (0.15s)
+    --- PASS: duplicate-key
+    --- PASS: power-mismatch
+    --- PASS: profile-mismatch
+    --- PASS: denom-mismatch
+    --- PASS: supply-mismatch
+    synthetic 4-validator TEST InitChain PASS: genesis=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 init_app_hash=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4 power=1 height=0 commit=false
+=== RUN   TestSyntheticMultiValidatorGenesisIndependentInitChain
+    four independent offline TEST InitChain processes match: genesis_sha256=a56e8c4435f1cd5550f42ed4f41668dc8b56a6d755c05e88eb9027029659bc57 init_app_hash=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 first_state_app_hash=c87134fb78e24c7ce92d1a063b64f8c176da4024820c34886b76c73c2c5560cc validators=4 power=1 height=0 commit=false
+--- PASS: TestSyntheticMultiValidatorGenesisIndependentInitChain (1.01s)
+PASS
+ok github.com/LQC-labs/LQC-Mainnet-Development/genesis 1.266s
+=== RUN   TestPQC06CoreNativeOfflineIntegration
+    COMBINED_CORE_PQC_MULTIVALIDATOR validators=4 power=4 base=atest display=test native_amount=1.234567890123456789 committed_height=0 fixture_height=9007199254740993 scope=PQC06-SYNTHETIC-POLICY-NOT-A-CHAIN
+--- PASS: TestPQC06CoreNativeOfflineIntegration (0.16s)
+PASS
+ok github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet 0.257s
+Exit code: 0
