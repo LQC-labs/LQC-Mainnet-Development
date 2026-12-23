@@ -1,0 +1,370 @@
+ecosystem	lock_or_manifest_name	upstream_name	version	lock_license_metadata	verification_status	upstream_license	evidence_url
+npm	@adraffy/ens-normalize	@adraffy/ens-normalize	1.11.1	MIT	metadata	MIT	https://registry.npmjs.org/@adraffy%2Fens-normalize/1.11.1
+npm	@noble/curves	@noble/curves	1.2.0	MIT	metadata	MIT	https://registry.npmjs.org/@noble%2Fcurves/1.2.0
+npm	@noble/hashes	@noble/hashes	1.3.2	MIT	metadata	MIT	https://registry.npmjs.org/@noble%2Fhashes/1.3.2
+npm	@types/node	@types/node	22.7.5	MIT	metadata	MIT	https://registry.npmjs.org/@types%2Fnode/22.7.5
+npm	aes-js	aes-js	4.0.0-beta.5	MIT	metadata	MIT	https://registry.npmjs.org/aes-js/4.0.0-beta.5
+npm	ethers	ethers	6.17.0	MIT	metadata	MIT	https://registry.npmjs.org/ethers/6.17.0
+npm	tslib	tslib	2.7.0	0BSD	metadata	0BSD	https://registry.npmjs.org/tslib/2.7.0
+npm	undici-types	undici-types	6.19.8	MIT	metadata	MIT	https://registry.npmjs.org/undici-types/6.19.8
+npm	ws	ws	8.21.0	MIT	metadata	MIT	https://registry.npmjs.org/ws/8.21.0
+go	cel.dev/expr	cel.dev/expr	v0.25.1		metadata	Apache-2.0	https://pkg.go.dev/cel.dev/expr@v0.25.1
+go	cloud.google.com/go	cloud.google.com/go	v0.123.0		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go@v0.123.0
+go	cloud.google.com/go/auth	cloud.google.com/go/auth	v0.20.0		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/auth@v0.20.0
+go	cloud.google.com/go/auth/oauth2adapt	cloud.google.com/go/auth/oauth2adapt	v0.2.8		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/auth/oauth2adapt@v0.2.8
+go	cloud.google.com/go/compute/metadata	cloud.google.com/go/compute/metadata	v0.9.0		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/compute/metadata@v0.9.0
+go	cloud.google.com/go/iam	cloud.google.com/go/iam	v1.9.0		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/iam@v1.9.0
+go	cloud.google.com/go/monitoring	cloud.google.com/go/monitoring	v1.27.0		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/monitoring@v1.27.0
+go	cloud.google.com/go/storage	cloud.google.com/go/storage	v1.62.1		metadata	Apache-2.0	https://pkg.go.dev/cloud.google.com/go/storage@v1.62.1
+go	cosmossdk.io/api	cosmossdk.io/api	v1.0.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/api@v1.0.0
+go	cosmossdk.io/client/v2	cosmossdk.io/client/v2	v2.0.0-beta.10.0.20260227212600-39d4711b8970		upstream-root-license-confirmed	Apache-2.0 (root; module-specific scope pending)	https://raw.githubusercontent.com/cosmos/cosmos-sdk/39d4711b8970/LICENSE
+go	cosmossdk.io/collections	cosmossdk.io/collections	v1.4.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/collections@v1.4.0
+go	cosmossdk.io/core	cosmossdk.io/core	v1.1.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/core@v1.1.0
+go	cosmossdk.io/depinject	cosmossdk.io/depinject	v1.2.1		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/depinject@v1.2.1
+go	cosmossdk.io/errors	cosmossdk.io/errors	v1.1.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/errors@v1.1.0
+go	cosmossdk.io/log/v2	cosmossdk.io/log/v2	v2.1.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/log/v2@v2.1.0
+go	cosmossdk.io/math	cosmossdk.io/math	v1.5.3		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/math@v1.5.3
+go	cosmossdk.io/schema	cosmossdk.io/schema	v1.1.0		metadata	Apache-2.0	https://pkg.go.dev/cosmossdk.io/schema@v1.1.0
+go	filippo.io/edwards25519	filippo.io/edwards25519	v1.2.0		metadata	BSD-3-Clause	https://pkg.go.dev/filippo.io/edwards25519@v1.2.0
+go	github.com/99designs/go-keychain	github.com/99designs/go-keychain	v0.0.0-20191008050251-8e49817e8af4		upstream-license-confirmed	MIT	https://raw.githubusercontent.com/99designs/go-keychain/8e49817e8af4/LICENSE
+go	github.com/99designs/keyring	github.com/99designs/keyring	v1.2.2		metadata	MIT	https://pkg.go.dev/github.com/99designs/keyring@v1.2.2
+go	github.com/DataDog/datadog-go	github.com/DataDog/datadog-go	v4.8.3+incompatible		metadata	MIT	https://pkg.go.dev/github.com/DataDog/datadog-go@v4.8.3+incompatible
+go	github.com/DataDog/zstd	github.com/DataDog/zstd	v1.5.7		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/DataDog/zstd@v1.5.7
+go	github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp	github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp	v1.32.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp@v1.32.0
+go	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric	github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric	v0.56.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric@v0.56.0
+go	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping	github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping	v0.56.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping@v0.56.0
+go	github.com/Microsoft/go-winio	github.com/Microsoft/go-winio	v0.6.2		metadata	MIT	https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.2
+go	github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime	github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime	v0.0.0-20260116142910-60249400e523		upstream-root-license-confirmed	MIT and Apache-2.0 root notices; module scope pending	https://raw.githubusercontent.com/ProjectZKM/Ziren/60249400e523/LICENSE-MIT ; https://raw.githubusercontent.com/ProjectZKM/Ziren/60249400e523/LICENSE-APACHE
+go	github.com/RoaringBitmap/roaring/v2	github.com/RoaringBitmap/roaring/v2	v2.18.0		metadata	Apache-2.0, BSD-3-Clause, Apache-2.0	https://pkg.go.dev/github.com/RoaringBitmap/roaring/v2@v2.18.0
+go	github.com/VictoriaMetrics/fastcache	github.com/VictoriaMetrics/fastcache	v1.13.0		metadata	MIT	https://pkg.go.dev/github.com/VictoriaMetrics/fastcache@v1.13.0
+go	github.com/aws/aws-sdk-go-v2	github.com/aws/aws-sdk-go-v2	v1.41.6		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2@v1.41.6
+go	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream	v1.7.9		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.7.9
+go	github.com/aws/aws-sdk-go-v2/config	github.com/aws/aws-sdk-go-v2/config	v1.32.14		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/config@v1.32.14
+go	github.com/aws/aws-sdk-go-v2/credentials	github.com/aws/aws-sdk-go-v2/credentials	v1.19.14		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/credentials@v1.19.14
+go	github.com/aws/aws-sdk-go-v2/feature/ec2/imds	github.com/aws/aws-sdk-go-v2/feature/ec2/imds	v1.18.21		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.18.21
+go	github.com/aws/aws-sdk-go-v2/internal/configsources	github.com/aws/aws-sdk-go-v2/internal/configsources	v1.4.22		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.4.22
+go	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2	v2.7.22		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.7.22
+go	github.com/aws/aws-sdk-go-v2/internal/ini	github.com/aws/aws-sdk-go-v2/internal/ini	v1.8.6		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/internal/ini@v1.8.6
+go	github.com/aws/aws-sdk-go-v2/internal/v4a	github.com/aws/aws-sdk-go-v2/internal/v4a	v1.4.23		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.4.23
+go	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding	v1.13.8		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.8
+go	github.com/aws/aws-sdk-go-v2/service/internal/checksum	github.com/aws/aws-sdk-go-v2/service/internal/checksum	v1.9.14		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/internal/checksum@v1.9.14
+go	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url	v1.13.22		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.13.22
+go	github.com/aws/aws-sdk-go-v2/service/internal/s3shared	github.com/aws/aws-sdk-go-v2/service/internal/s3shared	v1.19.22		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@v1.19.22
+go	github.com/aws/aws-sdk-go-v2/service/s3	github.com/aws/aws-sdk-go-v2/service/s3	v1.100.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/s3@v1.100.0
+go	github.com/aws/aws-sdk-go-v2/service/signin	github.com/aws/aws-sdk-go-v2/service/signin	v1.0.9		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/signin@v1.0.9
+go	github.com/aws/aws-sdk-go-v2/service/sso	github.com/aws/aws-sdk-go-v2/service/sso	v1.30.15		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/sso@v1.30.15
+go	github.com/aws/aws-sdk-go-v2/service/ssooidc	github.com/aws/aws-sdk-go-v2/service/ssooidc	v1.35.19		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.35.19
+go	github.com/aws/aws-sdk-go-v2/service/sts	github.com/aws/aws-sdk-go-v2/service/sts	v1.41.10		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/aws-sdk-go-v2/service/sts@v1.41.10
+go	github.com/aws/smithy-go	github.com/aws/smithy-go	v1.25.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/aws/smithy-go@v1.25.0
+go	github.com/benbjohnson/clock	github.com/benbjohnson/clock	v1.3.5		metadata	MIT	https://pkg.go.dev/github.com/benbjohnson/clock@v1.3.5
+go	github.com/beorn7/perks	github.com/beorn7/perks	v1.0.1		metadata	MIT	https://pkg.go.dev/github.com/beorn7/perks@v1.0.1
+go	github.com/bgentry/go-netrc	github.com/bgentry/go-netrc	v0.0.0-20140422174119-9fd32a8b3d3d		metadata	MIT	https://pkg.go.dev/github.com/bgentry/go-netrc@v0.0.0-20140422174119-9fd32a8b3d3d
+go	github.com/bgentry/speakeasy	github.com/bgentry/speakeasy	v0.2.0		metadata	MIT	https://pkg.go.dev/github.com/bgentry/speakeasy@v0.2.0
+go	github.com/bits-and-blooms/bitset	github.com/bits-and-blooms/bitset	v1.24.4		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/bits-and-blooms/bitset@v1.24.4
+go	github.com/btcsuite/btcd	github.com/btcsuite/btcd	v0.24.2		metadata	ISC	https://pkg.go.dev/github.com/btcsuite/btcd@v0.24.2
+go	github.com/btcsuite/btcd/btcec/v2	github.com/btcsuite/btcd/btcec/v2	v2.3.5		metadata	ISC	https://pkg.go.dev/github.com/btcsuite/btcd/btcec/v2@v2.3.5
+go	github.com/btcsuite/btcd/btcutil	github.com/btcsuite/btcd/btcutil	v1.1.6		metadata	ISC	https://pkg.go.dev/github.com/btcsuite/btcd/btcutil@v1.1.6
+go	github.com/btcsuite/btcd/chaincfg/chainhash	github.com/btcsuite/btcd/chaincfg/chainhash	v1.1.0		metadata	ISC	https://pkg.go.dev/github.com/btcsuite/btcd/chaincfg/chainhash@v1.1.0
+go	github.com/bytedance/gopkg	github.com/bytedance/gopkg	v0.1.4		metadata	Apache-2.0	https://pkg.go.dev/github.com/bytedance/gopkg@v0.1.4
+go	github.com/bytedance/sonic	github.com/bytedance/sonic	v1.15.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/bytedance/sonic@v1.15.0
+go	github.com/bytedance/sonic/loader	github.com/bytedance/sonic/loader	v0.5.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/bytedance/sonic/loader@v0.5.1
+go	github.com/cenkalti/backoff/v4	github.com/cenkalti/backoff/v4	v4.3.0		metadata	MIT	https://pkg.go.dev/github.com/cenkalti/backoff/v4@v4.3.0
+go	github.com/cenkalti/backoff/v5	github.com/cenkalti/backoff/v5	v5.0.3		metadata	MIT	https://pkg.go.dev/github.com/cenkalti/backoff/v5@v5.0.3
+go	github.com/cespare/xxhash/v2	github.com/cespare/xxhash/v2	v2.3.0		metadata	MIT	https://pkg.go.dev/github.com/cespare/xxhash/v2@v2.3.0
+go	github.com/chzyer/readline	github.com/chzyer/readline	v1.5.1		metadata	MIT	https://pkg.go.dev/github.com/chzyer/readline@v1.5.1
+go	github.com/cloudwego/base64x	github.com/cloudwego/base64x	v0.1.6		metadata	Apache-2.0, Apache-2.0	https://pkg.go.dev/github.com/cloudwego/base64x@v0.1.6
+go	github.com/cncf/xds/go	github.com/cncf/xds/go	v0.0.0-20260202195803-dba9d589def2		metadata	Apache-2.0	https://pkg.go.dev/github.com/cncf/xds/go@v0.0.0-20260202195803-dba9d589def2
+go	github.com/cockroachdb/errors	github.com/cockroachdb/errors	v1.13.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cockroachdb/errors@v1.13.0
+go	github.com/cockroachdb/fifo	github.com/cockroachdb/fifo	v0.0.0-20240816210425-c5d0cb0b6fc0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cockroachdb/fifo@v0.0.0-20240816210425-c5d0cb0b6fc0
+go	github.com/cockroachdb/logtags	github.com/cockroachdb/logtags	v0.0.0-20241215232642-bb51bb14a506		metadata	Apache-2.0	https://pkg.go.dev/github.com/cockroachdb/logtags@v0.0.0-20241215232642-bb51bb14a506
+go	github.com/cockroachdb/pebble	github.com/cockroachdb/pebble	v1.1.5		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/cockroachdb/pebble@v1.1.5
+go	github.com/cockroachdb/redact	github.com/cockroachdb/redact	v1.1.8		metadata	Apache-2.0	https://pkg.go.dev/github.com/cockroachdb/redact@v1.1.8
+go	github.com/cockroachdb/tokenbucket	github.com/cockroachdb/tokenbucket	v0.0.0-20250429170803-42689b6311bb		metadata	Apache-2.0	https://pkg.go.dev/github.com/cockroachdb/tokenbucket@v0.0.0-20250429170803-42689b6311bb
+go	github.com/cometbft/cometbft	github.com/cometbft/cometbft	v0.39.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/cometbft/cometbft@v0.39.3
+go	github.com/cometbft/cometbft-db	github.com/cometbft/cometbft-db	v1.0.4		metadata	Apache-2.0	https://pkg.go.dev/github.com/cometbft/cometbft-db@v1.0.4
+go	github.com/consensys/gnark-crypto	github.com/consensys/gnark-crypto	v0.18.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/consensys/gnark-crypto@v0.18.1
+go	github.com/cosmos/btcutil	github.com/cosmos/btcutil	v1.0.5		metadata	ISC	https://pkg.go.dev/github.com/cosmos/btcutil@v1.0.5
+go	github.com/cosmos/btree	github.com/cosmos/btree	v1.0.0		metadata	MIT	https://pkg.go.dev/github.com/cosmos/btree@v1.0.0
+go	github.com/cosmos/cosmos-db	github.com/cosmos/cosmos-db	v1.1.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/cosmos-db@v1.1.3
+go	github.com/cosmos/cosmos-proto	github.com/cosmos/cosmos-proto	v1.0.0-beta.5		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/cosmos-proto@v1.0.0-beta.5
+go	github.com/cosmos/cosmos-sdk	github.com/cosmos/cosmos-sdk	v0.54.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/cosmos-sdk@v0.54.3
+go	github.com/cosmos/cosmos-sdk/store/v2	github.com/cosmos/cosmos-sdk/store/v2	v2.0.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/cosmos-sdk/store/v2@v2.0.0
+go	github.com/cosmos/evm	github.com/cosmos/evm	v0.7.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/evm@v0.7.3
+go	github.com/cosmos/evm/evmd	github.com/cosmos/evm/evmd	v0.0.0-20260903174530-c3ae9067a7ea		upstream-root-license-confirmed	Apache-2.0 (root; module-specific scope pending)	https://raw.githubusercontent.com/cosmos/evm/c3ae9067a7ea/LICENSE
+go	github.com/cosmos/go-bip39	github.com/cosmos/go-bip39	v1.0.0		metadata	MIT	https://pkg.go.dev/github.com/cosmos/go-bip39@v1.0.0
+go	github.com/cosmos/gogogateway	github.com/cosmos/gogogateway	v1.2.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/cosmos/gogogateway@v1.2.0
+go	github.com/cosmos/gogoproto	github.com/cosmos/gogoproto	v1.7.2		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/cosmos/gogoproto@v1.7.2
+go	github.com/cosmos/iavl	github.com/cosmos/iavl	v1.2.8		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/iavl@v1.2.8
+go	github.com/cosmos/ibc-go/v11	github.com/cosmos/ibc-go/v11	v11.0.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/ibc-go/v11@v11.0.0
+go	github.com/cosmos/ics23/go	github.com/cosmos/ics23/go	v0.11.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/ics23/go@v0.11.0
+go	github.com/cosmos/ledger-cosmos-go	github.com/cosmos/ledger-cosmos-go	v1.0.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/cosmos/ledger-cosmos-go@v1.0.0
+go	github.com/crate-crypto/go-eth-kzg	github.com/crate-crypto/go-eth-kzg	v1.5.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/crate-crypto/go-eth-kzg@v1.5.0
+go	github.com/crate-crypto/go-ipa	github.com/crate-crypto/go-ipa	v0.0.0-20240724233137-53bbb0ceb27a		metadata	Apache-2.0, MIT	https://pkg.go.dev/github.com/crate-crypto/go-ipa@v0.0.0-20240724233137-53bbb0ceb27a
+go	github.com/danieljoos/wincred	github.com/danieljoos/wincred	v1.2.3		metadata	MIT	https://pkg.go.dev/github.com/danieljoos/wincred@v1.2.3
+go	github.com/davecgh/go-spew	github.com/davecgh/go-spew	v1.1.2-0.20180830191138-d8f796af33cc		metadata	ISC	https://pkg.go.dev/github.com/davecgh/go-spew@v1.1.2-0.20180830191138-d8f796af33cc
+go	github.com/davidlazar/go-crypto	github.com/davidlazar/go-crypto	v0.0.0-20200604182044-b73af7476f6c		metadata	MIT	https://pkg.go.dev/github.com/davidlazar/go-crypto@v0.0.0-20200604182044-b73af7476f6c
+go	github.com/deckarep/golang-set/v2	github.com/deckarep/golang-set/v2	v2.6.0		metadata	MIT	https://pkg.go.dev/github.com/deckarep/golang-set/v2@v2.6.0
+go	github.com/decred/dcrd/dcrec/secp256k1/v4	github.com/decred/dcrd/dcrec/secp256k1/v4	v4.4.1		metadata	ISC	https://pkg.go.dev/github.com/decred/dcrd/dcrec/secp256k1/v4@v4.4.1
+go	github.com/desertbit/timer	github.com/desertbit/timer	v1.0.1		metadata	MIT	https://pkg.go.dev/github.com/desertbit/timer@v1.0.1
+go	github.com/dgraph-io/badger/v4	github.com/dgraph-io/badger/v4	v4.9.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/dgraph-io/badger/v4@v4.9.1
+go	github.com/dgraph-io/ristretto/v2	github.com/dgraph-io/ristretto/v2	v2.4.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/dgraph-io/ristretto/v2@v2.4.0
+go	github.com/dlclark/regexp2	github.com/dlclark/regexp2	v1.7.0		metadata	MIT	https://pkg.go.dev/github.com/dlclark/regexp2@v1.7.0
+go	github.com/dop251/goja	github.com/dop251/goja	v0.0.0-20230605162241-28ee0ee714f3		upstream-license-confirmed	MIT-style	https://raw.githubusercontent.com/dop251/goja/28ee0ee714f3/LICENSE
+go	github.com/dunglas/httpsfv	github.com/dunglas/httpsfv	v1.1.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/dunglas/httpsfv@v1.1.0
+go	github.com/dustin/go-humanize	github.com/dustin/go-humanize	v1.0.1		metadata	MIT	https://pkg.go.dev/github.com/dustin/go-humanize@v1.0.1
+go	github.com/dvsekhvalnov/jose2go	github.com/dvsekhvalnov/jose2go	v1.8.0		metadata	MIT	https://pkg.go.dev/github.com/dvsekhvalnov/jose2go@v1.8.0
+go	github.com/ebitengine/purego	github.com/ebitengine/purego	v0.10.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/ebitengine/purego@v0.10.0
+go	github.com/emicklei/dot	github.com/emicklei/dot	v1.11.0		metadata	MIT	https://pkg.go.dev/github.com/emicklei/dot@v1.11.0
+go	github.com/envoyproxy/go-control-plane/envoy	github.com/envoyproxy/go-control-plane/envoy	v1.37.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/envoyproxy/go-control-plane/envoy@v1.37.0
+go	github.com/envoyproxy/protoc-gen-validate	github.com/envoyproxy/protoc-gen-validate	v1.3.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/envoyproxy/protoc-gen-validate@v1.3.3
+go	github.com/ethereum/c-kzg-4844/v2	github.com/ethereum/c-kzg-4844/v2	v2.1.6		metadata	Apache-2.0	https://pkg.go.dev/github.com/ethereum/c-kzg-4844/v2@v2.1.6
+go	github.com/ethereum/go-bigmodexpfix	github.com/ethereum/go-bigmodexpfix	v0.0.0-20250911101455-f9e208c548ab		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/ethereum/go-bigmodexpfix@v0.0.0-20250911101455-f9e208c548ab
+go	github.com/ethereum/go-ethereum	github.com/ethereum/go-ethereum	v1.16.8		metadata (replaced; not actual build input)	GPL-3.0	https://pkg.go.dev/github.com/ethereum/go-ethereum@v1.16.8
+go	github.com/ethereum/go-verkle	github.com/ethereum/go-verkle	v0.2.2		metadata	Unlicense	https://pkg.go.dev/github.com/ethereum/go-verkle@v0.2.2
+go	github.com/fatih/color	github.com/fatih/color	v1.18.0		metadata	MIT	https://pkg.go.dev/github.com/fatih/color@v1.18.0
+go	github.com/felixge/httpsnoop	github.com/felixge/httpsnoop	v1.0.4		metadata	MIT	https://pkg.go.dev/github.com/felixge/httpsnoop@v1.0.4
+go	github.com/ferranbt/fastssz	github.com/ferranbt/fastssz	v0.1.4		metadata	MIT	https://pkg.go.dev/github.com/ferranbt/fastssz@v0.1.4
+go	github.com/flynn/noise	github.com/flynn/noise	v1.1.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/flynn/noise@v1.1.0
+go	github.com/fsnotify/fsnotify	github.com/fsnotify/fsnotify	v1.9.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/fsnotify/fsnotify@v1.9.0
+go	github.com/gammazero/deque	github.com/gammazero/deque	v1.2.0		metadata	MIT	https://pkg.go.dev/github.com/gammazero/deque@v1.2.0
+go	github.com/getsentry/sentry-go	github.com/getsentry/sentry-go	v0.46.0		metadata	MIT	https://pkg.go.dev/github.com/getsentry/sentry-go@v0.46.0
+go	github.com/go-jose/go-jose/v4	github.com/go-jose/go-jose/v4	v4.1.4		metadata	Apache-2.0	https://pkg.go.dev/github.com/go-jose/go-jose/v4@v4.1.4
+go	github.com/go-kit/kit	github.com/go-kit/kit	v0.13.0		metadata	MIT	https://pkg.go.dev/github.com/go-kit/kit@v0.13.0
+go	github.com/go-kit/log	github.com/go-kit/log	v0.2.1		metadata	MIT	https://pkg.go.dev/github.com/go-kit/log@v0.2.1
+go	github.com/go-logfmt/logfmt	github.com/go-logfmt/logfmt	v0.6.1		metadata	MIT	https://pkg.go.dev/github.com/go-logfmt/logfmt@v0.6.1
+go	github.com/go-logr/logr	github.com/go-logr/logr	v1.4.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/go-logr/logr@v1.4.3
+go	github.com/go-logr/stdr	github.com/go-logr/stdr	v1.2.2		metadata	Apache-2.0	https://pkg.go.dev/github.com/go-logr/stdr@v1.2.2
+go	github.com/go-ole/go-ole	github.com/go-ole/go-ole	v1.3.0		metadata	MIT	https://pkg.go.dev/github.com/go-ole/go-ole@v1.3.0
+go	github.com/go-sourcemap/sourcemap	github.com/go-sourcemap/sourcemap	v2.1.3+incompatible		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/go-sourcemap/sourcemap@v2.1.3+incompatible
+go	github.com/go-viper/mapstructure/v2	github.com/go-viper/mapstructure/v2	v2.5.0		metadata	MIT	https://pkg.go.dev/github.com/go-viper/mapstructure/v2@v2.5.0
+go	github.com/godbus/dbus	github.com/godbus/dbus	v0.0.0-20190726142602-4481cbc300e2		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/godbus/dbus@v0.0.0-20190726142602-4481cbc300e2
+go	github.com/gofrs/flock	github.com/gofrs/flock	v0.12.1		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/gofrs/flock@v0.12.1
+go	github.com/gogo/googleapis	github.com/gogo/googleapis	v1.4.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/gogo/googleapis@v1.4.1
+go	github.com/gogo/protobuf	github.com/gogo/protobuf	v1.3.2		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/gogo/protobuf@v1.3.2
+go	github.com/golang/protobuf	github.com/golang/protobuf	v1.5.4		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/golang/protobuf@v1.5.4
+go	github.com/golang/snappy	github.com/golang/snappy	v1.0.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/golang/snappy@v1.0.0
+go	github.com/google/btree	github.com/google/btree	v1.1.3		metadata	Apache-2.0	https://pkg.go.dev/github.com/google/btree@v1.1.3
+go	github.com/google/flatbuffers	github.com/google/flatbuffers	v25.2.10+incompatible		metadata	Apache-2.0	https://pkg.go.dev/github.com/google/flatbuffers@v25.2.10+incompatible
+go	github.com/google/go-cmp	github.com/google/go-cmp	v0.7.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/google/go-cmp@v0.7.0
+go	github.com/google/orderedcode	github.com/google/orderedcode	v0.0.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/google/orderedcode@v0.0.1
+go	github.com/google/pprof	github.com/google/pprof	v0.0.0-20250403155104-27863c87afa6		upstream-license-confirmed	Apache-2.0	https://raw.githubusercontent.com/google/pprof/27863c87afa6/LICENSE
+go	github.com/google/s2a-go	github.com/google/s2a-go	v0.1.9		metadata	Apache-2.0	https://pkg.go.dev/github.com/google/s2a-go@v0.1.9
+go	github.com/google/uuid	github.com/google/uuid	v1.6.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/google/uuid@v1.6.0
+go	github.com/googleapis/enterprise-certificate-proxy	github.com/googleapis/enterprise-certificate-proxy	v0.3.14		metadata	Apache-2.0	https://pkg.go.dev/github.com/googleapis/enterprise-certificate-proxy@v0.3.14
+go	github.com/googleapis/gax-go/v2	github.com/googleapis/gax-go/v2	v2.22.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/googleapis/gax-go/v2@v2.22.0
+go	github.com/gorilla/handlers	github.com/gorilla/handlers	v1.5.2		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/gorilla/handlers@v1.5.2
+go	github.com/gorilla/mux	github.com/gorilla/mux	v1.8.1		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/gorilla/mux@v1.8.1
+go	github.com/gorilla/websocket	github.com/gorilla/websocket	v1.5.3		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/gorilla/websocket@v1.5.3
+go	github.com/grpc-ecosystem/go-grpc-middleware	github.com/grpc-ecosystem/go-grpc-middleware	v1.4.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/grpc-ecosystem/go-grpc-middleware@v1.4.0
+go	github.com/grpc-ecosystem/grpc-gateway	github.com/grpc-ecosystem/grpc-gateway	v1.16.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/grpc-ecosystem/grpc-gateway@v1.16.0
+go	github.com/grpc-ecosystem/grpc-gateway/v2	github.com/grpc-ecosystem/grpc-gateway/v2	v2.28.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/grpc-ecosystem/grpc-gateway/v2@v2.28.0
+go	github.com/gsterjov/go-libsecret	github.com/gsterjov/go-libsecret	v0.0.0-20161001094733-a6f4afe4910c		metadata	MIT	https://pkg.go.dev/github.com/gsterjov/go-libsecret@v0.0.0-20161001094733-a6f4afe4910c
+go	github.com/hashicorp/aws-sdk-go-base/v2	github.com/hashicorp/aws-sdk-go-base/v2	v2.0.0-beta.72		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/aws-sdk-go-base/v2@v2.0.0-beta.72
+go	github.com/hashicorp/go-cleanhttp	github.com/hashicorp/go-cleanhttp	v0.5.2		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/go-cleanhttp@v0.5.2
+go	github.com/hashicorp/go-getter	github.com/hashicorp/go-getter	v1.8.6		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/go-getter@v1.8.6
+go	github.com/hashicorp/go-hclog	github.com/hashicorp/go-hclog	v1.6.3		metadata	MIT	https://pkg.go.dev/github.com/hashicorp/go-hclog@v1.6.3
+go	github.com/hashicorp/go-immutable-radix	github.com/hashicorp/go-immutable-radix	v1.3.1		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/go-immutable-radix@v1.3.1
+go	github.com/hashicorp/go-metrics	github.com/hashicorp/go-metrics	v0.5.4		metadata	MIT	https://pkg.go.dev/github.com/hashicorp/go-metrics@v0.5.4
+go	github.com/hashicorp/go-plugin	github.com/hashicorp/go-plugin	v1.7.0		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/go-plugin@v1.7.0
+go	github.com/hashicorp/go-version	github.com/hashicorp/go-version	v1.9.0		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/go-version@v1.9.0
+go	github.com/hashicorp/golang-lru	github.com/hashicorp/golang-lru	v1.0.2		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/golang-lru@v1.0.2
+go	github.com/hashicorp/golang-lru/v2	github.com/hashicorp/golang-lru/v2	v2.0.7		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/golang-lru/v2@v2.0.7
+go	github.com/hashicorp/yamux	github.com/hashicorp/yamux	v0.1.2		metadata	MPL-2.0	https://pkg.go.dev/github.com/hashicorp/yamux@v0.1.2
+go	github.com/hdevalence/ed25519consensus	github.com/hdevalence/ed25519consensus	v0.2.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/hdevalence/ed25519consensus@v0.2.0
+go	github.com/holiman/bloomfilter/v2	github.com/holiman/bloomfilter/v2	v2.0.3		module-source-license-headers-confirmed	MIT headers; full text missing	https://proxy.golang.org/github.com/holiman/bloomfilter/v2/@v/v2.0.3.zip
+go	github.com/holiman/uint256	github.com/holiman/uint256	v1.3.2		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/holiman/uint256@v1.3.2
+go	github.com/huandu/skiplist	github.com/huandu/skiplist	v1.2.1		metadata	MIT	https://pkg.go.dev/github.com/huandu/skiplist@v1.2.1
+go	github.com/huin/goupnp	github.com/huin/goupnp	v1.3.0		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/huin/goupnp@v1.3.0
+go	github.com/iancoleman/strcase	github.com/iancoleman/strcase	v0.3.0		metadata	MIT	https://pkg.go.dev/github.com/iancoleman/strcase@v0.3.0
+go	github.com/improbable-eng/grpc-web	github.com/improbable-eng/grpc-web	v0.15.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/improbable-eng/grpc-web@v0.15.0
+go	github.com/inconshreveable/mousetrap	github.com/inconshreveable/mousetrap	v1.1.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/inconshreveable/mousetrap@v1.1.0
+go	github.com/ipfs/go-cid	github.com/ipfs/go-cid	v0.5.0		metadata	MIT	https://pkg.go.dev/github.com/ipfs/go-cid@v0.5.0
+go	github.com/jackpal/go-nat-pmp	github.com/jackpal/go-nat-pmp	v1.0.2		metadata	Apache-2.0	https://pkg.go.dev/github.com/jackpal/go-nat-pmp@v1.0.2
+go	github.com/jbenet/go-temp-err-catcher	github.com/jbenet/go-temp-err-catcher	v0.1.0		metadata	MIT	https://pkg.go.dev/github.com/jbenet/go-temp-err-catcher@v0.1.0
+go	github.com/jmhodges/levigo	github.com/jmhodges/levigo	v1.0.0		metadata	MIT	https://pkg.go.dev/github.com/jmhodges/levigo@v1.0.0
+go	github.com/klauspost/compress	github.com/klauspost/compress	v1.18.5		metadata	Apache-2.0, BSD-3-Clause, MIT	https://pkg.go.dev/github.com/klauspost/compress@v1.18.5
+go	github.com/klauspost/cpuid/v2	github.com/klauspost/cpuid/v2	v2.3.0		metadata	MIT	https://pkg.go.dev/github.com/klauspost/cpuid/v2@v2.3.0
+go	github.com/koron/go-ssdp	github.com/koron/go-ssdp	v0.0.6		metadata	MIT	https://pkg.go.dev/github.com/koron/go-ssdp@v0.0.6
+go	github.com/kr/pretty	github.com/kr/pretty	v0.3.1		metadata	MIT	https://pkg.go.dev/github.com/kr/pretty@v0.3.1
+go	github.com/kr/text	github.com/kr/text	v0.2.0		metadata	MIT	https://pkg.go.dev/github.com/kr/text@v0.2.0
+go	github.com/lib/pq	github.com/lib/pq	v1.12.3		metadata	MIT	https://pkg.go.dev/github.com/lib/pq@v1.12.3
+go	github.com/libp2p/go-buffer-pool	github.com/libp2p/go-buffer-pool	v0.1.0		metadata	MIT	https://pkg.go.dev/github.com/libp2p/go-buffer-pool@v0.1.0
+go	github.com/libp2p/go-flow-metrics	github.com/libp2p/go-flow-metrics	v0.2.0		metadata	MIT	https://pkg.go.dev/github.com/libp2p/go-flow-metrics@v0.2.0
+go	github.com/libp2p/go-libp2p	github.com/libp2p/go-libp2p	v0.47.0		metadata	MIT	https://pkg.go.dev/github.com/libp2p/go-libp2p@v0.47.0
+go	github.com/libp2p/go-libp2p-asn-util	github.com/libp2p/go-libp2p-asn-util	v0.4.1		metadata	MIT	https://pkg.go.dev/github.com/libp2p/go-libp2p-asn-util@v0.4.1
+go	github.com/libp2p/go-msgio	github.com/libp2p/go-msgio	v0.3.0		metadata	MIT	https://pkg.go.dev/github.com/libp2p/go-msgio@v0.3.0
+go	github.com/libp2p/go-netroute	github.com/libp2p/go-netroute	v0.3.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/libp2p/go-netroute@v0.3.0
+go	github.com/libp2p/go-reuseport	github.com/libp2p/go-reuseport	v0.4.0		metadata	ISC	https://pkg.go.dev/github.com/libp2p/go-reuseport@v0.4.0
+go	github.com/libp2p/go-yamux/v5	github.com/libp2p/go-yamux/v5	v5.0.1		metadata	MPL-2.0	https://pkg.go.dev/github.com/libp2p/go-yamux/v5@v5.0.1
+go	github.com/linxGnu/grocksdb	github.com/linxGnu/grocksdb	v1.10.7		metadata	MIT	https://pkg.go.dev/github.com/linxGnu/grocksdb@v1.10.7
+go	github.com/lufia/plan9stats	github.com/lufia/plan9stats	v0.0.0-20260330125221-c963978e514e		upstream-license-confirmed	BSD-3-Clause	https://raw.githubusercontent.com/lufia/plan9stats/c963978e514e/LICENSE
+go	github.com/manifoldco/promptui	github.com/manifoldco/promptui	v0.9.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/manifoldco/promptui@v0.9.0
+go	github.com/marten-seemann/tcp	github.com/marten-seemann/tcp	v0.0.0-20210406111302-dfbc87cc63fd		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/marten-seemann/tcp@v0.0.0-20210406111302-dfbc87cc63fd
+go	github.com/mattn/go-colorable	github.com/mattn/go-colorable	v0.1.14		metadata	MIT	https://pkg.go.dev/github.com/mattn/go-colorable@v0.1.14
+go	github.com/mattn/go-isatty	github.com/mattn/go-isatty	v0.0.22		metadata	MIT	https://pkg.go.dev/github.com/mattn/go-isatty@v0.0.22
+go	github.com/mattn/go-runewidth	github.com/mattn/go-runewidth	v0.0.15		metadata	MIT	https://pkg.go.dev/github.com/mattn/go-runewidth@v0.0.15
+go	github.com/miekg/dns	github.com/miekg/dns	v1.1.66		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/miekg/dns@v1.1.66
+go	github.com/mikioh/tcpinfo	github.com/mikioh/tcpinfo	v0.0.0-20190314235526-30a79bb1804b		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/mikioh/tcpinfo@v0.0.0-20190314235526-30a79bb1804b
+go	github.com/mikioh/tcpopt	github.com/mikioh/tcpopt	v0.0.0-20190314235656-172688c1accc		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/mikioh/tcpopt@v0.0.0-20190314235656-172688c1accc
+go	github.com/minio/highwayhash	github.com/minio/highwayhash	v1.0.4		metadata	Apache-2.0	https://pkg.go.dev/github.com/minio/highwayhash@v1.0.4
+go	github.com/minio/sha256-simd	github.com/minio/sha256-simd	v1.0.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/minio/sha256-simd@v1.0.1
+go	github.com/mitchellh/go-homedir	github.com/mitchellh/go-homedir	v1.1.0		metadata	MIT	https://pkg.go.dev/github.com/mitchellh/go-homedir@v1.1.0
+go	github.com/mitchellh/mapstructure	github.com/mitchellh/mapstructure	v1.5.0		metadata	MIT	https://pkg.go.dev/github.com/mitchellh/mapstructure@v1.5.0
+go	github.com/mr-tron/base58	github.com/mr-tron/base58	v1.3.0		metadata	MIT	https://pkg.go.dev/github.com/mr-tron/base58@v1.3.0
+go	github.com/mschoch/smat	github.com/mschoch/smat	v0.2.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/mschoch/smat@v0.2.0
+go	github.com/mtibben/percent	github.com/mtibben/percent	v0.2.1		metadata	MIT	https://pkg.go.dev/github.com/mtibben/percent@v0.2.1
+go	github.com/multiformats/go-base32	github.com/multiformats/go-base32	v0.1.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/multiformats/go-base32@v0.1.0
+go	github.com/multiformats/go-base36	github.com/multiformats/go-base36	v0.2.0		metadata	Apache-2.0, MIT	https://pkg.go.dev/github.com/multiformats/go-base36@v0.2.0
+go	github.com/multiformats/go-multiaddr	github.com/multiformats/go-multiaddr	v0.16.1		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multiaddr@v0.16.1
+go	github.com/multiformats/go-multiaddr-dns	github.com/multiformats/go-multiaddr-dns	v0.4.1		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multiaddr-dns@v0.4.1
+go	github.com/multiformats/go-multiaddr-fmt	github.com/multiformats/go-multiaddr-fmt	v0.1.0		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multiaddr-fmt@v0.1.0
+go	github.com/multiformats/go-multibase	github.com/multiformats/go-multibase	v0.2.0		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multibase@v0.2.0
+go	github.com/multiformats/go-multicodec	github.com/multiformats/go-multicodec	v0.9.1		metadata	Apache-2.0, MIT, Apache-2.0, + 1 more	https://pkg.go.dev/github.com/multiformats/go-multicodec@v0.9.1
+go	github.com/multiformats/go-multihash	github.com/multiformats/go-multihash	v0.2.3		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multihash@v0.2.3
+go	github.com/multiformats/go-multistream	github.com/multiformats/go-multistream	v0.6.1		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-multistream@v0.6.1
+go	github.com/multiformats/go-varint	github.com/multiformats/go-varint	v0.0.7		metadata	MIT	https://pkg.go.dev/github.com/multiformats/go-varint@v0.0.7
+go	github.com/munnerz/goautoneg	github.com/munnerz/goautoneg	v0.0.0-20191010083416-a7dc8b61c822		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822
+go	github.com/oasisprotocol/curve25519-voi	github.com/oasisprotocol/curve25519-voi	v0.0.0-20251114093237-2ab5a27a1729		upstream-license-confirmed	BSD-style	https://raw.githubusercontent.com/oasisprotocol/curve25519-voi/2ab5a27a1729/LICENSE
+go	github.com/oklog/run	github.com/oklog/run	v1.2.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/oklog/run@v1.2.0
+go	github.com/olekukonko/tablewriter	github.com/olekukonko/tablewriter	v0.0.5		metadata	MIT	https://pkg.go.dev/github.com/olekukonko/tablewriter@v0.0.5
+go	github.com/pbnjay/memory	github.com/pbnjay/memory	v0.0.0-20210728143218-7b4eea64cf58		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/pbnjay/memory@v0.0.0-20210728143218-7b4eea64cf58
+go	github.com/pelletier/go-toml/v2	github.com/pelletier/go-toml/v2	v2.2.4		metadata	MIT	https://pkg.go.dev/github.com/pelletier/go-toml/v2@v2.2.4
+go	github.com/petermattis/goid	github.com/petermattis/goid	v0.0.0-20260113132338-7c7de50cc741		upstream-license-confirmed	Apache-2.0	https://raw.githubusercontent.com/petermattis/goid/7c7de50cc741/LICENSE
+go	github.com/pion/datachannel	github.com/pion/datachannel	v1.5.10		metadata	MIT	https://pkg.go.dev/github.com/pion/datachannel@v1.5.10
+go	github.com/pion/dtls/v2	github.com/pion/dtls/v2	v2.2.12		metadata	MIT	https://pkg.go.dev/github.com/pion/dtls/v2@v2.2.12
+go	github.com/pion/dtls/v3	github.com/pion/dtls/v3	v3.1.2		metadata	MIT	https://pkg.go.dev/github.com/pion/dtls/v3@v3.1.2
+go	github.com/pion/ice/v4	github.com/pion/ice/v4	v4.0.10		metadata	MIT	https://pkg.go.dev/github.com/pion/ice/v4@v4.0.10
+go	github.com/pion/interceptor	github.com/pion/interceptor	v0.1.40		metadata	MIT	https://pkg.go.dev/github.com/pion/interceptor@v0.1.40
+go	github.com/pion/logging	github.com/pion/logging	v0.2.4		metadata	MIT	https://pkg.go.dev/github.com/pion/logging@v0.2.4
+go	github.com/pion/mdns/v2	github.com/pion/mdns/v2	v2.0.7		metadata	MIT	https://pkg.go.dev/github.com/pion/mdns/v2@v2.0.7
+go	github.com/pion/randutil	github.com/pion/randutil	v0.1.0		metadata	MIT	https://pkg.go.dev/github.com/pion/randutil@v0.1.0
+go	github.com/pion/rtcp	github.com/pion/rtcp	v1.2.15		metadata	MIT	https://pkg.go.dev/github.com/pion/rtcp@v1.2.15
+go	github.com/pion/rtp	github.com/pion/rtp	v1.8.19		metadata	MIT	https://pkg.go.dev/github.com/pion/rtp@v1.8.19
+go	github.com/pion/sctp	github.com/pion/sctp	v1.8.39		metadata	MIT	https://pkg.go.dev/github.com/pion/sctp@v1.8.39
+go	github.com/pion/sdp/v3	github.com/pion/sdp/v3	v3.0.13		metadata	MIT	https://pkg.go.dev/github.com/pion/sdp/v3@v3.0.13
+go	github.com/pion/srtp/v3	github.com/pion/srtp/v3	v3.0.6		metadata	MIT	https://pkg.go.dev/github.com/pion/srtp/v3@v3.0.6
+go	github.com/pion/stun	github.com/pion/stun	v0.6.1		metadata	MIT	https://pkg.go.dev/github.com/pion/stun@v0.6.1
+go	github.com/pion/stun/v2	github.com/pion/stun/v2	v2.0.0		metadata	MIT	https://pkg.go.dev/github.com/pion/stun/v2@v2.0.0
+go	github.com/pion/stun/v3	github.com/pion/stun/v3	v3.0.0		metadata	MIT	https://pkg.go.dev/github.com/pion/stun/v3@v3.0.0
+go	github.com/pion/transport/v2	github.com/pion/transport/v2	v2.2.10		metadata	MIT	https://pkg.go.dev/github.com/pion/transport/v2@v2.2.10
+go	github.com/pion/transport/v3	github.com/pion/transport/v3	v3.0.7		metadata	MIT	https://pkg.go.dev/github.com/pion/transport/v3@v3.0.7
+go	github.com/pion/transport/v4	github.com/pion/transport/v4	v4.0.1		metadata	MIT	https://pkg.go.dev/github.com/pion/transport/v4@v4.0.1
+go	github.com/pion/turn/v4	github.com/pion/turn/v4	v4.0.2		metadata	MIT	https://pkg.go.dev/github.com/pion/turn/v4@v4.0.2
+go	github.com/pion/webrtc/v4	github.com/pion/webrtc/v4	v4.1.2		metadata	MIT	https://pkg.go.dev/github.com/pion/webrtc/v4@v4.1.2
+go	github.com/pkg/errors	github.com/pkg/errors	v0.9.1		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/pkg/errors@v0.9.1
+go	github.com/planetscale/vtprotobuf	github.com/planetscale/vtprotobuf	v0.6.1-0.20240319094008-0393e58bdf10		upstream-license-confirmed	BSD-style	https://raw.githubusercontent.com/planetscale/vtprotobuf/0393e58bdf10/LICENSE
+go	github.com/pmezard/go-difflib	github.com/pmezard/go-difflib	v1.0.1-0.20181226105442-5d4384ee4fb2		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/pmezard/go-difflib@v1.0.1-0.20181226105442-5d4384ee4fb2
+go	github.com/power-devops/perfstat	github.com/power-devops/perfstat	v0.0.0-20240221224432-82ca36839d55		upstream-license-confirmed	MIT	https://raw.githubusercontent.com/power-devops/perfstat/82ca36839d55/LICENSE
+go	github.com/prometheus/client_golang	github.com/prometheus/client_golang	v1.23.2		metadata	Apache-2.0	https://pkg.go.dev/github.com/prometheus/client_golang@v1.23.2
+go	github.com/prometheus/client_model	github.com/prometheus/client_model	v0.6.2		metadata	Apache-2.0	https://pkg.go.dev/github.com/prometheus/client_model@v0.6.2
+go	github.com/prometheus/common	github.com/prometheus/common	v0.67.5		metadata	Apache-2.0	https://pkg.go.dev/github.com/prometheus/common@v0.67.5
+go	github.com/prometheus/procfs	github.com/prometheus/procfs	v0.20.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/prometheus/procfs@v0.20.1
+go	github.com/quic-go/qpack	github.com/quic-go/qpack	v0.6.0		metadata	MIT	https://pkg.go.dev/github.com/quic-go/qpack@v0.6.0
+go	github.com/quic-go/quic-go	github.com/quic-go/quic-go	v0.59.0		metadata	MIT	https://pkg.go.dev/github.com/quic-go/quic-go@v0.59.0
+go	github.com/quic-go/webtransport-go	github.com/quic-go/webtransport-go	v0.10.0		metadata	MIT	https://pkg.go.dev/github.com/quic-go/webtransport-go@v0.10.0
+go	github.com/rcrowley/go-metrics	github.com/rcrowley/go-metrics	v0.0.0-20250401214520-65e299d6c5c9		metadata	BSD-2-Clause-Views	https://pkg.go.dev/github.com/rcrowley/go-metrics@v0.0.0-20250401214520-65e299d6c5c9
+go	github.com/rivo/uniseg	github.com/rivo/uniseg	v0.2.0		metadata	MIT	https://pkg.go.dev/github.com/rivo/uniseg@v0.2.0
+go	github.com/rogpeppe/go-internal	github.com/rogpeppe/go-internal	v1.14.1		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/rogpeppe/go-internal@v1.14.1
+go	github.com/rs/cors	github.com/rs/cors	v1.11.1		metadata	MIT	https://pkg.go.dev/github.com/rs/cors@v1.11.1
+go	github.com/rs/zerolog	github.com/rs/zerolog	v1.35.0		metadata	MIT	https://pkg.go.dev/github.com/rs/zerolog@v1.35.0
+go	github.com/sagikazarmark/locafero	github.com/sagikazarmark/locafero	v0.12.0		metadata	MIT	https://pkg.go.dev/github.com/sagikazarmark/locafero@v0.12.0
+go	github.com/sasha-s/go-deadlock	github.com/sasha-s/go-deadlock	v0.3.9		metadata	Apache-2.0	https://pkg.go.dev/github.com/sasha-s/go-deadlock@v0.3.9
+go	github.com/shirou/gopsutil	github.com/shirou/gopsutil	v3.21.11+incompatible		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/shirou/gopsutil@v3.21.11+incompatible
+go	github.com/shirou/gopsutil/v4	github.com/shirou/gopsutil/v4	v4.26.4		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/shirou/gopsutil/v4@v4.26.4
+go	github.com/spaolacci/murmur3	github.com/spaolacci/murmur3	v1.1.0		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/spaolacci/murmur3@v1.1.0
+go	github.com/spf13/afero	github.com/spf13/afero	v1.15.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/spf13/afero@v1.15.0
+go	github.com/spf13/cast	github.com/spf13/cast	v1.10.0		metadata	MIT	https://pkg.go.dev/github.com/spf13/cast@v1.10.0
+go	github.com/spf13/cobra	github.com/spf13/cobra	v1.10.2		metadata	Apache-2.0	https://pkg.go.dev/github.com/spf13/cobra@v1.10.2
+go	github.com/spf13/pflag	github.com/spf13/pflag	v1.0.10		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/spf13/pflag@v1.0.10
+go	github.com/spf13/viper	github.com/spf13/viper	v1.21.0		metadata	MIT	https://pkg.go.dev/github.com/spf13/viper@v1.21.0
+go	github.com/spiffe/go-spiffe/v2	github.com/spiffe/go-spiffe/v2	v2.6.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/spiffe/go-spiffe/v2@v2.6.0
+go	github.com/stretchr/testify	github.com/stretchr/testify	v1.11.1		metadata	MIT	https://pkg.go.dev/github.com/stretchr/testify@v1.11.1
+go	github.com/subosito/gotenv	github.com/subosito/gotenv	v1.6.0		metadata	MIT	https://pkg.go.dev/github.com/subosito/gotenv@v1.6.0
+go	github.com/supranational/blst	github.com/supranational/blst	v0.3.16		metadata	Apache-2.0	https://pkg.go.dev/github.com/supranational/blst@v0.3.16
+go	github.com/syndtr/goleveldb	github.com/syndtr/goleveldb	v1.0.1-0.20220721030215-126854af5e6d		metadata	BSD-2-Clause	https://pkg.go.dev/github.com/syndtr/goleveldb@v1.0.1-0.20220721030215-126854af5e6d
+go	github.com/tendermint/go-amino	github.com/tendermint/go-amino	v0.16.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/tendermint/go-amino@v0.16.0
+go	github.com/tidwall/btree	github.com/tidwall/btree	v1.8.1		metadata	MIT	https://pkg.go.dev/github.com/tidwall/btree@v1.8.1
+go	github.com/tidwall/gjson	github.com/tidwall/gjson	v1.18.0		metadata	MIT	https://pkg.go.dev/github.com/tidwall/gjson@v1.18.0
+go	github.com/tidwall/match	github.com/tidwall/match	v1.2.0		metadata	MIT	https://pkg.go.dev/github.com/tidwall/match@v1.2.0
+go	github.com/tidwall/pretty	github.com/tidwall/pretty	v1.2.1		metadata	MIT	https://pkg.go.dev/github.com/tidwall/pretty@v1.2.1
+go	github.com/tidwall/sjson	github.com/tidwall/sjson	v1.2.5		metadata	MIT	https://pkg.go.dev/github.com/tidwall/sjson@v1.2.5
+go	github.com/tklauser/go-sysconf	github.com/tklauser/go-sysconf	v0.3.16		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/tklauser/go-sysconf@v0.3.16
+go	github.com/tklauser/numcpus	github.com/tklauser/numcpus	v0.11.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/tklauser/numcpus@v0.11.0
+go	github.com/twitchyliquid64/golang-asm	github.com/twitchyliquid64/golang-asm	v0.15.1		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/twitchyliquid64/golang-asm@v0.15.1
+go	github.com/tyler-smith/go-bip39	github.com/tyler-smith/go-bip39	v1.1.0		metadata	MIT	https://pkg.go.dev/github.com/tyler-smith/go-bip39@v1.1.0
+go	github.com/ulikunitz/xz	github.com/ulikunitz/xz	v0.5.15		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/ulikunitz/xz@v0.5.15
+go	github.com/wlynxg/anet	github.com/wlynxg/anet	v0.0.5		metadata	BSD-3-Clause	https://pkg.go.dev/github.com/wlynxg/anet@v0.0.5
+go	github.com/yusufpapurcu/wmi	github.com/yusufpapurcu/wmi	v1.2.4		metadata	MIT	https://pkg.go.dev/github.com/yusufpapurcu/wmi@v1.2.4
+go	github.com/zondax/golem	github.com/zondax/golem	v0.27.0		metadata	Apache-2.0	https://pkg.go.dev/github.com/zondax/golem@v0.27.0
+go	github.com/zondax/hid	github.com/zondax/hid	v0.9.2		metadata	BSD-3-Clause, LGPL-2.1	https://pkg.go.dev/github.com/zondax/hid@v0.9.2
+go	github.com/zondax/ledger-go	github.com/zondax/ledger-go	v1.0.1		metadata	Apache-2.0	https://pkg.go.dev/github.com/zondax/ledger-go@v1.0.1
+go	go.etcd.io/bbolt	go.etcd.io/bbolt	v1.4.3		metadata	MIT	https://pkg.go.dev/go.etcd.io/bbolt@v1.4.3
+go	go.opentelemetry.io/auto/sdk	go.opentelemetry.io/auto/sdk	v1.2.1		metadata	Apache-2.0	https://pkg.go.dev/go.opentelemetry.io/auto/sdk@v1.2.1
+go	go.opentelemetry.io/contrib/bridges/otelslog	go.opentelemetry.io/contrib/bridges/otelslog	v0.18.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/bridges/otelslog@v0.18.0
+go	go.opentelemetry.io/contrib/detectors/gcp	go.opentelemetry.io/contrib/detectors/gcp	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/detectors/gcp@v1.43.0
+go	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc	v0.68.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc@v0.68.0
+go	go.opentelemetry.io/contrib/instrumentation/host	go.opentelemetry.io/contrib/instrumentation/host	v0.68.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/instrumentation/host@v0.68.0
+go	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp	v0.68.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.68.0
+go	go.opentelemetry.io/contrib/instrumentation/runtime	go.opentelemetry.io/contrib/instrumentation/runtime	v0.68.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/instrumentation/runtime@v0.68.0
+go	go.opentelemetry.io/contrib/otelconf	go.opentelemetry.io/contrib/otelconf	v0.23.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/otelconf@v0.23.0
+go	go.opentelemetry.io/contrib/propagators/autoprop	go.opentelemetry.io/contrib/propagators/autoprop	v0.68.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/propagators/autoprop@v0.68.0
+go	go.opentelemetry.io/contrib/propagators/aws	go.opentelemetry.io/contrib/propagators/aws	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/propagators/aws@v1.43.0
+go	go.opentelemetry.io/contrib/propagators/b3	go.opentelemetry.io/contrib/propagators/b3	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/propagators/b3@v1.43.0
+go	go.opentelemetry.io/contrib/propagators/jaeger	go.opentelemetry.io/contrib/propagators/jaeger	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/propagators/jaeger@v1.43.0
+go	go.opentelemetry.io/contrib/propagators/ot	go.opentelemetry.io/contrib/propagators/ot	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/contrib/propagators/ot@v1.43.0
+go	go.opentelemetry.io/otel	go.opentelemetry.io/otel	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel@v1.43.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc	v0.19.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc@v0.19.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp	v0.19.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp@v0.19.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc@v1.43.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp@v1.43.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlptrace	go.opentelemetry.io/otel/exporters/otlp/otlptrace	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.43.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc@v1.43.0
+go	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.43.0
+go	go.opentelemetry.io/otel/exporters/stdout/stdoutlog	go.opentelemetry.io/otel/exporters/stdout/stdoutlog	v0.19.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutlog@v0.19.0
+go	go.opentelemetry.io/otel/exporters/stdout/stdoutmetric	go.opentelemetry.io/otel/exporters/stdout/stdoutmetric	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdoutmetric@v1.43.0
+go	go.opentelemetry.io/otel/exporters/stdout/stdouttrace	go.opentelemetry.io/otel/exporters/stdout/stdouttrace	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/exporters/stdout/stdouttrace@v1.43.0
+go	go.opentelemetry.io/otel/log	go.opentelemetry.io/otel/log	v0.19.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/log@v0.19.0
+go	go.opentelemetry.io/otel/metric	go.opentelemetry.io/otel/metric	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/metric@v1.43.0
+go	go.opentelemetry.io/otel/sdk	go.opentelemetry.io/otel/sdk	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/sdk@v1.43.0
+go	go.opentelemetry.io/otel/sdk/log	go.opentelemetry.io/otel/sdk/log	v0.19.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/sdk/log@v0.19.0
+go	go.opentelemetry.io/otel/sdk/metric	go.opentelemetry.io/otel/sdk/metric	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/sdk/metric@v1.43.0
+go	go.opentelemetry.io/otel/trace	go.opentelemetry.io/otel/trace	v1.43.0		metadata	Apache-2.0, BSD-3-Clause	https://pkg.go.dev/go.opentelemetry.io/otel/trace@v1.43.0
+go	go.opentelemetry.io/proto/otlp	go.opentelemetry.io/proto/otlp	v1.10.0		metadata	Apache-2.0	https://pkg.go.dev/go.opentelemetry.io/proto/otlp@v1.10.0
+go	go.uber.org/dig	go.uber.org/dig	v1.19.0		metadata	MIT	https://pkg.go.dev/go.uber.org/dig@v1.19.0
+go	go.uber.org/fx	go.uber.org/fx	v1.24.0		metadata	MIT	https://pkg.go.dev/go.uber.org/fx@v1.24.0
+go	go.uber.org/mock	go.uber.org/mock	v0.6.0		metadata	Apache-2.0	https://pkg.go.dev/go.uber.org/mock@v0.6.0
+go	go.uber.org/multierr	go.uber.org/multierr	v1.11.0		metadata	MIT	https://pkg.go.dev/go.uber.org/multierr@v1.11.0
+go	go.uber.org/zap	go.uber.org/zap	v1.27.1		metadata	MIT	https://pkg.go.dev/go.uber.org/zap@v1.27.1
+go	go.yaml.in/yaml/v2	go.yaml.in/yaml/v2	v2.4.4		metadata	Apache-2.0	https://pkg.go.dev/go.yaml.in/yaml/v2@v2.4.4
+go	go.yaml.in/yaml/v3	go.yaml.in/yaml/v3	v3.0.4		metadata	Apache-2.0, MIT	https://pkg.go.dev/go.yaml.in/yaml/v3@v3.0.4
+go	golang.org/x/arch	golang.org/x/arch	v0.26.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/arch@v0.26.0
+go	golang.org/x/crypto	golang.org/x/crypto	v0.50.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/crypto@v0.50.0
+go	golang.org/x/exp	golang.org/x/exp	v0.0.0-20260312153236-7ab1446f8b90		upstream-license-confirmed	BSD-style	https://raw.githubusercontent.com/golang/exp/7ab1446f8b90/LICENSE
+go	golang.org/x/mod	golang.org/x/mod	v0.34.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/mod@v0.34.0
+go	golang.org/x/net	golang.org/x/net	v0.53.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/net@v0.53.0
+go	golang.org/x/oauth2	golang.org/x/oauth2	v0.36.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/oauth2@v0.36.0
+go	golang.org/x/sync	golang.org/x/sync	v0.20.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/sync@v0.20.0
+go	golang.org/x/sys	golang.org/x/sys	v0.43.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/sys@v0.43.0
+go	golang.org/x/telemetry	golang.org/x/telemetry	v0.0.0-20260311193753-579e4da9a98c		upstream-license-confirmed	BSD-style	https://raw.githubusercontent.com/golang/telemetry/579e4da9a98c/LICENSE
+go	golang.org/x/term	golang.org/x/term	v0.42.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/term@v0.42.0
+go	golang.org/x/text	golang.org/x/text	v0.36.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/text@v0.36.0
+go	golang.org/x/time	golang.org/x/time	v0.15.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/time@v0.15.0
+go	golang.org/x/tools	golang.org/x/tools	v0.43.0		metadata	BSD-3-Clause	https://pkg.go.dev/golang.org/x/tools@v0.43.0
+go	google.golang.org/api	google.golang.org/api	v0.276.0		metadata	BSD-3-Clause	https://pkg.go.dev/google.golang.org/api@v0.276.0
+go	google.golang.org/genproto	google.golang.org/genproto	v0.0.0-20260414002931-afd174a4e478		upstream-license-confirmed	Apache-2.0	https://raw.githubusercontent.com/googleapis/go-genproto/afd174a4e478/LICENSE
+go	google.golang.org/genproto/googleapis/api	google.golang.org/genproto/googleapis/api	v0.0.0-20260414002931-afd174a4e478		upstream-root-license-confirmed	Apache-2.0 (root; module-specific scope pending)	https://raw.githubusercontent.com/googleapis/go-genproto/afd174a4e478/LICENSE
+go	google.golang.org/genproto/googleapis/rpc	google.golang.org/genproto/googleapis/rpc	v0.0.0-20260414002931-afd174a4e478		upstream-root-license-confirmed	Apache-2.0 (root; module-specific scope pending)	https://raw.githubusercontent.com/googleapis/go-genproto/afd174a4e478/LICENSE
+go	google.golang.org/grpc	google.golang.org/grpc	v1.80.0		metadata	Apache-2.0	https://pkg.go.dev/google.golang.org/grpc@v1.80.0
+go	google.golang.org/protobuf	google.golang.org/protobuf	v1.36.11		metadata	BSD-3-Clause	https://pkg.go.dev/google.golang.org/protobuf@v1.36.11
+go	gopkg.in/yaml.v2	gopkg.in/yaml.v2	v2.4.0		metadata	Apache-2.0	https://pkg.go.dev/gopkg.in/yaml.v2@v2.4.0
+go	gopkg.in/yaml.v3	gopkg.in/yaml.v3	v3.0.1		metadata	Apache-2.0, MIT	https://pkg.go.dev/gopkg.in/yaml.v3@v3.0.1
+go	gotest.tools/v3	gotest.tools/v3	v3.5.2		metadata	Apache-2.0	https://pkg.go.dev/gotest.tools/v3@v3.5.2
+go	lukechampine.com/blake3	lukechampine.com/blake3	v1.4.1		metadata	MIT	https://pkg.go.dev/lukechampine.com/blake3@v1.4.1
+go	nhooyr.io/websocket	nhooyr.io/websocket	v1.8.17		metadata	ISC	https://pkg.go.dev/nhooyr.io/websocket@v1.8.17
+go	pgregory.net/rapid	pgregory.net/rapid	v1.3.0		metadata	MPL-2.0	https://pkg.go.dev/pgregory.net/rapid@v1.3.0
+go	sigs.k8s.io/yaml	sigs.k8s.io/yaml	v1.6.0		metadata	Apache-2.0, BSD-3-Clause, MIT	https://pkg.go.dev/sigs.k8s.io/yaml@v1.6.0
+go-replacement	github.com/cosmos/keyring	github.com/cosmos/keyring	v1.2.0		upstream-license-confirmed	MIT	https://raw.githubusercontent.com/cosmos/keyring/v1.2.0/LICENSE
+go-replacement	github.com/cosmos/go-ethereum	github.com/cosmos/go-ethereum	v1.17.2-cosmos-0		upstream-license-confirmed	LGPL-3.0 (library); GPL-3.0 (cmd)	https://raw.githubusercontent.com/cosmos/go-ethereum/v1.17.2-cosmos-0/README.md
+go-replacement	github.com/gin-gonic/gin	github.com/gin-gonic/gin	v1.9.1		upstream-license-confirmed	MIT	https://raw.githubusercontent.com/gin-gonic/gin/v1.9.1/LICENSE
+go-replacement	github.com/syndtr/goleveldb	github.com/syndtr/goleveldb	v1.0.1-0.20210819022825-2ae1ddf74ef7		upstream-license-confirmed	BSD-style (upstream LICENSE)	https://raw.githubusercontent.com/syndtr/goleveldb/2ae1ddf74ef7/LICENSE
+go-replacement	github.com/cosmos/btree	github.com/cosmos/btree	v0.0.0-20250924232609-2c6195d95951		upstream-license-confirmed	MIT	https://raw.githubusercontent.com/cosmos/btree/2c6195d95951/LICENSE
