@@ -1,0 +1,11 @@
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app	65.481s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc05lab	5.721s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/internal/pqc06fixture	5.156s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	60.388s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc06batchtest	7.957s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/chain/config	0.007s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/cmd/lqcd	0.670s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/genesis	9.840s
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/node	23.923s
+?   	github.com/LQC-labs/LQC-Mainnet-Development/qshield	[no test files]
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/tools/pqc06-restore-set	5.665s

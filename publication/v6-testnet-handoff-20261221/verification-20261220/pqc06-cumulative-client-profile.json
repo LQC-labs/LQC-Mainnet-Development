@@ -1,0 +1,39 @@
+{
+  "scope": "local TEST client parser; Core/PQC SDK emitted synthetic envelope",
+  "node": "v22.16.0",
+  "input_bytes": 668,
+  "results": [
+    {
+      "count": 1,
+      "mean_ms": 0.4510600000000018,
+      "max_ms": 0.4510600000000018,
+      "p95_ms": 0.4510600000000018,
+      "heap_delta_bytes": 22896,
+      "rss_bytes": 47042560
+    },
+    {
+      "count": 100,
+      "mean_ms": 0.01579337000000013,
+      "max_ms": 0.09153200000000083,
+      "p95_ms": 0.03063099999999963,
+      "heap_delta_bytes": 381688,
+      "rss_bytes": 47435776
+    },
+    {
+      "count": 1000,
+      "mean_ms": 0.011918010999999907,
+      "max_ms": 0.7959669999999974,
+      "p95_ms": 0.012614999999996712,
+      "heap_delta_bytes": -117224,
+      "rss_bytes": 54906880
+    },
+    {
+      "count": 10000,
+      "mean_ms": 0.00859580940000003,
+      "max_ms": 0.31874399999999525,
+      "p95_ms": 0.00961700000000576,
+      "heap_delta_bytes": -439752,
+      "rss_bytes": 56152064
+    }
+  ]
+}

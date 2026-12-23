@@ -1,0 +1,12 @@
+# github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet [github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet.test]
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:49:16: restored.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:49:46: reopened.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:52:42: restored.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:53:42: reopened.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:54:67: restored.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:54:88: reopened.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:65:139: restored.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+app/pqc05wallet/pqc06_restore_all_states_integration_test.go:65:161: reopened.Diagnostic undefined (type requestWorkerResult has no field or method Diagnostic)
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet [build failed]
+ok  	github.com/LQC-labs/LQC-Mainnet-Development/tools/pqc06-restore-set	0.751s
+FAIL

@@ -1,0 +1,40 @@
+--- FAIL: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups (2.91s)
+    --- FAIL: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/missing_manifest (0.74s)
+        pqc06_test_request_service_test.go:406: worker=create pid=1643 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+        pqc06_test_request_service_test.go:407: worker=advance pid=1663 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:408: worker=backup pid=1682 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:423: isolated restore worker did not reject missing_manifest backup: exit status 1
+            === RUN   TestPQC06CoreSDKRequestWorker
+                pqc06_test_request_service_test.go:58: unexpected recovery diagnostic: {Schema:PQC06-TEST-RECOVERY-DIAGNOSTIC-V1 Scope:PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN Operation:RESTORE Result:FAILED Stage:UNKNOWN StorageVersion:0 CommitHash: Authority:NO_AUTHORIZATION RolloutStatus:MAINNET_NO_GO}
+            --- FAIL: TestPQC06CoreSDKRequestWorker (0.00s)
+            FAIL
+    --- FAIL: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/incomplete (0.75s)
+        pqc06_test_request_service_test.go:406: worker=create pid=1717 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+        pqc06_test_request_service_test.go:407: worker=advance pid=1736 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:408: worker=backup pid=1755 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:423: isolated restore worker did not reject incomplete backup: exit status 1
+            === RUN   TestPQC06CoreSDKRequestWorker
+                pqc06_test_request_service_test.go:58: unexpected recovery diagnostic: {Schema:PQC06-TEST-RECOVERY-DIAGNOSTIC-V1 Scope:PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN Operation:RESTORE Result:FAILED Stage:UNKNOWN StorageVersion:0 CommitHash: Authority:NO_AUTHORIZATION RolloutStatus:MAINNET_NO_GO}
+            --- FAIL: TestPQC06CoreSDKRequestWorker (0.00s)
+            FAIL
+    --- FAIL: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/changed_database_file (0.71s)
+        pqc06_test_request_service_test.go:406: worker=create pid=1792 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+        pqc06_test_request_service_test.go:407: worker=advance pid=1811 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:408: worker=backup pid=1830 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:423: isolated restore worker did not reject changed_database_file backup: exit status 1
+            === RUN   TestPQC06CoreSDKRequestWorker
+                pqc06_test_request_service_test.go:58: unexpected recovery diagnostic: {Schema:PQC06-TEST-RECOVERY-DIAGNOSTIC-V1 Scope:PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN Operation:RESTORE Result:FAILED Stage:UNKNOWN StorageVersion:0 CommitHash: Authority:NO_AUTHORIZATION RolloutStatus:MAINNET_NO_GO}
+            --- FAIL: TestPQC06CoreSDKRequestWorker (0.00s)
+            FAIL
+    --- FAIL: TestPQC06CoreSDKRequestRejectsIncompleteAndChangedBackups/replaced_manifest_receipt (0.72s)
+        pqc06_test_request_service_test.go:406: worker=create pid=1867 checkpoint=1 status=DRAFT hash=0983a36396d8debcc3273a50b84e2f3422951d00feecd2bcd22e038f19f10158
+        pqc06_test_request_service_test.go:407: worker=advance pid=1886 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:408: worker=backup pid=1905 checkpoint=2 status=SUBMITTED hash=7867d05762782adc46ae9c6fa78d15c10d40e35fec22c8f45b7394696f2b18fb
+        pqc06_test_request_service_test.go:423: isolated restore worker did not reject replaced_manifest_receipt backup: exit status 1
+            === RUN   TestPQC06CoreSDKRequestWorker
+                pqc06_test_request_service_test.go:58: unexpected recovery diagnostic: {Schema:PQC06-TEST-RECOVERY-DIAGNOSTIC-V1 Scope:PQC06-LOCAL-RECOVERY-DIAGNOSTIC-NOT-A-CHAIN Operation:RESTORE Result:FAILED Stage:UNKNOWN StorageVersion:0 CommitHash: Authority:NO_AUTHORIZATION RolloutStatus:MAINNET_NO_GO}
+            --- FAIL: TestPQC06CoreSDKRequestWorker (0.00s)
+            FAIL
+FAIL
+FAIL	github.com/LQC-labs/LQC-Mainnet-Development/app/pqc05wallet	19.924s
+FAIL

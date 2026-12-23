@@ -1,0 +1,8 @@
+latest_local_source_files=274
+incoming_source_files=337
+integrated_source_files=348
+incoming_only_files=74
+local_only_files=11
+common_hash_differences=10
+integrated_added_vs_local=74
+integrated_changed_vs_local=7

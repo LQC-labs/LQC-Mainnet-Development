@@ -1,0 +1,19 @@
+test_duplicate_identity_port_and_unsafe_path_rejected (test_preflight.PreflightTests.test_duplicate_identity_port_and_unsafe_path_rejected) ... ok
+test_incomplete_peer_mesh_rejected (test_preflight.PreflightTests.test_incomplete_peer_mesh_rejected) ... ok
+test_known_mainnet_evm_and_denom_rejected (test_preflight.PreflightTests.test_known_mainnet_evm_and_denom_rejected) ... ok
+test_mainnet_id_rejected (test_preflight.PreflightTests.test_mainnet_id_rejected) ... ok
+test_mountinfo_escape (test_preflight.PreflightTests.test_mountinfo_escape) ... ok
+test_non_loopback_endpoint_rejected (test_preflight.PreflightTests.test_non_loopback_endpoint_rejected) ... ok
+test_sample_topology_is_valid_but_storage_unverified (test_preflight.PreflightTests.test_sample_topology_is_valid_but_storage_unverified) ... ok
+test_storage_source_ro_and_capacity_gates (test_preflight.PreflightTests.test_storage_source_ro_and_capacity_gates) ... ok
+test_unscoped_chain_id_rejected (test_preflight.PreflightTests.test_unscoped_chain_id_rejected) ... ok
+test_evm_denom_or_prefix_mismatch_rejected (test_unified_runner.UnifiedRunnerTests.test_evm_denom_or_prefix_mismatch_rejected) ... ok
+test_matching_bundle_joins_by_chain_id (test_unified_runner.UnifiedRunnerTests.test_matching_bundle_joins_by_chain_id) ... ok
+test_mismatched_chain_binding_rejected (test_unified_runner.UnifiedRunnerTests.test_mismatched_chain_binding_rejected) ... ok
+test_preflight_only_stays_explicitly_non_operational (test_unified_runner.UnifiedRunnerTests.test_preflight_only_stays_explicitly_non_operational) ... ok
+test_profile_matches_preserved_devnet_and_client_cli_export (test_unified_runner.UnifiedRunnerTests.test_profile_matches_preserved_devnet_and_client_cli_export) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.007s
+
+OK

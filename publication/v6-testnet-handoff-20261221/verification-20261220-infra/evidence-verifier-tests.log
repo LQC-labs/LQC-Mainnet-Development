@@ -1,0 +1,11 @@
+test_complete_consistent_synthetic_evidence_passes (test_verify_bundle.VerifyBundleTests.test_complete_consistent_synthetic_evidence_passes) ... ok
+test_evidence_hash_mismatch_and_path_traversal_rejected (test_verify_bundle.VerifyBundleTests.test_evidence_hash_mismatch_and_path_traversal_rejected) ... ok
+test_mainnet_scope_rejected (test_verify_bundle.VerifyBundleTests.test_mainnet_scope_rejected) ... ok
+test_missing_storage_or_nodes_rejected (test_verify_bundle.VerifyBundleTests.test_missing_storage_or_nodes_rejected) ... ok
+test_pqc_profile_mismatch_and_duplicate_devices_rejected (test_verify_bundle.VerifyBundleTests.test_pqc_profile_mismatch_and_duplicate_devices_rejected) ... ok
+test_symlink_directory_evidence_rejected (test_verify_bundle.VerifyBundleTests.test_symlink_directory_evidence_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK

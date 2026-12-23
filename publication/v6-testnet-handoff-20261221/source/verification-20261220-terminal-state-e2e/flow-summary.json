@@ -1,0 +1,31 @@
+{
+  "network": "DENIED_BY_INHERITED_SECCOMP",
+  "records": {
+    "request-cancelled-cli.json": {
+      "bytes": 605,
+      "sha256": "53aaa7e68b5d86d156b73fbb92c7968e1cd46b2174f6d7e94b4f6cec98bc276c"
+    },
+    "request-closed_no_action-cli.json": {
+      "bytes": 612,
+      "sha256": "be5274aebb25708978fa07832df5e8c64241d135fa696a78d77bf76aafa1899d"
+    },
+    "request-expired-cli.json": {
+      "bytes": 603,
+      "sha256": "bc0fcac807c88ab4a046fd4324b54eaa0d85dc855c60e0362ce22ff31e7028f6"
+    },
+    "request-in_review-cli.json": {
+      "bytes": 605,
+      "sha256": "38757ddc0a55fca9f16c45cb6ddf39201bcdf8d4c82e51ec8e8b4c52600e8db4"
+    },
+    "wallet-registration-cli.json": {
+      "bytes": 277,
+      "sha256": "31121e1f099014579d8e64c3837c8b4558c4e2a1812d85c22be6a75aa1ff8e4f"
+    },
+    "wallet-rotation-cli.json": {
+      "bytes": 277,
+      "sha256": "d863c9500abfce610c498f5cad3ca291c1fef3e2110a428c418b4969fb16bf4e"
+    }
+  },
+  "rollout": "MAINNET_NO_GO",
+  "scope": "OFFLINE_CORE_TEST_DB_TO_SDK_CLI_CLIENT"
+}

@@ -1,0 +1,12 @@
+test_duplicate_identity_port_and_unsafe_path_rejected (test_preflight.PreflightTests.test_duplicate_identity_port_and_unsafe_path_rejected) ... ok
+test_incomplete_peer_mesh_rejected (test_preflight.PreflightTests.test_incomplete_peer_mesh_rejected) ... ok
+test_mainnet_id_rejected (test_preflight.PreflightTests.test_mainnet_id_rejected) ... ok
+test_mountinfo_escape (test_preflight.PreflightTests.test_mountinfo_escape) ... ok
+test_non_loopback_endpoint_rejected (test_preflight.PreflightTests.test_non_loopback_endpoint_rejected) ... ok
+test_sample_topology_is_valid_but_storage_unverified (test_preflight.PreflightTests.test_sample_topology_is_valid_but_storage_unverified) ... ok
+test_storage_source_ro_and_capacity_gates (test_preflight.PreflightTests.test_storage_source_ro_and_capacity_gates) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
