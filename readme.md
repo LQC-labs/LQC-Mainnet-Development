@@ -58,3 +58,5 @@ The following public or production configurations remain unconfirmed and must no
 Copyright ownership, contributor rights, and publication permissions for project materials remain subject to final verification. Third-party code retains its applicable license, copyright, and attribution requirements; this project does not claim ownership of third-party materials.
 
 Use of GitHub must comply with its applicable Terms of Service and Acceptable Use Policies. Contributions and reuse are governed by the licenses and rights applicable to each component. Unverified ownership or publication permissions must not be represented as confirmed.
+
+See the [GitHub usage and publication policy](docs/GITHUB_USAGE_POLICY.md). This policy does not change the existing development sequence, test evidence, or MAINNET NO-GO status.
