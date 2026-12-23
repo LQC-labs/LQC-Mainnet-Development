@@ -1,0 +1,7 @@
+01 PASS all 36 groups meet limits
+02 PASS another syscall or validator cannot cover 999 samples
+03 PASS p99 tail exceeds limit while p95 remains at limit
+04 PASS p95 above its inclusive limit
+05 PASS exact p99 limit allowed and observed unplanned syscall flagged
+06 PASS duplicate observations cannot inflate sample count
+07 PASS criteria require run binding and reject a shared physical ID

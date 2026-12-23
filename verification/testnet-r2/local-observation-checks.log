@@ -1,0 +1,2 @@
+PASS archived local TEST RPC timeline {"continuity": "within_declared_limit", "count": 33, "first_height": 2, "largest_sample_gap_seconds": 0.251743, "last_height": 10, "max_sample_gap_seconds": 0.5}
+PASS removed samples detected after updating the declared SHA-256 block observation sample gap 1.75846s exceeds 0.5s

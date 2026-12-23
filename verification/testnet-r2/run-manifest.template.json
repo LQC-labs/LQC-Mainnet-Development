@@ -1,0 +1,14 @@
+{
+  "schema": "r2-run-v1",
+  "run_id": "",
+  "candidate_sha256": "",
+  "phases": {
+    "before": {"start_utc": "", "end_utc": ""},
+    "during": {"start_utc": "", "end_utc": ""},
+    "after": {"start_utc": "", "end_utc": ""}
+  },
+  "collectors": {
+    "collector-directory-name": {"raw.jsonl": "", "samples.csv": "", "summary.json": ""}
+  },
+  "block_observations": {"file": "blocks.jsonl", "sha256": "", "max_sample_gap_seconds": ""}
+}
